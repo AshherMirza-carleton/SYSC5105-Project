@@ -82,19 +82,19 @@ public class QuadraticEqSolver {
      * 
     */
     public static Solution Solver(double a, double b, double c) {
-        
-        double discriminant = b*b - 4*a*c;
-        Root x1, x2;
-        RootType type;
-        
         if(a == 0)
         {
             return new Solution(RootType.NOT_QUADRATIC, 
                                 new Root(Double.NaN, Double.NaN),
                                 new Root(Double.NaN, Double.NaN));
         }
+
+        double discriminant = b*b - 4*a*c;
+        Root x1, x2;
+        RootType type;
+
         // check for overflow and b^2 >> 4ac
-        if (Double.isNaN(discriminant) || discriminant == b*b)
+        if (Double.isNaN(discriminant) || discriminant == b*b || !Double.isFinite(discriminant))
         {
             return new Solution(RootType.ARITHMETIC_OVERFLOW, 
                                 new Root(Double.NaN, Double.NaN),
