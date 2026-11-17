@@ -20,10 +20,10 @@ public class ValidateInputCategoryPartitionTest{
     @ParameterizedTest(name ="{0}")
     @CsvSource({
         //TestFrameId, Input
-        "VI_TF-9,''",
-        "VI_TF-10,abcd",
-        "VI_TF-11,1234abcd",
-        "VI_TF-12,1234abcd!@#"
+        "VI_TF-EmptySting,''",
+        "VI_TF-Alphabetic,abcd",
+        "VI_TF-Alphanumeric,1234abcd",
+        "VI_TF-SpecialSymbol,1234abcd!@#"
     })
     void ErrorCaseTesting(String testName, String input){
         assertThrows(NumberFormatException.class , ()->Quadratic.validateInput(input));

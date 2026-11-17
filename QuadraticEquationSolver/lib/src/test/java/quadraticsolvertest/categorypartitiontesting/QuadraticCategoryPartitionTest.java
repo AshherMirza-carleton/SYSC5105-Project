@@ -33,17 +33,17 @@ public class QuadraticCategoryPartitionTest{
         System.setOut(printOut);
     }
 
-    @ParameterizedTest
+    @ParameterizedTest(name="{0}")
     @CsvFileSource(files = "src/test/resources/CategoryPartitionTest_VALID_Quadratic.csv", delimiter=',', numLinesToSkip= 1)
-    void ValidCaseTesting(Double a, Double b, Double c) {
+    void ValidCaseTesting(String testName, Double a, Double b, Double c) {
         assertTimeoutPreemptively(Duration.ofMillis(500), () -> { assertDoesNotThrow(()->Quadratic.solveQuadratic(a, b, c)); }, () -> String.format("Infinite loop / timeout triggered for a=%g, b=%g, c=%g", a, b, c));
             String output = byteOutputStream.toString().trim();
             RootHelper.VerifyRoots(a, b, c, output);
     }
 
-    @ParameterizedTest
+    @ParameterizedTest(name="{0}")
     @CsvFileSource(files = "src/test/resources/CategoryPartitionTest_ERROR_Quadratic.csv", delimiter=',', numLinesToSkip= 1)
-    void ErrorCaseTesting(Double a, Double b, Double c) {
+    void ErrorCaseTesting(String testName, Double a, Double b, Double c) {
          assertThrows(ArithmeticException.class,() -> Quadratic.solveQuadratic(a, b, c));
     }
 }
