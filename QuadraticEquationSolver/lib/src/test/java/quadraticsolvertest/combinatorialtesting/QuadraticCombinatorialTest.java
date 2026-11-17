@@ -1,4 +1,4 @@
-package quadraticsolvertest;
+package quadraticsolvertest.combinatorialtesting;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -17,7 +17,7 @@ import org.junit.jupiter.params.provider.CsvFileSource;
 import quadraticsolver.Quadratic;
 import quadraticsolvertest.utils.RootParser;
 
-public class QuadraticTest {
+public class QuadraticCombinatorialTest {
 
     private static final Double TOLERANCE = 1.0e-8;
 
