@@ -97,13 +97,15 @@ Similarly for Unit 2:
 ||Numeric value | B1 | Positive number|[POSITIVE]|(base choice)
 |||B2| Negative number|[NEGATIVE]
 |||B3| Zero|
+|||B4| Non-decimal|
 ||Alpha numeric|C1| only numeric|(base choice)|  
 |||C2| only alphabets|| [Error]
 |||C3| exponential notation > 0||[Single]<br>[if NOT_EMPTY and POSITIVE]
 |||C4| exponential notation < 0||[Single]<br>[if NOT_EMPTY and NEGATIVE]
 |||C5| extremly large exponential value||[Single]<br>[if NOT_EMPTY and POSITIVE]
 |||C6| extremly small exponential value||[Single]<br>[if NOT_EMPTY and POSITIVE]
-
+|||C7| alpha-numeric|| [Error]
+|||C8| Contain special character|| [Error]
 
 [table-solveQuadratic]: #table-solveQuadratic
 [table-validateInput]: #table-validateInput

@@ -1,6 +1,9 @@
 package quadraticsolvertest.utils;
 
-public class RootParser {
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class RootHelper {
+    private static final Double TOLERANCE = 1.0e-8;
     public record Root(RootType type, Double real, Double Imag) {}
     public enum RootType {
         /**
@@ -16,11 +19,11 @@ public class RootParser {
          */
         PARSE_ERROR
     }
-    public RootParser() {
+    public RootHelper() {
         /* Intentionally left empty */
     }
 
-    public static Root Parse(String root_str) {
+    private static Root Parse(String root_str) {
         Double x_real = 0.0;
         Double x_imag = 0.0;
         RootType x_type = RootType.PARSE_ERROR;
@@ -63,5 +66,40 @@ public class RootParser {
         }
 
         return new Root(x_type, x_real, x_imag);
+    }
+
+    public static void VerifyRoots(Double a, Double b, Double c, String output) {
+        Double determinant = b*b - (4* a*c);
+        String[] lines = output.split("\\R");
+
+        if (determinant >= 0) { // Real Roots
+            Root x1, x2;
+            x1 = Parse(lines[0]);
+            
+            /* Check if x1 == x2 */
+            if (lines.length > 1) {
+                x2 = Parse(lines[1]);
+            }
+            else {
+                x2 = x1; // Same repeated roots
+            }
+
+            assertEquals(RootType.REAL_ROOTS, x1.type());
+            assertEquals(RootType.REAL_ROOTS, x2.type());
+            assertEquals((-1*b), a*(x1.real() + x2.real()), TOLERANCE);
+            assertEquals(c, a*(x1.real() * x2.real()), TOLERANCE);
+        }
+        else if(determinant < 0) { // Complex Roots
+            Root x1 = Parse(lines[0]); // root 1
+
+            /* Other root is a complex conjugate */
+            Root x2 = new Root(x1.type(), x1.real(), -1*x1.Imag());
+
+            assertEquals(RootType.COMPLEX_ROOTS, x1.type());
+            assertEquals(RootType.COMPLEX_ROOTS, x2.type());
+
+            assertEquals((-1 * (b)), (2*a) * x1.real(), TOLERANCE);
+            assertEquals((c), a * (Math.pow(x1.real(), 2) + Math.pow(x1.Imag(), 2)), TOLERANCE);                
+        }
     }
 }
