@@ -1,0 +1,7 @@
+testFrameId,a,b,c
+SQ_TF-NearZero_A_OnPoint,1.0e-16,5,3
+SQ_TF-Large_B,2,1.0e55,3
+SQ_TF-Zero_A,0,5,3
+SQ_TF-NaN_A,NaN,5,3
+SQ_TF-NaN_B,2,NaN,3
+SQ_TF-NaN_C,2,5,NaN

@@ -1,0 +1,8 @@
+TestFrameId,a,b,c
+SQ_TF-HappyPath,2,5,3
+SQ_TF-Negative_A,-2,3,1
+SQ_TF-Zero_B,2,0,3
+SQ_TF-Nehative_B,2,-5,3
+SQ_TF-Zero_C,2,5,0
+SQ_TF-Negative_C,2,5,-3
+SQ_TF-NearZero_A_OffPoint,1.0e-15,5,3
