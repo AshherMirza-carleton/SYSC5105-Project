@@ -1,6 +1,8 @@
 plugins {
-    // Android library
+    // Android library + PIT + jacoco
     id("com.android.library")
+    id("pl.droidsonroids.pitest")
+    id("jacoco")
 }
 
 //repositories {
@@ -16,10 +18,21 @@ android {
     namespace = "datehelper"
     testNamespace = "datehelpertest"
 
-    compileSdk = 31
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 21
+    }
+
+    buildTypes {
+        debug {
+            enableUnitTestCoverage = true
+        }
+        testOptions {
+            unitTests.all {
+                it.useJUnitPlatform()
+            }
+        }
     }
 }
 
@@ -43,6 +56,7 @@ dependencies {
 //    }
 //}
 //
+
 //tasks.named<Test>("test") {
 //    // Use JUnit Platform for unit tests.
 //    useJUnitPlatform()
