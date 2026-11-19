@@ -140,7 +140,7 @@ public class DateHelper {
     }
 
     /**
-     * @return tomorrows's date in format (dd/MM/yyyy)
+     * @return tomorrow's date in format (dd/MM/yyyy)
      */
     public static String getTomorrow() {
         try {
