@@ -23,7 +23,7 @@ public class RootHelper {
         /* Intentionally left empty */
     }
 
-    private static Root Parse(String root_str) {
+    public static Root Parse(String root_str) {
         Double x_real = 0.0;
         Double x_imag = 0.0;
         RootType x_type = RootType.PARSE_ERROR;
