@@ -84,8 +84,23 @@ public class QuadraticMetamorphicTest {
             assertTimeoutPreemptively(Duration.ofMillis(500), () -> { assertDoesNotThrow(()->Quadratic.solveQuadratic(c, b, a)); }, () -> String.format("Infinite loop / timeout triggered for a=%g, b=%g, c=%g", c, b, a));
             output = byteOutputStream.toString().trim();
             Result result_mr2 = ParseOutputString(output);
-            assertTrue((Math.abs(result_mr2.x1.real()-(1/result.x1.real())) <= TOLERANCE) || (Math.abs(result_mr2.x1.real()-(1/result.x2.real())) <= TOLERANCE));
-            assertTrue((Math.abs(result_mr2.x2.real()-(1/result.x1.real())) <= TOLERANCE) || (Math.abs(result_mr2.x2.real()-(1/result.x2.real())) <= TOLERANCE));
+            if(result.x1.type() == RootHelper.RootType.REAL_ROOTS){
+                assertTrue((Math.abs(result_mr2.x1.real()-(1/result.x1.real())) <= TOLERANCE) || (Math.abs(result_mr2.x1.real()-(1/result.x2.real())) <= TOLERANCE));
+                assertTrue((Math.abs(result_mr2.x2.real()-(1/result.x1.real())) <= TOLERANCE) || (Math.abs(result_mr2.x2.real()-(1/result.x2.real())) <= TOLERANCE));
+            }
+            else {
+                Double computed_real_x1 = result.x1.real() / (Math.pow(result.x1.real(), 2) + Math.pow(result.x1.Imag(), 2));
+                Double computed_imag_x1 = result.x1.Imag() / (Math.pow(result.x1.real(), 2) + Math.pow(result.x1.Imag(), 2));
+                Double computed_real_x2 = result.x2.real() / (Math.pow(result.x2.real(), 2) + Math.pow(result.x2.Imag(), 2));
+                Double computed_imag_x2 = result.x2.Imag() / (Math.pow(result.x2.real(), 2) + Math.pow(result.x2.Imag(), 2));
+                assertTrue((Math.abs(result_mr2.x1.real()- computed_real_x1) <= TOLERANCE) || (Math.abs(result_mr2.x1.real()-computed_real_x2) <= TOLERANCE));
+                assertTrue((Math.abs(result_mr2.x1.Imag()- computed_imag_x1) <= TOLERANCE) || (Math.abs(result_mr2.x1.Imag()-computed_imag_x2) <= TOLERANCE));
+
+                assertTrue((Math.abs(result_mr2.x2.real()- computed_real_x1) <= TOLERANCE) || (Math.abs(result_mr2.x2.real()-computed_real_x2) <= TOLERANCE));
+                assertTrue((Math.abs(result_mr2.x2.Imag()- computed_imag_x1) <= TOLERANCE) || (Math.abs(result_mr2.x2.Imag()-computed_imag_x2) <= TOLERANCE));
+
+            }
+            
         }
 
         //MR-3 - Horizontal Shifting 
@@ -99,6 +114,26 @@ public class QuadraticMetamorphicTest {
         assertEquals(result.x1.real() + omega, result_mr3.x1.real());
         assertEquals(result.x2.real() + omega, result_mr3.x2.real());
 
+        //MR4- Hrizontal Reflection
+        byteOutputStream.reset();
+        assertTimeoutPreemptively(Duration.ofMillis(500), () -> { 
+            assertDoesNotThrow(()->Quadratic.solveQuadratic(a, (-1*b), c)); 
+        }, () -> String.format("Infinite loop / timeout triggered for a=%g, b=%g, c=%g", c, b, a));
+        output = byteOutputStream.toString().trim();
+        Result result_mr4 = ParseOutputString(output);
+        assertTrue(((result.x1.real() * -1) == result_mr4.x1.real()) || ((result.x1.real() * -1) == result_mr4.x2.real()));
+        assertTrue(((result.x2.real() * -1) == result_mr4.x2.real()) || ((result.x2.real() * -1) == result_mr4.x1.real()));
+
+        //MR5 - Hrizontal Reflection
+        byteOutputStream.reset();
+        Double k = 4.0; // Arbitary constant number.
+        assertTimeoutPreemptively(Duration.ofMillis(500), () -> { 
+            assertDoesNotThrow(()->Quadratic.solveQuadratic((k*a), (k*b), (k*c))); 
+        }, () -> String.format("Infinite loop / timeout triggered for a=%g, b=%g, c=%g", c, b, a));
+        output = byteOutputStream.toString().trim();
+        Result result_mr5 = ParseOutputString(output);
+        assertEquals(result.x1.real(), result_mr5.x1.real());
+        assertEquals(result.x2.real(), result_mr5.x2.real());
     }
 
 

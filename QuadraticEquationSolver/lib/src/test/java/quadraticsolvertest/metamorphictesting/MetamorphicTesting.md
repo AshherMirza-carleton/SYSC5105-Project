@@ -12,7 +12,7 @@ $r_1 + r_2 = -\frac{b}{a}$
 </div>
 <div align="center">  
 
-$r_1\times{r_2} = -\frac{c}{a}$
+$r_1\times{r_2} = \frac{c}{a}$
 
 </div>
 
