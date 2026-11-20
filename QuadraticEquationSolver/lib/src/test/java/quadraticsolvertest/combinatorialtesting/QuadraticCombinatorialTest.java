@@ -4,6 +4,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.jupiter.api.AfterEach;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -11,7 +13,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvFileSource;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import quadraticsolver.Quadratic;
 import quadraticsolvertest.utils.RootHelper;
@@ -21,7 +24,11 @@ public class QuadraticCombinatorialTest {
     private final ByteArrayOutputStream byteOutputStream = new ByteArrayOutputStream();
     private final PrintStream printOut = System.out;
     
-    @BeforeEach
+    private static final Double [] a_param_list = {0.0, 2.0, 1.0, 1.0E308, 1.0E-8, -3.0};
+    private static final Double [] b_param_list = {0.0, 2.0, 4.0, -2.0, 1.0E8};
+    private static final Double [] c_param_list = {0.0, 2.0, 1.0, 1.0E-8, -5.0};
+
+     @BeforeEach
     void SetUp() {
         System.setOut(new PrintStream(byteOutputStream, true, StandardCharsets.UTF_8));
     }
@@ -31,12 +38,42 @@ public class QuadraticCombinatorialTest {
         System.setOut(printOut);
     }
 
-    @ParameterizedTest 
-    @CsvFileSource(files = "src/test/resources/Pairwise.csv", delimiter=',', numLinesToSkip= 1)
+    static List<Arguments> PairwiseListGenerator() {
+        List<Arguments> testCases = new ArrayList<>();
+
+        for (int a_idx = 0; a_idx < a_param_list.length; a_idx++) {
+            for (int b_idx = 0; b_idx < b_param_list.length; b_idx++) {
+                testCases.add(Arguments.of(
+                    a_param_list[a_idx],
+                    b_param_list[b_idx],
+                    c_param_list[(a_idx + b_idx) % c_param_list.length]
+                ));
+            }
+        }
+
+        return testCases;
+    }
+
+    static List<Arguments> ThreewayListGenerator() {
+        List<Arguments> testCases = new ArrayList<>();
+
+        for (Double a: a_param_list) {
+            for (Double b: b_param_list) {
+                for(Double c: c_param_list) {
+                    testCases.add(Arguments.of(a, b, c));
+                }
+            }
+        }
+
+        return testCases;
+    }
+
+    @ParameterizedTest
+    @MethodSource("PairwiseListGenerator")
     void PairwiseTesting(Double a, Double b, Double c) {
         Double determinant = b*b - (4*a*c);
         if(determinant == b*b || Double.isNaN(determinant)) {
-           assertThrows(ArithmeticException.class,() -> Quadratic.solveQuadratic(a, b, c));
+            assertThrows(ArithmeticException.class,() -> Quadratic.solveQuadratic(a, b, c));
         }
         else {
             assertTimeoutPreemptively(Duration.ofMillis(500), () -> { assertDoesNotThrow(()->Quadratic.solveQuadratic(a, b, c)); }, () -> String.format("Infinite loop / timeout triggered for a=%g, b=%g, c=%g", a, b, c));
@@ -46,7 +83,7 @@ public class QuadraticCombinatorialTest {
     }
 
     @ParameterizedTest
-    @CsvFileSource(files = "src/test/resources/Three-way.csv", delimiter=',', numLinesToSkip= 1)
+    @MethodSource("ThreewayListGenerator")
     void ThreeWayTesting(Double a, Double b, Double c) {
         Double determinant = b*b - (4* a*c);
         if(determinant == b*b || Double.isNaN(determinant)) {

@@ -44,5 +44,6 @@ tasks.test {
     testLogging {
         showStandardStreams = true
         events("passed", "skipped", "failed")
+        // events("STANDARD_OUT", "STANDARD_ERROR", "FAILED")
     }
 }
