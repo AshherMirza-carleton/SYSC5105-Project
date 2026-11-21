@@ -37,19 +37,19 @@ QuadraticEquationSolver
 ```
 - **Combinational Testing** : 
 
-    * The details of the combinational testing is provided in [CombinationalTesting.md](lib/src/test/java/quadraticsolvertest/combinatorialtesting/CombinationalTesting.md)'
-    * The code for the combinational testing is provided in [QuadraticCombinatorialTest.java](lib/src/test/java/quadraticsolvertest/combinatorialtesting/QuadraticCombinatorialTest.java)
+    * The details of the combinational testing is provided in [CombinatorialTesting.md](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/combinatorialtesting/CombinatorialTesting.md)'
+    * The code for the combinational testing is provided in [QuadraticCombinatorialTest.java](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/combinatorialtesting/QuadraticCombinatorialTest.java)
 
 - **Category Partition Testing** : 
 
-    * The details of the category partition testing is provided in [CategoryPatitionTesting.md](lib/src/test/java/quadraticsolvertest/CategoryPatitionTesting.md)
-    * The code for the category partition testing is provided in [QuadraticCategoryPartitionTest.java](lib/src/test/java/quadraticsolvertest/categorypartitiontesting/QuadraticCategoryPartitionTest.java) and [ValidateInputCategoryPartitionTest.java](lib/src/test/java/quadraticsolvertest/categorypartitiontesting/ValidateInputCategoryPartitionTest.java)
-    * The test data for the category partition testing is provided in [CategoryPartitionTest_ERROR_Quadratic.csv](lib/src/test/resources/CategoryPartitionTest_ERROR_Quadratic.csv), [CategoryPartitionTest_VALID_Quadratic.csv](lib/src/test/resources/CategoryPartitionTest_VALID_Quadratic.csv) and [CategoryPartitionTest_VALID_ValidateInput.csv](lib/src/test/resources/CategoryPartitionTest_VALID_ValidateInput.csv)
+    * The details of the category partition testing is provided in [CategoryPatitionTesting.md](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/CategoryPatitionTesting.md)
+    * The code for the category partition testing is provided in [QuadraticCategoryPartitionTest.java](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/categorypartitiontesting/QuadraticCategoryPartitionTest.java) and [ValidateInputCategoryPartitionTest.java](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/categorypartitiontesting/ValidateInputCategoryPartitionTest.java)
+    * The test data for the category partition testing is provided in [CategoryPartitionTest_ERROR_Quadratic.csv](QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_ERROR_Quadratic.csv), [CategoryPartitionTest_VALID_Quadratic.csv](QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_VALID_Quadratic.csv) and [CategoryPartitionTest_VALID_ValidateInput.csv](QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_VALID_ValidateInput.csv)
 
 - **Metamorphic Testing** : 
 
-    * The details of the metamorphic testing is provided in [MetamorphicTesting.md](lib/src/test/java/quadraticsolvertest/metamorphictesting/MetamorphicTesting.md)
-    * The code for the metamorphic testing is provided in [QuadraticMetamorphicTest.java](lib/src/test/java/quadraticsolvertest/metamorphictesting/QuadraticMetamorphicTest.java)
+    * The details of the metamorphic testing is provided in [MetamorphicTesting.md](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/metamorphictesting/MetamorphicTesting.md)
+    * The code for the metamorphic testing is provided in [QuadraticMetamorphicTest.java](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/metamorphictesting/QuadraticMetamorphicTest.java)
 
 ## Case Study 2 - Date Converter
 
