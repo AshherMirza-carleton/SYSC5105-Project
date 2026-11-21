@@ -5,9 +5,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.util.ArrayList;
 
-public class DateHelperCategoryTestGenerator {
-    private enum constraints {ERROR, NOT_EMPTY, NON_NUMERIC};
-    private enum properties {}
+public class DateHelperCategoryTestGenerator extends DateHelperTestGenerator{
 
     public DateHelperCategoryTestGenerator(){}
 
@@ -15,9 +13,11 @@ public class DateHelperCategoryTestGenerator {
         // Read block input file
         ArrayList<String> blockString = new ArrayList<String>();
         try {
-            BufferedReader reader = new BufferedReader(new FileReader("addinput.txt")); //TODO: add file path to input
-            // Line structure should be: Block Id, Property, Constraint(s)...
+            //TODO: add file path to input
+            BufferedReader reader = new BufferedReader(new FileReader("addinput.txt"));
+            // Line structure should be: Block Id, Boundary, Characteristics, Constraints
             String line;
+
             while((line = reader.readLine()) != null) {
                 blockString.add(line);
             }
@@ -25,11 +25,12 @@ public class DateHelperCategoryTestGenerator {
             e.printStackTrace();
         }
 
-        // Generate test cases based on constraints given in input file and write them to a new file
-
-        for (String block: blockString){
-            // Read each block and generate test cases based on constraints
+        // Read each block and generate test frames based on constraints
+        for(String block: blockString){
 
         }
+
+        // Base on the possible test frames, generate test cases.
+        //TODO: add method to generate the test case and write to new file.
     }
 }
