@@ -5,11 +5,6 @@ plugins {
     id("jacoco")
 }
 
-//repositories {
-//    // Use Maven Central for resolving dependencies.
-//    mavenCentral()
-//}
-
 kotlin {
     jvmToolchain(21)
 }
@@ -22,6 +17,12 @@ android {
 
     defaultConfig {
         minSdk = 21
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 
     buildTypes {
@@ -36,14 +37,26 @@ android {
     }
 }
 
+// Mockito + JUnit setup
+val mockitoAgent = configurations.create("mockitoAgent")
+
 dependencies {
+    val mockitoVersion = "5.14.2"
+    val junit5Version = "5.11.3"
+
     // JUnit 5
-    testImplementation("org.junit.jupiter:junit-jupiter:5.11.0")
+    testImplementation(platform("org.junit:junit-bom:$junit5Version"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
-    // Mockito
-    testImplementation("org.mockito:mockito-core:5.+")
-    testImplementation("org.mockito:mockito-junit-jupiter:5.+")
+    // Mockito Core & JUnit 5 Extension
+    testImplementation("org.mockito:mockito-core:$mockitoVersion")
+    testImplementation("org.mockito:mockito-junit-jupiter:$mockitoVersion")
+
+    // Register mockito-core as a non-transitive agent artifact
+    mockitoAgent("org.mockito:mockito-core:$mockitoVersion") {
+        isTransitive = false
+    }
 
     // This dependency is exported to consumers, that is to say found on their compile classpath.
     api(libs.commons.math3)
@@ -52,15 +65,7 @@ dependencies {
     implementation(libs.guava)
 }
 
-// Apply a specific Java toolchain to ease working on different environments.
-//java {
-//    toolchain {
-//        languageVersion = JavaLanguageVersion.of(21)
-//    }
-//}
-//
-
-//tasks.named<Test>("test") {
-//    // Use JUnit Platform for unit tests.
-//    useJUnitPlatform()
-//}
+// Attach the Mockito Java agent to all local unit test tasks (Debug, Release, etc.)
+tasks.withType<Test>().configureEach {
+    jvmArgs("-javaagent:${mockitoAgent.asPath}")
+}
