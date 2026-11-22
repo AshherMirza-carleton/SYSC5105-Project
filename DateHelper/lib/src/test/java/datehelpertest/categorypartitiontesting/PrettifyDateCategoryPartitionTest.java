@@ -4,30 +4,42 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.Locale;
 
 import android.text.format.DateUtils;
 import org.junit.jupiter.api.AfterEach;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
-import static org.mockito.Mockito.mockStatic;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 
-import datehelper.DateHelper;
 import org.mockito.MockedStatic;
+import static org.mockito.Mockito.mockStatic;
 import org.mockito.Mockito;
 
+import datehelper.DateHelper;
+import datehelpertest.utils.DateHelperCategoryTestGenerator;
+
 public class PrettifyDateCategoryPartitionTest {
-    private long stubTimeStamp = 946684800L; // Year 2000
+    private long stubTimeStamp = 946702800000L; // TODO: Find long for year 2000
     private MockedStatic<DateUtils> dateUtilsMock;
+    private MockedStatic<Locale> localeMock;
+
+    @BeforeAll
+    public static void generateTestCase(){
+        DateHelperCategoryTestGenerator DHGen = new DateHelperCategoryTestGenerator();
+        DHGen.generate();
+    }
 
     @BeforeEach
     public void setUp() {
         dateUtilsMock = mockStatic(DateUtils.class);
+        localeMock = mockStatic(Locale.class);
     }
 
     @AfterEach
