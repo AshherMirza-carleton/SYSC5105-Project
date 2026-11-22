@@ -110,16 +110,15 @@ testing the functionality of the class as a date converter and not as an Android
 
 ## Step 3: Characteristics, Blocks, Constraints
 ### Unit 1:
-| Parameter | Characteristic                           | Block ID | Description         | Constraints                |
-|-----------|------------------------------------------|----------|---------------------|----------------------------|
-| timestamp | C1:What epoch is being inputed?          | A1       | Post-Epoch > 0      | [BASE]<br/>[NON_ZERO]      |
-|           |                                          | A2       | Unix Epoch = 0      | [ZERO]                     |
-|           |                                          | A3       | Pre-Epoch  < 0      | [NON-ZERO]<br/>[NEGATIVE]  |
-|           |                                          | A4       | Way into the future | [SINGLE]<br/>[POSITIVE_EX] |
-|           |                                          | A5       | Way into the past   | [SINGLE]<br/>[NEGATIVE_EX] |
-|           | C2:Is it 'today'?                        | B1       |                     |                            |
-|           | C3:Is it midnight?                       |          |                     |                            |
-|           | C4:Is it maintaining 12-hour formatting? |          |                     |                            |
-|           | C5:Is current locale reflected?          |          |                     |                            |
+| Parameter | Characteristic                  | Block ID | Description                       | Properties                           | Constraints   |
+|-----------|---------------------------------|----------|-----------------------------------|--------------------------------------|---------------|
+| timestamp | C1:What epoch is being inputed? | A1       | Post-Epoch > 0                    | [BASE]<br/>[NON_ZERO]<br/>[POSITIVE] |               |
+|           |                                 | A2       | Unix Epoch = 0                    | [ZERO]                               |               |
+|           |                                 | A3       | Pre-Epoch  < 0                    | [NON-ZERO]<br/>[NEGATIVE]            |               |
+|           |                                 | A4       | Way into the future               | [POSITIVE_EX]                        | [SINGLE]      |
+|           |                                 | A5       | Way into the past                 | [NEGATIVE_EX]                        | [SINGLE]      |
+|           | C2:Is it 'today'?               | B1       | Yesterday < Today 00:00:00        | [YESTERDAY_TIME]                     | [if POSITIVE] |
+|           |                                 | B2       | Today, [00:00:00, 12:59:59.999pm] | [TODAY_TIME]                         | [if POSITIVE] |
+|           |                                 | B2       | Tomorrow > Today 12:59:59.999pm   | [TOMORROW_TIME]                      | [if POSITIVE] |
 
 
