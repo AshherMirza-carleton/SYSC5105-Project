@@ -33,7 +33,7 @@ public class PrettifyDateCategoryPartitionTest {
     @BeforeAll
     public static void generateTestCase(){
         DateHelperCategoryTestGenerator DHGen = new DateHelperCategoryTestGenerator();
-        DHGen.generate();
+        DHGen.generate("PrettifyDateBlocks.csv");
     }
 
     @BeforeEach
