@@ -49,20 +49,23 @@ public class DateHelperCombinatorialTestGenerator {
         // Combine the various test frames generated based on the what typ of combination was inputted
         // TODO: Add combination functionality.
         switch (type) {
-            case ACoC -> combineACoC();
+            case ACoC -> combineACoC('A', new ArrayList<>());
             case ECC -> combineECC();
             case PW -> combinePW();
             case BCC -> combineBCC();
         }
+
+        // Base on the possible test frames, generate test cases.
+        //TODO: add method to generate the test case and write to new file.
+
+        // Loop through and generate actual values.
+
+        // Write to CSV
     }
 
-    private void combineACoC(){
-
-    }
-
-    // recursive helper function to get all possible combinations
+    // recursively get all possible combinations
     // I have no idea how else to do this.
-    private void recursiveAllCombinations(char key, ArrayList<Block> testFrame) {
+    private void combineACoC(char key, ArrayList<Block> testFrame){
         // Base case
         if (key == blockList.size()) {
             testFrameSet.add(new ArrayList<>(testFrame));
@@ -73,10 +76,9 @@ public class DateHelperCombinatorialTestGenerator {
         List<Block> list = blockList.get(key);
         for ( Block block : list) {
             testFrame.add(block);
-            recursiveAllCombinations(key++, testFrame);
+            combineACoC(key++, testFrame);
             testFrame.removeLast(); // remove last block so we can try a different combo
         }
-
     }
 
     private void combineECC(){
