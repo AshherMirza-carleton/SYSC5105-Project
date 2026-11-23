@@ -5,7 +5,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 
-public class DateHelperCombinatorialTestGenerator extends DateHelperTestGenerator{
+public class DateHelperCombinatorialTestGenerator {
 
     // All Combinations, Each Choice, Pair-wise, Base Choice
     private enum combinationTypes {ACoC, ECC, PW, BCC}

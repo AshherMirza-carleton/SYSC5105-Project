@@ -117,8 +117,8 @@ testing the functionality of the class as a date converter and not as an Android
 |           |                                 | A3       | Pre-Epoch  < 0                    | [NON-ZERO]<br/>[NEGATIVE]            |               |
 |           |                                 | A4       | Way into the future               | [POSITIVE_EX]                        | [SINGLE]      |
 |           |                                 | A5       | Way into the past                 | [NEGATIVE_EX]                        | [SINGLE]      |
-|           | C2:Is it 'today'?               | B1       | Yesterday < Today 00:00:00        | [YESTERDAY_TIME]                     | [if POSITIVE] |
-|           |                                 | B2       | Today, [00:00:00, 12:59:59.999pm] | [TODAY_TIME]                         | [if POSITIVE] |
-|           |                                 | B3       | Tomorrow > Today 12:59:59.999pm   | [TOMORROW_TIME]                      | [if POSITIVE] |
+|           | C2:Is it 'today'?               | A6       | Yesterday < Today 00:00:00        | [YESTERDAY_TIME]                     | [if POSITIVE] |
+|           |                                 | A7       | Today, [00:00:00, 12:59:59.999pm] | [BASE]<br/>[TODAY_TIME]              | [if POSITIVE] |
+|           |                                 | A8       | Tomorrow > Today 12:59:59.999pm   | [TOMORROW_TIME]                      | [if POSITIVE] |
 
 

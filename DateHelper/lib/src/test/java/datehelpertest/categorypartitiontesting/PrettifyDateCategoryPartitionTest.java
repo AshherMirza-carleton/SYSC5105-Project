@@ -1,17 +1,10 @@
 package datehelpertest.categorypartitiontesting;
 
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Locale;
 
 import android.text.format.DateUtils;
 import org.junit.jupiter.api.AfterEach;
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
-
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -19,27 +12,29 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 
 import org.mockito.MockedStatic;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mockStatic;
 import org.mockito.Mockito;
+
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
 import datehelper.DateHelper;
 import datehelpertest.utils.DateHelperCategoryTestGenerator;
 
 public class PrettifyDateCategoryPartitionTest {
-    private long stubTimeStamp = 946702800000L; // TODO: Find long for year 2000
+    private final long stubTimeStamp = 1700000000000L; // TODO: Find long for year 2000
     private MockedStatic<DateUtils> dateUtilsMock;
     private MockedStatic<Locale> localeMock;
-
-    @BeforeAll
-    public static void generateTestCase(){
-        DateHelperCategoryTestGenerator DHGen = new DateHelperCategoryTestGenerator();
-        DHGen.generate("PrettifyDateBlocks.csv");
-    }
 
     @BeforeEach
     public void setUp() {
         dateUtilsMock = mockStatic(DateUtils.class);
-        localeMock = mockStatic(Locale.class);
+//        localeMock = mockStatic(Locale.class);
     }
 
     @AfterEach
@@ -49,8 +44,30 @@ public class PrettifyDateCategoryPartitionTest {
     }
 
     @Test
-    void PrettifyDateLongParamTest(){
+    void prettifyDate_formatsAsTimeOnly(){
+        // testing gen
+        DateHelperCategoryTestGenerator DHGen = new DateHelperCategoryTestGenerator();
+        DHGen.generate("src/test/resources/PrettifyDateBlocks.csv");
+
         dateUtilsMock.when(() -> DateUtils.isToday(stubTimeStamp)).thenReturn(true);
-        System.out.println(DateHelper.prettifyDate(stubTimeStamp));
+
+        String actual = DateHelper.prettifyDate(stubTimeStamp);
+        String expected = new SimpleDateFormat("hh:mm a", Locale.getDefault()).format(stubTimeStamp);
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void prettifyDate_formatsAsTimeAndDate(){
+        // testing gen
+        DateHelperCategoryTestGenerator DHGen = new DateHelperCategoryTestGenerator();
+        DHGen.generate("src/test/resources/PrettifyDateBlocks.csv");
+
+        dateUtilsMock.when(() -> DateUtils.isToday(stubTimeStamp)).thenReturn(false);
+
+        String actual = DateHelper.prettifyDate(stubTimeStamp);
+        String expected = new SimpleDateFormat("dd MMM hh:mm a", Locale.getDefault()).format(stubTimeStamp);
+
+        assertEquals(expected, actual);
     }
 }
