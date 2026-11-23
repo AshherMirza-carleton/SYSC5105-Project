@@ -60,7 +60,33 @@ public class DateHelperCombinatorialTestGenerator {
     }
 
     private void combineECC(){
+        ArrayList<Block> initialPath = new ArrayList<>();
+        // Form base path
+        char curr = 'A';
+        for (Block block : blockList) {
+            if (block.getId().charAt(0) == curr) {
+                initialPath.add(block);
+                curr++;
+            }
+        }
+        testFrameSet.add(initialPath);
 
+        // Change a single block from base path and add it to the set.
+        ArrayList<Block> testFrame = new ArrayList<>(List.copyOf(initialPath));
+        for (Block b1 : blockList) {
+            curr = b1.getId().charAt(0);
+            for (Block b2 : initialPath) {
+                if ((b1.getId().charAt(0) == b2.getId().charAt(0))
+                && (Integer.parseInt(String.valueOf(b1.getId().charAt(1)))
+                        > Integer.parseInt(String.valueOf(b2.getId().charAt(1))))) {
+                    // Replace initial block with new block
+                    testFrame.set(testFrame.indexOf(b2), b1);
+                    if (!testFrameSet.contains(testFrame)) {
+                        testFrameSet.add(testFrame);
+                    }
+                }
+            }
+        }
     }
 
     private void combinePW(){
@@ -68,7 +94,29 @@ public class DateHelperCombinatorialTestGenerator {
     }
 
     private void combineBCC(){
+        ArrayList<Block> basePath = new ArrayList<>();
+        // Form base path
+        for (Block block : blockList) {
+            if (block.getProperties().contains(DHProperties.BASE)) {
+                basePath.add(block);
+            }
+        }
+        testFrameSet.add(basePath);
 
+        // Change a single block from base path and add it to the set.
+        for (Block b1 : blockList) {
+            for (Block b2 : basePath) {
+                if (b1.getId().charAt(0) == b2.getId().charAt(0)) {
+                    // Reset base path
+                    ArrayList<Block> testFrame = new ArrayList<>(List.copyOf(basePath));
+                    // Replace base block with new block
+                    testFrame.set(testFrame.indexOf(b2), b1);
+                    if (!testFrameSet.contains(testFrame)) {
+                        testFrameSet.add(testFrame);
+                    }
+                }
+            }
+        }
     }
 }
 
