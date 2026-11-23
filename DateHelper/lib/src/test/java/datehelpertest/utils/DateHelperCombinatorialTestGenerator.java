@@ -4,34 +4,45 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class DateHelperCombinatorialTestGenerator {
 
     // All Combinations, Each Choice, Pair-wise, Base Choice
-    private enum combinationTypes {ACoC, ECC, PW, BCC}
+    public enum combinationTypes {ACoC, ECC, PW, BCC}
 
-    public void generate() {
-        // Read block input file
-        ArrayList<String> blockString = new ArrayList<String>();
-        // Default pair-wise
-        combinationTypes type = combinationTypes.PW;
+    private ArrayList<Block> blockList;
+    private ArrayList<ArrayList<Block>> testFrameSet;
+
+    public DateHelperCombinatorialTestGenerator() {
+        blockList = new ArrayList<>();
+        testFrameSet = new ArrayList<>();
+    }
+
+    public void generate(String input, combinationTypes type) {
         try {
-            //TODO: add file path to input
-            BufferedReader reader = new BufferedReader(new FileReader("addinput.txt")); //TODO: add file path to input
-            // Line structure should be: Block Id, Boundary, Characteristics, Constraints
-            String line;
+            BufferedReader reader = new BufferedReader(new FileReader(input));
+            // Line structure should be: Block Id, Properties, Constraints
+            String line = reader.readLine();
 
-            while((line = reader.readLine()) != null) {
-                blockString.add(line);
+
+            while ((line = reader.readLine()) != null) {
+                String[] temp = line.split(",", -1); // added -1 delimiter to account for empty constraints.
+                String id = "";
+                ArrayList<String> properties = new ArrayList<>();
+                ArrayList<String> constraints = new ArrayList<>();
+
+                // Block ID
+                id = temp[0];
+                // Properties
+                Collections.addAll(properties, temp[1].replace(" ","").split("[\\[\\]]+"));
+                properties.removeIf(String::isEmpty);
+
+                blockList.add(new Block(id, properties, constraints));
             }
         } catch (IOException e) {
             e.printStackTrace();
-        }
-
-        // Create test frames for each block.
-        for (String block: blockString){
-            // Read each block and generate test cases based on constraints
-
         }
 
         // Combine the various test frames generated based on the what typ of combination was inputted
