@@ -1,0 +1,7 @@
+#TC_ID,a,b,c
+#TC_ID-1,0.0,5,3
+#TC_ID-3,1e-15,5,3
+#TC_ID-5,nan,5,3
+#TC_ID-8,2.0,1e+55,3
+#TC_ID-9,2.0,nan,3
+#TC_ID-12,2.0,5,nan
