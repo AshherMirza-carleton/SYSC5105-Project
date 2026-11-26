@@ -1,4 +1,5 @@
 import csv
+import math
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import List
@@ -8,6 +9,12 @@ class property(Enum):
     EMPTY = 0
     A_NON_ZERO = 1
     A_ZERO = 2
+
+
+def format_value(value: float) -> str:
+    if isinstance(value, float) and math.isnan(value):
+        return "NaN"
+    return str(value)
 
 
 @dataclass
@@ -47,8 +54,8 @@ data = [
         Block("A1", 2.0, description = "a=positive", properties=property.A_NON_ZERO, is_error=False, is_single=False, is_base_choice=True),
         Block("A2", 0.0, description = "a=negative", properties=property.A_ZERO, is_error=True),
         Block("A3", -2.0, description = "a=zero", properties=property.A_NON_ZERO),
-        Block("A4", 1.0e-15,description = "a=near_zero_on_point", properties=property.A_NON_ZERO, is_error=True),
-        Block("A5", 1.0e-16, description = "a=near_zero_off_point", properties=property.A_NON_ZERO, is_single=True),
+        Block("A4", 1.0e-16,description = "a=near_zero_on_point", properties=property.A_NON_ZERO, is_error=True),
+        Block("A5", 1.0e-15, description = "a=near_zero_off_point", properties=property.A_NON_ZERO, is_single=True),
         Block("A6", float('NaN'), description = "a=not_a_number", properties=property.A_NON_ZERO, is_error=True)
     ]),
     Parameter("b",[
@@ -80,13 +87,13 @@ def find_happy_path(parameters: List[Parameter]):
         test_case.append( base_choice.value)
         base_properties.append(base_choice.properties)
 
-    test_case = ["#TC_ID-0"] + test_case
     return base_choices, test_frame_ids, test_case, base_properties
 
 
 def generate_test_frames(parameters: List[Parameter]):
     base_choices, happy_frame_ids, happy_case, base_properties = find_happy_path(parameters)
-    valid_case_data = [happy_case.copy()]
+    valid_case_data =  []
+    valid_case_data.append(["TC_ID-0"] + happy_case.copy())
     error_case_data = []
     test_frame_data = [
         TestFrame(
@@ -121,13 +128,13 @@ def generate_test_frames(parameters: List[Parameter]):
 
             if block.is_error:
                 frame_type = "[ERROR]"
-                error_case_data.append(["#TC_ID-" + str(test_id)] + test_case)
+                error_case_data.append(["TC_ID-" + str(test_id)] + test_case)
             elif block.is_single:
                 frame_type = "[SINGLE]"
-                valid_case_data.append(["#TC_ID-" + str(test_id)] + test_case)
+                valid_case_data.append(["TC_ID-" + str(test_id)] + test_case)
             else:
                 frame_type = "[STANDARD]"
-                valid_case_data.append(["#TC_ID-" + str(test_id)] + test_case)
+                valid_case_data.append(["TC_ID-" + str(test_id)] + test_case)
 
             test_frame_data.append(
                 TestFrame(
@@ -151,9 +158,9 @@ def write_test_frames(test_frame_data: List[TestFrame]) -> None:
             print(test_frame.frame, file=file)
             print("    Case: ", end="", file=file)
             print(
-                "(a = " + str(test_frame.case[0])
-                + ", b = " + str(test_frame.case[1])
-                + ", c = " + str(test_frame.case[2]) + ") ",
+                "(a = " + format_value(test_frame.case[0])
+                + ", b = " + format_value(test_frame.case[1])
+                + ", c = " + format_value(test_frame.case[2]) + ") ",
                 file=file,
             )
             print("    Test Case ID: ", test_frame.caseId + "\n", file=file)
@@ -162,8 +169,14 @@ def write_test_frames(test_frame_data: List[TestFrame]) -> None:
 def write_case_file(filename: str, case_data: List[list]) -> None:
     with open(filename, mode="w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
-        writer.writerow(["#TC_ID", "a", "b", "c"])
-        writer.writerows(case_data)
+        writer.writerow(["TC_ID", "a", "b", "c"])
+        writer.writerows(
+            [
+                format_value(value) if isinstance(value, float) else value
+                for value in row
+            ]
+            for row in case_data
+        )
 
 
 def generate_test_frame(parameters: List[Parameter]):
