@@ -1,12 +1,14 @@
-from typing import  List
-from enum import Enum
+import csv
 from dataclasses import dataclass, field
-import csv 
+from enum import Enum
+from typing import List
+
 
 class property(Enum):
-    EMPTY = 0x00
-    A_NON_ZERO = 0x01
-    A_ZERO = 0x02
+    EMPTY = 0
+    A_NON_ZERO = 1
+    A_ZERO = 2
+
 
 @dataclass
 class Block:
@@ -19,26 +21,26 @@ class Block:
     is_single: bool = False
     is_base_choice: bool = False
 
+
 @dataclass
 class TestFrame:
     id: str = "Frame: "
-    type: str = "[STANDARD]" 
+    type: str = "[STANDARD]"
     frame: list[str] = field(default_factory=list)
     case: list[float] = field(default_factory=list)
     caseId: str = "TC_"
+
 
 test_frame_filename = "QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_TF_Quadratic.csv"
 valid_case_filename = "QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_VALID_TC_Quadratic.csv"
 error_case_filename = "QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_ERROR_TC_Quadratic.csv"
 
-valid_case_data = []
-error_case_data = []
-test_frame_data = []
 
 @dataclass
 class Parameter:
     name: str
     blocks: list[Block]
+
 
 data = [
     Parameter("a",[
@@ -64,149 +66,112 @@ data = [
     ]),
 ]
 
+
 def find_happy_path(parameters: List[Parameter]):
-    base_choice = []
-    test_frame = []
+    base_choices = []
+    test_frame_ids = []
     test_case = []
-    bc_prop = []
+    base_properties = []
 
     for param in parameters:
-        for block in param.blocks:
-            if block.is_base_choice:
-                base_choice.append(block)
-                test_frame.append(block.id)
-                test_case.append(block.value)
-                bc_prop.append(block.properties)
-                break
-    valid_case_data.append(test_case)
-    
-    frame = TestFrame(
-        id = "TF_ID-0",
-        type="[STANDARD]",
-        frame=[base_choice[0].description, base_choice[1].description, base_choice[2].description],
-        case=test_case,
-        caseId="TC_ID-0"
+        base_choice = next(block for block in param.blocks if block.is_base_choice)
+        base_choices.append(base_choice)
+        test_frame_ids.append(base_choice.id)
+        test_case.append( base_choice.value)
+        base_properties.append(base_choice.properties)
+
+    test_case = ["#TC_ID-0"] + test_case
+    return base_choices, test_frame_ids, test_case, base_properties
+
+
+def generate_test_frames(parameters: List[Parameter]):
+    base_choices, happy_frame_ids, happy_case, base_properties = find_happy_path(parameters)
+    valid_case_data = [happy_case.copy()]
+    error_case_data = []
+    test_frame_data = [
+        TestFrame(
+            id="TF_ID-0",
+            type="[STANDARD]",
+            frame=[choice.description for choice in base_choices],
+            case=happy_case.copy(),
+            caseId="TC_ID-0",
         )
-    test_frame_data.append(frame)
-    return [base_choice, test_frame, test_case, bc_prop]
+    ]
+
+    test_id = 1
+    for param_index, parameter in enumerate(parameters):
+        for block in parameter.blocks:
+            if block.id in happy_frame_ids:
+                continue
+
+            remaining_properties = base_properties.copy()
+            remaining_properties.remove(base_choices[param_index].properties)
+            constraints_satisfied = not block.constrain or all(
+                constraint in remaining_properties
+                for constraint in block.constrain
+            )
+            if not constraints_satisfied:
+                test_id += 1
+                continue
+
+            selected_choices = base_choices.copy()
+            selected_choices[param_index] = block
+            test_case = happy_case.copy()
+            test_case[param_index] = block.value
+
+            if block.is_error:
+                frame_type = "[ERROR]"
+                error_case_data.append(["#TC_ID-" + str(test_id)] + test_case)
+            elif block.is_single:
+                frame_type = "[SINGLE]"
+                valid_case_data.append(["#TC_ID-" + str(test_id)] + test_case)
+            else:
+                frame_type = "[STANDARD]"
+                valid_case_data.append(["#TC_ID-" + str(test_id)] + test_case)
+
+            test_frame_data.append(
+                TestFrame(
+                    id="TF_ID-" + str(test_id),
+                    type=frame_type,
+                    frame=[choice.description for choice in selected_choices],
+                    case=test_case,
+                    caseId="TC_ID-" + str(test_id),
+                )
+            )
+            test_id += 1
+
+    return test_frame_data, valid_case_data, error_case_data
+
+
+def write_test_frames(test_frame_data: List[TestFrame]) -> None:
+    with open(test_frame_filename, mode="w", newline="", encoding="utf-8") as file:
+        for test_frame in test_frame_data:
+            print(test_frame.id + " " + test_frame.type, file=file)
+            print("    Frame: ", end="", file=file)
+            print(test_frame.frame, file=file)
+            print("    Case: ", end="", file=file)
+            print(
+                "(a = " + str(test_frame.case[0])
+                + ", b = " + str(test_frame.case[1])
+                + ", c = " + str(test_frame.case[2]) + ") ",
+                file=file,
+            )
+            print("    Test Case ID: ", test_frame.caseId + "\n", file=file)
+
+
+def write_case_file(filename: str, case_data: List[list]) -> None:
+    with open(filename, mode="w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(["#TC_ID", "a", "b", "c"])
+        writer.writerows(case_data)
+
 
 def generate_test_frame(parameters: List[Parameter]):
-    [bs, hp_tf, hp_tc, bc_prop] = find_happy_path(parameters)
-
-    TC_ID = "#TC_ID"
-    TF_ID = "#TF_ID"
-    id = 1;
-    # Extract all error cases
-    for p_idx, param in enumerate(parameters):
-        for blk in param.blocks:
-            #Skip if block is already covered in happy path
-            if blk.id in hp_tf:
-                continue
-            # Extract all error cases
-            if blk.is_error:
-                bs_copy = bs.copy()
-                new_tf = hp_tf.copy()
-                new_tc = hp_tc.copy()
-                new_bc_prop = bc_prop.copy()
-                new_bc_prop.remove(bs[p_idx].properties)
-
-                # Check for constain
-                if not blk.constrain or all(
-                    constraint in new_bc_prop
-                    for constraint in blk.constrain
-                ):
-                    bs_copy[p_idx] = blk
-                    new_tf[p_idx] = blk.id
-                    new_tc[p_idx] = blk.value
-                    new_tf.insert(0, TF_ID + "-" + str(id))
-                    new_tc.insert(0, TC_ID + "-" + str(id))
-
-                    frame = TestFrame(
-                            id = "TF_ID" + "-" + str(id),
-                            type="[ERROR]",
-                            frame=[bs_copy[0].description, bs_copy[1].description, bs_copy[2].description],
-                            case=new_tc[1:],
-                            caseId=("TC_ID-" + str(id))
-                            )
-                    test_frame_data.append(frame)
-                    error_case_data.append(new_tc)
-            elif blk.is_single:
-                bs_copy = bs.copy()
-                new_tf = hp_tf.copy()
-                new_tc = hp_tc.copy()
-                new_bc_prop = bc_prop.copy()
-                new_bc_prop.remove(bs[p_idx].properties)
-
-                # Check for constain
-                if not blk.constrain or all(
-                    constraint in new_bc_prop
-                    for constraint in blk.constrain
-                ):
-                    bs_copy[p_idx] = blk
-                    new_tf[p_idx] = blk.id
-                    new_tc[p_idx] = blk.value
-                    new_tf.insert(0, TF_ID + "-" + str(id))
-                    new_tc.insert(0, TC_ID + "-" + str(id))
-                    frame = TestFrame(
-                            id = "TF_ID" + "-" + str(id),
-                            type="[SINGLE]",
-                            frame=[bs_copy[0].description, bs_copy[1].description, bs_copy[2].description],
-                            case=new_tc[1:],
-                            caseId=("TC_ID-" + str(id))
-                            )
-                    test_frame_data.append(frame)
-                    valid_case_data.append(new_tc)
-            else:
-                bs_copy = bs.copy()
-                new_tf = hp_tf.copy()
-                new_tc = hp_tc.copy()
-                new_bc_prop = bc_prop.copy()
-                new_bc_prop.remove(bs[p_idx].properties)
-
-                # Check for constain
-                if not blk.constrain or all(
-                    constraint in new_bc_prop
-                    for constraint in blk.constrain
-                ):
-                    bs_copy[p_idx] = blk
-                    new_tf[p_idx] = blk.id
-                    new_tc[p_idx] = blk.value
-                    new_tf.insert(0, TF_ID + "-" + str(id))
-                    new_tc.insert(0, TC_ID + "-" + str(id))
-                    frame = TestFrame(
-                            id = "TF_ID" + "-" + str(id),
-                            type="[STANDARD]",
-                            frame=[bs_copy[0].description, bs_copy[1].description, bs_copy[2].description],
-                            case=new_tc[1:],
-                            caseId=("TC_ID-" + str(id))
-                            )
-                    test_frame_data.append(frame)
-                    valid_case_data.append(new_tc)
-            id = id + 1
-
+    test_frame_data, valid_case_data, error_case_data = generate_test_frames(parameters)
+    write_test_frames(test_frame_data)
+    write_case_file(error_case_filename, error_case_data)
+    write_case_file(valid_case_filename, valid_case_data)
 
 
 if __name__ == "__main__":
     generate_test_frame(data)
-
-        
-headers_TF = ["#TF_ID", "a", "b", "c"]
-with open(test_frame_filename, mode="w", newline="", encoding="utf-8") as file:
-    for tf in test_frame_data:
-        print(tf.id + " " + tf.type, file=file)
-        print("    Frame: ", end ="", file=file)
-        print(tf.frame, file=file)
-        print("    Case: ", end ="", file=file)
-        print("(a = " + str(tf.case[0]) + ", b = " +  str(tf.case[1]) + ", c = " + str(tf.case[2]) + ") ", file=file)
-        print("    Test Case ID: ", tf.caseId + "\n", file=file)
-
-headers_TC = ["#TC_ID","a", "b", "c"]
-with open(error_case_filename, mode="w", newline="", encoding="utf-8") as file:
-    writer = csv.writer(file)
-    writer.writerow(headers_TC)
-    writer.writerows(error_case_data) # Writes all dictionary rows
-
-with open(valid_case_filename, mode="w", newline="", encoding="utf-8") as file:
-    writer = csv.writer(file)
-    writer.writerow(headers_TC)
-    writer.writerows(valid_case_data) # Writes all dictionary rows
