@@ -38,7 +38,7 @@ class TestFrame:
     caseId: str = "TC_"
 
 
-test_frame_filename = "QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_TF_Quadratic.csv"
+test_frame_filename = "QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_TF_Quadratic.txt"
 valid_case_filename = "QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_VALID_TC_Quadratic.csv"
 error_case_filename = "QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_ERROR_TC_Quadratic.csv"
 

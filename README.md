@@ -44,7 +44,9 @@ QuadraticEquationSolver
 
     * The details of the category partition testing is provided in [CategoryPatitionTesting.md](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/categorypartitiontesting/CategoryPatitionTesting.md)
     * The code for the category partition testing is provided in [QuadraticCategoryPartitionTest.java](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/categorypartitiontesting/QuadraticCategoryPartitionTest.java) and [ValidateInputCategoryPartitionTest.java](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/categorypartitiontesting/ValidateInputCategoryPartitionTest.java)
-    * The test data for the category partition testing is provided in [CategoryPartitionTest_ERROR_Quadratic.csv](QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_ERROR_Quadratic.csv), [CategoryPartitionTest_VALID_Quadratic.csv](QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_VALID_Quadratic.csv) and [CategoryPartitionTest_VALID_ValidateInput.csv](QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_VALID_ValidateInput.csv)
+    * The code for generating the test data for the category partition testing is provided in [CP_TestCaseGenerator.py](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/categorypartitiontesting/CP_TestCaseGenerator.py)
+    * The test generated test frame is present in [CategoryPartitionTest_TF_Quadratic.txt](QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_TF_Quadratic.txt)
+    * The test data for the category partition testing is provided in [CategoryPartitionTest_ERROR_Quadratic.csv](QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_ERROR_TC_Quadratic.csv), [CategoryPartitionTest_VALID_Quadratic.csv](QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_VALID_TC_Quadratic.csv) and [CategoryPartitionTest_VALID_ValidateInput.csv](QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_VALID_ValidateInput.csv)
 
 - **Metamorphic Testing** : 
 
