@@ -1,0 +1,65 @@
+TF_ID-0 [STANDARD]
+    Frame: ['a=positive', 'b=positive', 'c=positive']
+    Case: (a = 2.0, b = 5.0, c = 3.0) 
+    Test Case ID:  TC_ID-0
+
+TF_ID-1 [ERROR]
+    Frame: ['a=negative', 'b=positive', 'c=positive']
+    Case: (a = 0.0, b = 5.0, c = 3.0) 
+    Test Case ID:  TC_ID-1
+
+TF_ID-2 [STANDARD]
+    Frame: ['a=zero', 'b=positive', 'c=positive']
+    Case: (a = -2.0, b = 5.0, c = 3.0) 
+    Test Case ID:  TC_ID-2
+
+TF_ID-3 [ERROR]
+    Frame: ['a=near_zero_on_point', 'b=positive', 'c=positive']
+    Case: (a = 1e-16, b = 5.0, c = 3.0) 
+    Test Case ID:  TC_ID-3
+
+TF_ID-4 [SINGLE]
+    Frame: ['a=near_zero_off_point', 'b=positive', 'c=positive']
+    Case: (a = 1e-15, b = 5.0, c = 3.0) 
+    Test Case ID:  TC_ID-4
+
+TF_ID-5 [ERROR]
+    Frame: ['a=not_a_number', 'b=positive', 'c=positive']
+    Case: (a = NaN, b = 5.0, c = 3.0) 
+    Test Case ID:  TC_ID-5
+
+TF_ID-6 [STANDARD]
+    Frame: ['a=positive', 'b=zero', 'c=positive']
+    Case: (a = 2.0, b = 0.0, c = 3.0) 
+    Test Case ID:  TC_ID-6
+
+TF_ID-7 [STANDARD]
+    Frame: ['a=positive', 'b=neagtive', 'c=positive']
+    Case: (a = 2.0, b = -5.0, c = 3.0) 
+    Test Case ID:  TC_ID-7
+
+TF_ID-8 [ERROR]
+    Frame: ['a=positive', 'b=extreamly_large', 'c=positive']
+    Case: (a = 2.0, b = 1e+55, c = 3.0) 
+    Test Case ID:  TC_ID-8
+
+TF_ID-9 [ERROR]
+    Frame: ['a=positive', 'b=not_a_number', 'c=positive']
+    Case: (a = 2.0, b = NaN, c = 3.0) 
+    Test Case ID:  TC_ID-9
+
+TF_ID-10 [STANDARD]
+    Frame: ['a=positive', 'b=positive', 'c=zero']
+    Case: (a = 2.0, b = 5.0, c = 0.0) 
+    Test Case ID:  TC_ID-10
+
+TF_ID-11 [STANDARD]
+    Frame: ['a=positive', 'b=positive', 'c=negative']
+    Case: (a = 2.0, b = 5.0, c = -5.0) 
+    Test Case ID:  TC_ID-11
+
+TF_ID-12 [ERROR]
+    Frame: ['a=positive', 'b=positive', 'c=not_a_number']
+    Case: (a = 2.0, b = 5.0, c = NaN) 
+    Test Case ID:  TC_ID-12
+
