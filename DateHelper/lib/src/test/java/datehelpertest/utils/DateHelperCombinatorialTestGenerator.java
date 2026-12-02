@@ -130,11 +130,11 @@ public class DateHelperCombinatorialTestGenerator {
                 if (entrySetJ.getKey() <= curr){
                     continue;
                 }
-                for (Block blockI: characteristicListI) {
-                    for (Block blockJ : entrySetJ.getValue()) {
+                for (Block block1: characteristicListI) {
+                    for (Block block2 : entrySetJ.getValue()) {
                         ArrayList<Block> testFrame = new ArrayList<>();
-                        testFrame.add(blockI);
-                        testFrame.add(blockJ);
+                        testFrame.add(block1);
+                        testFrame.add(block2);
                         if (!testFrameSet.contains(testFrame)){
                             testFrameSet.add(testFrame);
                         }

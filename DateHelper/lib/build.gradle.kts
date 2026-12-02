@@ -1,3 +1,5 @@
+//AI Use: AI was used in this build file to fix issues with enabling the mockitoAgent
+
 plugins {
     // Android library + PIT + jacoco
     id("com.android.library")

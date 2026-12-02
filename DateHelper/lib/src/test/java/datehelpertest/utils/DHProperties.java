@@ -10,6 +10,9 @@ public enum DHProperties {
     // Time properties
     TODAY_TIME,YESTERDAY_TIME,TOMORROW_TIME,
     // Date properties
-
+    VALID_DATE, INVALID_DATE
     // Date enum specific properties
+
 }
+
+

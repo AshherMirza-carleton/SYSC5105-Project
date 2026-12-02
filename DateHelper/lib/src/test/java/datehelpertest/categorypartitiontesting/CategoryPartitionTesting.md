@@ -48,31 +48,16 @@ testing the functionality of the class as a date converter and not as an Android
 ## Step 2: Identify parameters for each unit.
 ### Tabulated list of parameters for each unit.
 
-| Unit # | Parameters        |
-|--------|-------------------|
-| 1      | timestamp(long)   |
-| 2      | timestamp(String) |
-| 3      | time(long)        |
-| 4      | time(string)      |
-| 5      | time(long)        |
-| 6      | time(string)      |
-| 7      | time(long)        |
-| 8      | old(String)       |
-|        | newDate(String)   |
-|        | dateFormats(Enum) |
-| 9      | old(String)       |
-|        | newDate(String)   |
-|        | dateFormats(Enum) |
-| 10     | old(String)       |
-|        | newDate(String)   |
-|        | dateFormats(Enum) |
-| 11     | date(String)      |
-| 12     | date(String)      |
-|        | dateFormats(Enum) |
-| 13     | dateFormats(Enum) |
-| 14     | dateFormats(Enum) |
-|        | date(long)        |
-| 15     | numOfDays(int)    |
+| Unit # | Parameters                                         |
+|--------|----------------------------------------------------|
+| unit 1 | old String,newDate String, dateFormats DateFormats |
+| unit 2 | old String,newDate String, dateFormats DateFormats |
+| unit 3 | old String,newDate String, dateFormats DateFormats |
+| unit 4 | date String                                        |
+| unit 5 | date String, dateFormats DateFormats               |
+| unit 6 | dateFormats DateFormats                            |
+| unit 7 | dateFormats DateFormats, date long                 |
+| unit 8 | numOfDays int                                      |
 
 ## Step 3: Characteristics, Blocks, Constraints
 ### Unit 1:
