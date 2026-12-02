@@ -21,7 +21,7 @@ public class Block {
         }
     }
 
-    public boolean isConstraint(String c){
+    public boolean isConstraint(DHProperties c){
         return constraints.contains(c);
     }
 

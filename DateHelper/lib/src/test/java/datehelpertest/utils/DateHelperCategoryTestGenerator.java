@@ -9,10 +9,12 @@ public class DateHelperCategoryTestGenerator {
 
     private ArrayList<Block> blockList;
     private ArrayList<ArrayList<Block>> testFrameSet;
+    private ArrayList<ArrayList<Block>> errorTestFrameSet;
 
     public DateHelperCategoryTestGenerator(){
         blockList = new ArrayList<>();
         testFrameSet = new ArrayList<>();
+        errorTestFrameSet = new ArrayList<>();
     }
 
     public void generate(String input) {
@@ -64,21 +66,32 @@ public class DateHelperCategoryTestGenerator {
         // Change a single block from base path and add it to the set.
         for (Block b1 : blockList) {
             for (Block b2 : basePath) {
-                if (b1.getId().charAt(0) == b2.getId().charAt(0)) {
+                // Check for single constraint
+                if (b1.isConstraint(DHProperties.SINGLE)){
+                    ArrayList<Block> testFrame = new ArrayList<>();
+                    testFrame.add(b2);
+                    if (!testFrameSet.contains(testFrame)) {
+                        testFrameSet.add(testFrame);
+                    }
+                }
+                // Everything else
+                else if (b1.getId().charAt(0) == b2.getId().charAt(0)) {
                     // Reset base path
                     ArrayList<Block> testFrame = new ArrayList<>(List.copyOf(basePath));
                     // Replace base block with new block
                     testFrame.set(testFrame.indexOf(b2), b1);
-                    if (!testFrameSet.contains(testFrame)) {
+                    // Check if non-error path?
+                    if (!testFrameSet.contains(testFrame) && !b1.isConstraint(DHProperties.ERROR)) {
                         testFrameSet.add(testFrame);
+                    }
+                    else if (!testFrameSet.contains(errorTestFrameSet) && b1.isConstraint(DHProperties.ERROR)) {
+                        errorTestFrameSet.add(testFrame);
                     }
                 }
             }
         }
 
         // Base on the possible test frames, generate test cases.
-        //TODO: add method to generate the test case and write to new file.
-
         // Loop through and generate actual values.
 
         // Write to CSV
