@@ -1,77 +1,43 @@
 # Category-Partition Testing - Date Helper
 
 ## Step 1: Identify the units under test
-### Unit 1: prettifyDate Function, long param
 
-```java
-String prettifyDate(long timestamp);
-```
-
-### Unit 2: prettifyDate Function, String param
-```java
-String prettifyDate(String timestamp);
-```
-### Unit 3: getDateOnly Function, long param
-```java
-String getDateOnly(long date);
-```
-
-### Unit 4: getDateOnly Function, String param
-```java
-long getDateOnly(String date);
-```
-
-### Unit 5: getDateAndTime Function, long param
-```java
-String getDateAndTime(long time);
-```
-
-### Unit 6: getDateAndTime Function, String param
-```java
-String getDateAndTime(String time);
-```
-
-### Unit 7: getTimeOnly Function
-```java
-String getTimeOnly(long time);
-```
-
-### Unit 8: getDaysBetweenTwoDate Function
+### Unit 1: getDaysBetweenTwoDate Function
 ```java
 Long getDaysBetweenTwoDate(String old, String newDate, DateFormats dateFormats);
 ```
 
-### Unit 9: getHoursBetweenTwoDate Function
+### Unit 2: getHoursBetweenTwoDate Function
 ```java
 Long getHoursBetweenTwoDate(String old, String newDate, DateFormats dateFormats);
 ```
 
-### Unit 10: getMinutesBetweenTwoDates Function
+### Unit 3: getMinutesBetweenTwoDates Function
 ```java
 Long getMinutesBetweenTwoDates(String old, String newDate, DateFormats dateFormats);
 ```
 
-### Unit 11: parseAnyDate Function
+### Unit 4: parseAnyDate Function
 ```java
 long parseAnyDate(String date);
 ```
 
-### Unit 12: parseDate Function
+### Unit 5: parseDate Function
 ```java
 long parseDate(String date, DateFormats dateFormats);
 ```
 
-### Unit 13: getDesiredFormat Function, single param
+### Unit 6: getDesiredFormat Function, single param
 ```java
 String getDesiredFormat(DateFormats formats);
 ```
 
-### Unit 14: getDesiredFormat Function, double param
+### Unit 7: getDesiredFormat Function, double param
 ```java
 tring getDesiredFormat(DateFormats formats, long date);
 ```
 
-### Unit 15: getDateFromDays
+### Unit 8: getDateFromDays
 ```java
 String getDateFromDays(int numOfDays);
 ```
