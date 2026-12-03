@@ -61,16 +61,29 @@ testing the functionality of the class as a date converter and not as an Android
 
 ## Step 3: Characteristics, Blocks, Constraints
 ### Unit 1:
-| Parameter | Characteristic                  | Block ID | Description                       | Properties                           | Constraints   |
-|-----------|---------------------------------|----------|-----------------------------------|--------------------------------------|---------------|
-| timestamp | C1:What epoch is being inputed? | A1       | Post-Epoch > 0                    | [BASE]<br/>[NON_ZERO]<br/>[POSITIVE] |               |
-|           |                                 | A2       | Unix Epoch = 0                    | [ZERO]                               |               |
-|           |                                 | A3       | Pre-Epoch  < 0                    | [NON-ZERO]<br/>[NEGATIVE]            |               |
-|           |                                 | A4       | Way into the future               | [POSITIVE_EX]                        | [SINGLE]      |
-|           |                                 | A5       | Way into the past                 | [NEGATIVE_EX]                        | [SINGLE]      |
-|           | C2:Is it 'today'?               | A6       | Yesterday < Today 00:00:00        | [YESTERDAY_TIME]                     | [if POSITIVE] |
-|           |                                 | A7       | Today, [00:00:00, 12:59:59.999pm] | [BASE]<br/>[TODAY_TIME]              | [if POSITIVE] |
-|           |                                 | A8       | Tomorrow > Today 12:59:59.999pm   | [TOMORROW_TIME]                      | [if POSITIVE] |
+| Parameter | Characteristic                      | Block ID | Description | Properties | Constraints |
+|-----------|-------------------------------------|----------|-------------|------------|-------------|
+| old       | Is the old date before the new date | A1       | Same date   |
 
 ### Unit 2:
+| Parameter | Characteristic | Block ID | Description | Properties | Constraints |
+|-----------|----------------|----------|-------------|------------|-------------|
+
+### Unit 3:
+
+
+### Unit 4:
+
+
+### Unit 5:
+
+
+### Unit 6:
+
+
+### Unit 7:
+
+
+### Unit 8:
+
 

@@ -92,12 +92,28 @@ public class DateHelperCategoryTestGenerator {
         }
 
         // Base on the possible test frames, generate test cases.
-        // Loop through and generate actual values.
+        // Loop through and generate test cases from valid test frame.
+        for (ArrayList<Block> testCaseList : testFrameSet){
+            //TODO: add test case generation for valid test frame
+            StringBuilder casePrint = new StringBuilder();
+            for (Block b: testCaseList){
+                for (DHProperties properties : b.getProperties()) {
+                    //TODO: add test case generation for valid test frame
 
-        // Write to CSV
-    }
+                    //TODO: write to csv
+                }
+            }
+        }
+        // Loop through and generate test cases from error test frame.
+        for (ArrayList<Block> testCaseList : errorTestFrameSet){
+            //TODO: add test case generation for valid test frame
+            for (Block b: testCaseList){
+                for (DHProperties properties : b.getProperties()) {
+                    //TODO: add test case generation for valid test frame
 
-    private String generateFrame(String validTestFrame){
-        return "";
+                    //TODO: write to csv
+                }
+            }
+        }
     }
 }

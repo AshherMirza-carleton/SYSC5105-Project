@@ -47,7 +47,6 @@ public class DateHelperCombinatorialTestGenerator {
         }
 
         // Combine the various test frames generated based on the what typ of combination was inputted
-        // TODO: Add combination functionality.
         switch (type) {
             case ACoC -> combineACoC('A', new ArrayList<>());
             case ECC -> combineECC();
