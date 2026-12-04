@@ -13,6 +13,10 @@ public class ParseDateTest {
     @BeforeAll
     static void setUp() {
         DateHelperCategoryTestGenerator gen = new DateHelperCategoryTestGenerator();
+        // parse date one
+        gen.generate("");
+        // parse date two
+        gen.generate("");
     }
 
     // One param parse date

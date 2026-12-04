@@ -19,13 +19,11 @@ public class GetBetweenTwoDatesTest {
     static void setUp() {
         // dateUtilsMock = mockStatic(DateUtils.class);
         DateHelperCategoryTestGenerator gen = new DateHelperCategoryTestGenerator();
+        // gen get--betweendates
+        gen.generate("");
+        // gen dateFromDays
+        gen.generate("");
     }
-
-//    @AfterEach
-//    public void tearDown() {
-//        // Mandatory: closes the static mock after every test method
-//        dateUtilsMock.close();
-//    }
 
     @ParameterizedTest
     @CsvFileSource(resources = "",numLinesToSkip = 1)
