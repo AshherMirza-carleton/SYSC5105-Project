@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import datehelper.DateHelper;
 import datehelpertest.utils.DateHelperCategoryTestGenerator;
 
-public class CategoryTestSuite {
+public class CategoryPartitioningTests {
     // private MockedStatic<DateUtils> dateUtilsMock;
 
     @BeforeAll
