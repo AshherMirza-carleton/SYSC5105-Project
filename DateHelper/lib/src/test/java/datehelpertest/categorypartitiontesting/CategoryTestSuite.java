@@ -1,9 +1,6 @@
 package datehelpertest.categorypartitiontesting;
 
-import android.text.format.DateUtils;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
@@ -12,16 +9,24 @@ import static org.junit.jupiter.api.Assertions.*;
 import datehelper.DateHelper;
 import datehelpertest.utils.DateHelperCategoryTestGenerator;
 
-public class GetBetweenTwoDatesTest {
+public class CategoryTestSuite {
     // private MockedStatic<DateUtils> dateUtilsMock;
 
     @BeforeAll
     static void setUp() {
         // dateUtilsMock = mockStatic(DateUtils.class);
         DateHelperCategoryTestGenerator gen = new DateHelperCategoryTestGenerator();
-        // gen get--betweendates
+        // gen getDaysBetween
+        gen.generate("");
+        // gen getHoursBetween
+        gen.generate("");
+        // gen getMinutesBetween
         gen.generate("");
         // gen dateFromDays
+        gen.generate("");
+        // parse date one
+        gen.generate("");
+        // parse date two
         gen.generate("");
     }
 
@@ -51,5 +56,37 @@ public class GetBetweenTwoDatesTest {
     void getDateFromDaysTest(int num, String expectedDate){
         String result = DateHelper.getDateFromDays(num);
         assertEquals(result, expectedDate);
+    }
+
+    // One param parse date
+    @ParameterizedTest
+    @CsvFileSource(resources = "",numLinesToSkip = 1)
+    void parseOneParamTest(String date, long expectedFormat){
+        long result = DateHelper.parseAnyDate(date);
+        assertEquals(result,expectedFormat);
+    }
+
+    // Two param parse date
+    @ParameterizedTest
+    @CsvFileSource(resources = "",numLinesToSkip = 1)
+    void parseTwoParamTest(String date, DateHelper.DateFormats format, long expectedFormat){
+        long result = DateHelper.parseDate(date,format);
+        assertEquals(result,expectedFormat);
+    }
+
+    // One param desired format
+    @ParameterizedTest
+    @CsvFileSource(resources = "",numLinesToSkip = 1)
+    void getDesiredFormatOneParamTest(DateHelper.DateFormats format, String expectedFormat){
+        String result = DateHelper.getDesiredFormat(format);
+        assertEquals(result,expectedFormat);
+    }
+
+    // Two param desired format
+    @ParameterizedTest
+    @CsvFileSource(resources = "",numLinesToSkip = 1)
+    void getDesiredFormatTwoParamTest(DateHelper.DateFormats format, long date, String expectedFormat){
+        String result = DateHelper.getDesiredFormat(format,date);
+        assertEquals(result,expectedFormat);
     }
 }
