@@ -42,7 +42,7 @@ tring getDesiredFormat(DateFormats formats, long date);
 String getDateFromDays(int numOfDays);
 ```
 
-*We are omitting testing UI elements (i.e, the dialog functions) as it is outside the scope of this course. We are only 
+*Note: We are omitting testing UI elements (i.e, the dialog functions) as it is outside the scope of this course. We are only 
 testing the functionality of the class as a date converter and not as an Android UI element.*
 
 ## Step 2: Identify parameters for each unit.
@@ -60,30 +60,96 @@ testing the functionality of the class as a date converter and not as an Android
 | unit 8 | numOfDays int                                      |
 
 ## Step 3: Characteristics, Blocks, Constraints
-### Unit 1:
-| Parameter | Characteristic                      | Block ID | Description | Properties | Constraints |
-|-----------|-------------------------------------|----------|-------------|------------|-------------|
-| old       | Is the old date before the new date | A1       | Same date   |
-
-### Unit 2:
-| Parameter | Characteristic | Block ID | Description | Properties | Constraints |
-|-----------|----------------|----------|-------------|------------|-------------|
-
-### Unit 3:
-
-
-### Unit 4:
-
-
-### Unit 5:
-
-
-### Unit 6:
+### Unit 1: getDaysBetweenTwoDate
+| Parameter  | Characteristic                | Block ID | Description           | Properties                 | Constraints |
+|------------|-------------------------------|----------|-----------------------|----------------------------|-------------|
+| old        | Is the old date a valid date? | A1       | valid date string     | [VALID_DATE]<br/>[BASE]    |             |
+|            |                               | A2       | invalid date string   | [INVALID_DATE]             |             |
+|            |                               | A3       | empty string          | [EMPTY]                    |             |
+|            |                               | A4       | null                  | [NULL]                     | [SINGLE]    |
+|            | Does old equal new?           | A5       | same date             | [OLDER_DATE]               |             |
+|            |                               | A6       | earlier then new date | [NEWER_DATE]               |             |
+|            |                               | A7       | later then new date   | [SAME_DATE]                |             |
+| new        | Is the new date a valid date? | B1       | valid date string     | [VALID_DATE]<br/>[BASE]    |             |
+|            |                               | B2       | invalid date string   | [INVALID_DATE]             |             |
+|            |                               | B3       | empty string          | [EMPTY]                    |             |
+|            |                               | B4       | null                  | [NULL]                     | [SINGLE]    |
+| dateFormat | Is the enum valid?            | C1       | null                  | [NULL]                     | [SINGLE]    |
+|            |                               | C2       | all valid enums       | [ALL_DATE_ENUM]<br/>[BASE] |             |
 
 
-### Unit 7:
+### Unit 2: getHoursBetweenTwoDate
+| Parameter  | Characteristic                | Block ID | Description           | Properties                 | Constraints |
+|------------|-------------------------------|----------|-----------------------|----------------------------|-------------|
+| old        | Is the old date a valid date? | A1       | valid date string     | [VALID_DATE]<br/>[BASE]    |             |
+|            |                               | A2       | invalid date string   | [INVALID_DATE]             |             |
+|            |                               | A3       | empty string          | [EMPTY]                    |             |
+|            |                               | A4       | null                  | [NULL]                     | [SINGLE]    |
+|            | Does old equal new?           | A5       | same date             | [OLDER_DATE_HOURS]         |             |
+|            |                               | A6       | earlier then new date | [NEWER_DATE_HOURS]         |             |
+|            |                               | A7       | later then new date   | [SAME_DATE_HOURS]          |             |
+| new        | Is the new date a valid date? | B1       | valid date string     | [VALID_DATE]<br/>[BASE]    |             |
+|            |                               | B2       | invalid date string   | [INVALID_DATE]             |             |
+|            |                               | B3       | empty string          | [EMPTY]                    |             |
+|            |                               | B4       | null                  | [NULL]                     | [SINGLE]    |
+| dateFormat | Is the enum valid?            | C1       | null                  | [NULL]                     | [SINGLE]    |
+|            |                               | C2       | all valid enums       | [ALL_DATE_ENUM]<br/>[BASE] |             |
+
+### Unit 3: getMinutesBetweenTwoDate
+| Parameter  | Characteristic                | Block ID | Description           | Properties                 | Constraints |
+|------------|-------------------------------|----------|-----------------------|----------------------------|-------------|
+| old        | Is the old date a valid date? | A1       | valid date string     | [VALID_DATE]<br/>[BASE]    |             |
+|            |                               | A2       | invalid date string   | [INVALID_DATE]             |             |
+|            |                               | A3       | empty string          | [EMPTY]                    |             |
+|            |                               | A4       | null                  | [NULL]                     | [SINGLE]    |
+|            | Does old equal new?           | A5       | same date             | [OLDER_DATE_MINUTES]       |             |
+|            |                               | A6       | earlier then new date | [NEWER_DATE_MINUTES]       |             |
+|            |                               | A7       | later then new date   | [SAME_DATE_MINUTES]        |             |
+| new        | Is the new date a valid date? | B1       | valid date string     | [VALID_DATE]<br/>[BASE]    |             |
+|            |                               | B2       | invalid date string   | [INVALID_DATE]             |             |
+|            |                               | B3       | empty string          | [EMPTY]                    |             |
+|            |                               | B4       | null                  | [NULL]                     | [SINGLE]    |
+| dateFormat | Is the enum valid?            | C1       | null                  | [NULL]                     | [SINGLE]    |
+|            |                               | C2       | all valid enums       | [ALL_DATE_ENUM]<br/>[BASE] |             |
+
+### Unit 4: parseAnyDate
+| Parameter  | Characteristic     | Block ID | Description     | Properties                 | Constraints |
+|------------|--------------------|----------|-----------------|----------------------------|-------------|
+| dateFormat | Is the enum valid? | B1       | null            | [NULL]                     | [SINGLE]    |
+|            |                    | B2       | all valid enums | [ALL_DATE_ENUM]<br/>[BASE] |             |
+
+### Unit 5: parseDate
+| Parameter  | Characteristic     | Block ID | Description       | Properties                 | Constraints |
+|------------|--------------------|----------|-------------------|----------------------------|-------------|
+| dateFormat | Is the enum valid? | A1       | null              | [NULL]                     | [SINGLE]    |
+|            |                    | A2       | all valid enums   | [ALL_DATE_ENUM]<br/>[BASE] |             |
+| date       | Is the date valid? | B1       | valid date long   | [VALID_DATE]<br/>[BASE]    |             |
+|            |                    | B2       | invalid date long | [INVALID_DATE]             |             |
+|            |                    | B3       | empty string      | [EMPTY]                    |             |
+|            |                    | B4       | null              | [NULL]                     | [SINGLE]    |
 
 
-### Unit 8:
+### Unit 6: getDesiredFormat
+| Parameter  | Characteristic     | Block ID | Description         | Properties                 | Constraints |
+|------------|--------------------|----------|---------------------|----------------------------|-------------|
+| dateFormat | Is the enum valid? | A1       | null                | [NULL]                     | [SINGLE]    |
+|            |                    | A2       | all valid enums     | [ALL_DATE_ENUM]<br/>[BASE] |             |
+
+
+### Unit 7: getDesiredFormat
+| Parameter  | Characteristic     | Block ID | Description     | Properties                 | Constraints |
+|------------|--------------------|----------|-----------------|----------------------------|-------------|
+| dateFormat | Is the enum valid? | A1       | null            | [NULL]                     | [SINGLE]    |
+|            |                    | A2       | all valid enums | [ALL_DATE_ENUM]<br/>[BASE] |             |
+| date       | Is date valid?     | B1       | date is zero    | [ZERO]                     | [SINGLE]    |
+|            |                    | B2       |                 | [VALID_DATE]               |             |
+
+### Unit 8: getDateFromDays
+| Parameter | Characteristic   | Block ID | Description     | Properties | Constraints |
+|-----------|------------------|----------|-----------------|------------|-------------|
+| numOfDays | is num positive? | A1       | postive num     | [POSTIVE]  |             |
+|           |                  | A2       | negative num    | [NEGATIVE] |             |
+|           |                  | A3       | num equals zero | [ZERO]     |             |
+
 
 

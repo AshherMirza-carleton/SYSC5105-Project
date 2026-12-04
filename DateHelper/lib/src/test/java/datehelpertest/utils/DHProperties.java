@@ -1,21 +1,23 @@
 package datehelpertest.utils;
 
 public enum DHProperties {
+    // Basic constraints
+    SINGLE,ERROR, NOT_NULL, NOT_EMPTY,
     // Basic properties
-    BASE,SINGLE,ERROR,
+    BASE, NULL,
     // Long properties
-    NON_ZERO,ZERO,POSITIVE,NEGATIVE,
+    ZERO,POSITIVE,NEGATIVE,
     // String properties
-    NULL,NON_NUMERIC,NUMERIC,
+    EMPTY,NON_NUMERIC,
     // Time properties
     TODAY_TIME,YESTERDAY_TIME,TOMORROW_TIME,
     // Date properties
-    INVALID_DATE,
-    SAME_DATE, OLD_DATE, NEW_DATE, DATEFORMAT_DATE,
-    SAME_DATE_HOURS, OLD_DATE_HOURS, NEW_DATE_HOURS,
-    SAME_DATE_MINUTES, OLD_DATE_MINUTES, NEW_DATE_MINUTES
+    INVALID_DATE, VALID_DATE,
+    SAME_DATE, OLDER_DATE, NEWER_DATE, DATEFORMAT_DATE,
+    SAME_DATE_HOURS, OLDER_DATE_HOURS, NEWER_DATE_HOURS,
+    SAME_DATE_MINUTES, OLDER_DATE_MINUTES, NEWER_DATE_MINUTES,
     // Date enum specific properties
-
+    ALL_DATE_ENUM
 }
 
 
