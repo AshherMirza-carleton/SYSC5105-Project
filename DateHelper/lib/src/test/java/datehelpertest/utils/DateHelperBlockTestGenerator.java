@@ -1,29 +1,34 @@
 package datehelpertest.utils;
 
+import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.FileReader;
-import java.io.IOException;
 import java.util.*;
 
-public class DateHelperCombinatorialTestGenerator {
+public class DateHelperBlockTestGenerator {
 
-    // All Combinations, Each Choice, Pair-wise, Base Choice
-    public enum combinationTypes {ACoC, ECC, PW, BCC}
+    // All Combinations, Each Choice, Base Choice, Pair-Wise, Triple-Wise
+    public enum combinationTypes {ACoC, ECC, BCC, PW, TW}
 
     private LinkedHashMap<Character, List<Block>> blockList;
     private ArrayList<ArrayList<Block>> testFrameSet;
-
-    public DateHelperCombinatorialTestGenerator() {
+    public DateHelperBlockTestGenerator(){
         blockList = new LinkedHashMap<>();
         testFrameSet = new ArrayList<>();
     }
 
-    public void generate(String input, combinationTypes type) {
+    public void generate(String input, String output) {
+        // Default combinationType is BCC, combinatorial will provide additional input
+        combinationTypes type = combinationTypes.BCC;
+
+        // Read block input file
         try {
             BufferedReader reader = new BufferedReader(new FileReader(input));
             // Line structure should be: Block Id, Properties, Constraints
             String line = reader.readLine();
 
+            // Check for combinatorial
+            // TODO: decide csv format for combinatorial
 
             while ((line = reader.readLine()) != null) {
                 String[] temp = line.split(",", -1); // added -1 delimiter to account for empty constraints.
@@ -39,31 +44,49 @@ public class DateHelperCombinatorialTestGenerator {
                 // Properties
                 Collections.addAll(properties, temp[1].replace(" ","").split("[\\[\\]]+"));
                 properties.removeIf(String::isEmpty);
-
+                // Constraints if applicable
+                if (!temp[2].isEmpty()) {
+                    Collections.addAll(constraints, temp[2].replace(" ","").split("[\\[if\\]]+"));
+                    constraints.removeIf(String::isEmpty);
+                }
+                // Create and store block
+                //System.out.println(id);
+                //System.out.println(properties);
+                //System.out.println(constraints);
                 blockList.get(id.charAt(0)).add(new Block(id, properties, constraints));
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
 
-        // Combine the various test frames generated based on the what typ of combination was inputted
+        // Read each block and generate test frames based on constraints
+        // Test frames specifically for category partitioning will only follow the 'happy path'
         switch (type) {
+            case BCC -> combineBCC();
             case ACoC -> combineACoC('A', new ArrayList<>());
             case ECC -> combineECC();
             case PW -> combinePW();
-            case BCC -> combineBCC();
         }
 
         // Base on the possible test frames, generate test cases.
-        //TODO: add method to generate the test case and write to new file.
+        for (ArrayList<Block> testCaseList : testFrameSet){
+            //TODO: add test case generation for valid test frame
+            StringBuilder casePrint = new StringBuilder();
+            for (Block b: testCaseList){
+                for (DHProperties properties : b.getProperties()) {
+                    //TODO: add test case generation for valid test frame
 
-        // Loop through and generate actual values.
-
-        // Write to CSV
+                    //TODO: write to csv
+                }
+            }
+        }
     }
 
+
+    //------------------------------ Test Frame Combination Type ----------------------------------------
+    // TODO: Fix constraint handling for non BCC combinations
+
     // recursively get all possible combinations
-    // I have no idea how else to do this.
     private void combineACoC(char key, ArrayList<Block> testFrame){
         // Base case
         if (key == blockList.size()) {
@@ -124,12 +147,12 @@ public class DateHelperCombinatorialTestGenerator {
         }
 
         char curr = 'A';
-        for (List<Block> characteristicListI: blockList.values()) {
+        for (List<Block> listI: blockList.values()) {
             for (Map.Entry<Character, List<Block>> entrySetJ: blockList.entrySet()){
                 if (entrySetJ.getKey() <= curr){
                     continue;
                 }
-                for (Block block1: characteristicListI) {
+                for (Block block1: listI) {
                     for (Block block2 : entrySetJ.getValue()) {
                         ArrayList<Block> testFrame = new ArrayList<>();
                         testFrame.add(block1);
@@ -148,8 +171,8 @@ public class DateHelperCombinatorialTestGenerator {
     private void combineBCC(){
         ArrayList<Block> basePath = new ArrayList<>();
         // Form base path
-        for (List<Block> characteristicList : blockList.values()) {
-            for (Block block : characteristicList) {
+        for (List<Block> list : blockList.values()) {
+            for (Block block : list) {
                 if (block.getProperties().contains(DHProperties.BASE)) {
                     basePath.add(block);
                 }
@@ -158,10 +181,19 @@ public class DateHelperCombinatorialTestGenerator {
         testFrameSet.add(basePath);
 
         // Change a single block from base path and add it to the set.
-        for (List<Block> characteristicList : blockList.values()) {
-            for (Block b1 : characteristicList) {
+        for (List<Block> list : blockList.values()) {
+            for (Block b1 : list) {
                 for (Block b2 : basePath) {
-                    if (b1.getId().charAt(0) == b2.getId().charAt(0)) {
+                    // Check for single constraint
+                    if (b1.isConstraint(DHProperties.SINGLE)){
+                        ArrayList<Block> testFrame = new ArrayList<>();
+                        testFrame.add(b2);
+                        if (!testFrameSet.contains(testFrame)) {
+                            testFrameSet.add(testFrame);
+                        }
+                    }
+
+                    else if (b1.getId().charAt(0) == b2.getId().charAt(0)) {
                         // Reset base path
                         ArrayList<Block> testFrame = new ArrayList<>(List.copyOf(basePath));
                         // Replace base block with new block
@@ -170,9 +202,10 @@ public class DateHelperCombinatorialTestGenerator {
                             testFrameSet.add(testFrame);
                         }
                     }
+
                 }
             }
         }
     }
-}
 
+}

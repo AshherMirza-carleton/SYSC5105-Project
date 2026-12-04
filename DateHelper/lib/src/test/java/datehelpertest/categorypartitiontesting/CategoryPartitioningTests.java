@@ -7,7 +7,7 @@ import org.junit.jupiter.params.provider.CsvFileSource;
 import static org.junit.jupiter.api.Assertions.*;
 
 import datehelper.DateHelper;
-import datehelpertest.utils.DateHelperCategoryTestGenerator;
+import datehelpertest.utils.DateHelperBlockTestGenerator;
 
 public class CategoryPartitioningTests {
     // private MockedStatic<DateUtils> dateUtilsMock;
@@ -15,19 +15,19 @@ public class CategoryPartitioningTests {
     @BeforeAll
     static void setUp() {
         // dateUtilsMock = mockStatic(DateUtils.class);
-        DateHelperCategoryTestGenerator gen = new DateHelperCategoryTestGenerator();
+        DateHelperBlockTestGenerator gen = new DateHelperBlockTestGenerator();
         // gen getDaysBetween
-        gen.generate("");
+        gen.generate("","");
         // gen getHoursBetween
-        gen.generate("");
+        gen.generate("","");
         // gen getMinutesBetween
-        gen.generate("");
+        gen.generate("","");
         // gen dateFromDays
-        gen.generate("");
+        gen.generate("","");
         // parse date one
-        gen.generate("");
+        gen.generate("","");
         // parse date two
-        gen.generate("");
+        gen.generate("","");
     }
 
     @ParameterizedTest
