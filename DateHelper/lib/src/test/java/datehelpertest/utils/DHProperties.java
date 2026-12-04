@@ -7,7 +7,6 @@ public enum DHProperties {
     NON_ZERO,ZERO,POSITIVE,NEGATIVE,
     // String properties
     NULL,NON_NUMERIC,NUMERIC,
-    // String ENUM param
     // Time properties
     TODAY_TIME,YESTERDAY_TIME,TOMORROW_TIME,
     // Date properties

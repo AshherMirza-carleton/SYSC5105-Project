@@ -9,12 +9,9 @@ public class DateHelperCategoryTestGenerator {
 
     private ArrayList<Block> blockList;
     private ArrayList<ArrayList<Block>> testFrameSet;
-    private ArrayList<ArrayList<Block>> errorTestFrameSet;
-
     public DateHelperCategoryTestGenerator(){
         blockList = new ArrayList<>();
         testFrameSet = new ArrayList<>();
-        errorTestFrameSet = new ArrayList<>();
     }
 
     public void generate(String input) {
@@ -81,11 +78,8 @@ public class DateHelperCategoryTestGenerator {
                     // Replace base block with new block
                     testFrame.set(testFrame.indexOf(b2), b1);
                     // Check if non-error path?
-                    if (!testFrameSet.contains(testFrame) && !b1.isConstraint(DHProperties.ERROR)) {
+                    if (!testFrameSet.contains(testFrame)) {
                         testFrameSet.add(testFrame);
-                    }
-                    else if (!testFrameSet.contains(errorTestFrameSet) && b1.isConstraint(DHProperties.ERROR)) {
-                        errorTestFrameSet.add(testFrame);
                     }
                 }
             }
@@ -96,17 +90,6 @@ public class DateHelperCategoryTestGenerator {
         for (ArrayList<Block> testCaseList : testFrameSet){
             //TODO: add test case generation for valid test frame
             StringBuilder casePrint = new StringBuilder();
-            for (Block b: testCaseList){
-                for (DHProperties properties : b.getProperties()) {
-                    //TODO: add test case generation for valid test frame
-
-                    //TODO: write to csv
-                }
-            }
-        }
-        // Loop through and generate test cases from error test frame.
-        for (ArrayList<Block> testCaseList : errorTestFrameSet){
-            //TODO: add test case generation for valid test frame
             for (Block b: testCaseList){
                 for (DHProperties properties : b.getProperties()) {
                     //TODO: add test case generation for valid test frame
