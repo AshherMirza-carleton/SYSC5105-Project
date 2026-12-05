@@ -14,14 +14,17 @@ public class DateHelperBlockTestGenerator {
 
     private LinkedHashMap<Character, List<Block>> blockList;
     private ArrayList<ArrayList<Block>> testFrameSet;
+    private ArrayList<ArrayList<Block>> testErrorFrameSet;
     public DateHelperBlockTestGenerator(){
         this.blockList = new LinkedHashMap<>();
         this.testFrameSet = new ArrayList<>();
+        this.testErrorFrameSet = new ArrayList<>();
     }
 
     public void reset(){
         this.blockList = new LinkedHashMap<>();
         this.testFrameSet = new ArrayList<>();
+        this.testErrorFrameSet = new ArrayList<>();
     }
 
     public void generate(String input, String output) {
@@ -91,8 +94,8 @@ public class DateHelperBlockTestGenerator {
             case TW -> combineTW();
         }
 
-        // Base on the possible test frames, generate test cases.
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputPath.toFile()))) {
+        // Generate VALID test set
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputPath.toFile() + "_ValidSet"))) {
             // Header for the csv file to list all the inputs, i.e A,B,C
             StringJoiner header = new StringJoiner(",");
             for (Character key : blockList.keySet()) {
@@ -106,7 +109,13 @@ public class DateHelperBlockTestGenerator {
                 StringJoiner row = new StringJoiner(",");
 
                 for (Block block : testCaseList) {
-                    row.add(block.generateValues());
+                    String val = block.generateValues();
+
+                    if (val.contains(",")) {
+                        val = "\"" + val.replace("\"", "\"\"") + "\"";
+                    }
+
+                    row.add(val);
                 }
 
                 writer.write(row.toString());
@@ -115,6 +124,40 @@ public class DateHelperBlockTestGenerator {
         } catch (IOException e) {
             System.out.println("Failed to write to output CSV.");
             e.printStackTrace();
+        }
+
+        if (!testErrorFrameSet.isEmpty()){
+        // Generate ERROR test set
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputPath.toFile() + "_ErrorSet"))) {
+            // Header for the csv file to list all the inputs, i.e A,B,C
+            StringJoiner header = new StringJoiner(",");
+            for (Character key : blockList.keySet()) {
+                header.add(key.toString());
+            }
+            writer.write(header.toString());
+            writer.newLine();
+
+            // Generating and writing values based on blocks.
+            for (ArrayList<Block> testCaseList : testErrorFrameSet) {
+                StringJoiner row = new StringJoiner(",");
+
+                for (Block block : testCaseList) {
+                    String val = block.generateValues();
+
+                    if (val.contains(",")) {
+                        val = "\"" + val.replace("\"", "\"\"") + "\"";
+                    }
+
+                    row.add(val);
+                }
+
+                writer.write(row.toString());
+                writer.newLine();
+            }
+        } catch (IOException e) {
+            System.out.println("Failed to write to output CSV.");
+            e.printStackTrace();
+        }
         }
     }
 
@@ -287,7 +330,13 @@ public class DateHelperBlockTestGenerator {
                         ArrayList<Block> testFrame = new ArrayList<>(List.copyOf(basePath));
                         // Replace base block with new block
                         testFrame.set(testFrame.indexOf(b2), b1);
-                        if (!testFrameSet.contains(testFrame) && !singleList.contains(b1)) {
+                        if (!testFrameSet.contains(testFrame) &&
+                                !singleList.contains(b1) &&
+                                !b1.isConstraint(DHProperties.ERROR)) {
+                            testFrameSet.add(testFrame);
+                        } else if (!testErrorFrameSet.contains(testFrame) &&
+                                !singleList.contains(b1) &&
+                                b1.isConstraint(DHProperties.ERROR)) {
                             testFrameSet.add(testFrame);
                         }
 

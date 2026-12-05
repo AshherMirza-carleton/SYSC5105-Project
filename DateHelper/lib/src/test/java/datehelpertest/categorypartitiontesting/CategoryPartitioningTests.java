@@ -41,6 +41,14 @@ public class CategoryPartitioningTests {
     @ParameterizedTest
     @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getDaysBetweenTwoDate.txt",numLinesToSkip = 1)
     void getDaysBetweenTwoDateTest(String oldDate, String newDate, DateHelper.DateFormats format){
+        // null check
+        if(oldDate.compareTo("null") == 0){
+            oldDate = null;
+        }
+        if(newDate.compareTo("null") == 0){
+            newDate = null;
+        }
+
         Long result = DateHelper.getDaysBetweenTwoDate(oldDate,newDate,format);
         //TODO: Write custom oracle
     }
