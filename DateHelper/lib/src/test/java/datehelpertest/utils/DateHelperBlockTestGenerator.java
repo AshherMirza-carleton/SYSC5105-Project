@@ -2,10 +2,9 @@ package datehelpertest.utils;
 
 import datehelper.DateHelper;
 
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.BufferedReader;
-import java.io.FileReader;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 
 public class DateHelperBlockTestGenerator {
@@ -29,9 +28,14 @@ public class DateHelperBlockTestGenerator {
         // Default combinationType is BCC, combinatorial will provide additional input
         combinationTypes type = combinationTypes.BCC;
 
+        // Fix path issues, AI was used here to help resolve path issues.
+        Path resources = Path.of("src", "test", "resources").toAbsolutePath();
+        Path inputPath = resources.resolve("test-inputs").resolve(input);
+        Path outputPath = resources.resolve("test-outputs").resolve(output);
+
         // Read block input file
         try {
-            BufferedReader reader = new BufferedReader(new FileReader(input));
+            BufferedReader reader = new BufferedReader(new FileReader(inputPath.toFile()));
             // Line structure should be: Block Id, Properties, Constraints
             String line = reader.readLine();
 
@@ -57,18 +61,15 @@ public class DateHelperBlockTestGenerator {
                     Collections.addAll(constraints, temp[2].replace(" ","").split("[\\[if\\]]+"));
                     constraints.removeIf(String::isEmpty);
                 }
-                // Create and store block
                 //System.out.println(id);
                 //System.out.println(properties);
                 //System.out.println(constraints);
-                if (properties.contains("ALL_DATE_ENUM")) {
+                if (properties.contains("ALL_DATE_FORMATS")) {
                     // Loop to add all DateFormat enums to test + also adding new block IDs based on which format.
                     // This is mainly to avoid needing to re-represent DateFormats in DHProperties.
                     for (int i = 0; i < DateHelper.DateFormats.values().length; i++) {
                         DateHelper.DateFormats format = DateHelper.DateFormats.values()[i];
-                        String newBlockId = id.charAt(0) + i + "_" + format.name();
-
-                        blockList.get(id.charAt(0)).add(new Block(newBlockId, properties, constraints, format));
+                        blockList.get(id.charAt(0)).add(new Block(id, properties, constraints, format));
                     }
                 } else {
                     blockList.get(id.charAt(0)).add(new Block(id, properties, constraints, null));
@@ -77,6 +78,8 @@ public class DateHelperBlockTestGenerator {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+        System.out.println(this.blockList.entrySet());
 
         // Read each block and generate test frames based on constraints
         // Test frames specifically for category partitioning will only follow the 'happy path'
@@ -89,18 +92,29 @@ public class DateHelperBlockTestGenerator {
         }
 
         // Base on the possible test frames, generate test cases.
-        for (ArrayList<Block> testCaseList : testFrameSet){
-            try {
-                FileWriter csvWriter = new FileWriter(output);
-                StringBuilder casePrint = new StringBuilder();
-                for (Block b: testCaseList){
-                    casePrint.append(b.generateValues()).append(",");
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputPath.toFile()))) {
+            // Header for the csv file to list all the inputs, i.e A,B,C
+            StringJoiner header = new StringJoiner(",");
+            for (Character key : blockList.keySet()) {
+                header.add(key.toString());
+            }
+            writer.write(header.toString());
+            writer.newLine();
+
+            // Generating and writing values based on blocks.
+            for (ArrayList<Block> testCaseList : testFrameSet) {
+                StringJoiner row = new StringJoiner(",");
+
+                for (Block block : testCaseList) {
+                    row.add(block.generateValues());
                 }
 
-            } catch (IOException e) {
-                System.out.println("Failed to write to output csv.");
-                e.printStackTrace();
+                writer.write(row.toString());
+                writer.newLine();
             }
+        } catch (IOException e) {
+            System.out.println("Failed to write to output CSV.");
+            e.printStackTrace();
         }
     }
 

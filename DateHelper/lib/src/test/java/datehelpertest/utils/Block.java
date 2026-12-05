@@ -24,8 +24,8 @@ public class Block {
         // only used for ALL_DATE_FORMAT
         this.format = format;
         // remove base if format is not S_DDMMyyHHMMA, which is out set base for all dateformats
-        if(!format.equals(DateHelper.DateFormats.S_DDMMyyHHMMA) && properties.contains(DHProperties.BASE)){
-            properties.remove(DHProperties.BASE);
+        if (format != null && format != DateHelper.DateFormats.S_DDMMyyHHMMA && this.properties.contains(DHProperties.BASE)) {
+            this.properties.remove(DHProperties.BASE);
         }
     }
 
@@ -55,16 +55,16 @@ public class Block {
                 case EMPTY -> val = "";
                 // Generic base dates
                 case VALID_DATE -> val = "11/11/2000";
-                case VALID_DATE_HM -> val = "11/11/2000 12:00";
+                case VALID_DATE_HM -> val = "11/11/2000, 12:00";
                 case INVALID_DATE -> val = "bad-fake-date";
                 // dates for between methods
-                case SAME_DATE -> val = "11/11/2000 12:00";
-                case NEWER_DATE -> val = "12/11/2000 12:00";
-                case OLDER_DATE -> val = "10/11/2000 12:00";
-                case NEWER_DATE_HOURS -> val = "11/11/2000 13:00";
-                case OLDER_DATE_HOURS -> val = "11/11/2000 11:00";
-                case NEWER_DATE_MINUTES -> val = "11/11/2000 12:01";
-                case OLDER_DATE_MINUTES -> val = "11/11/2000 11:59";
+                case SAME_DATE -> val = "11/11/2000, 12:00";
+                case NEWER_DATE -> val = "12/11/2000, 12:00";
+                case OLDER_DATE -> val = "10/11/2000, 12:00";
+                case NEWER_DATE_HOURS -> val = "11/11/2000, 13:00";
+                case OLDER_DATE_HOURS -> val = "11/11/2000, 11:00";
+                case NEWER_DATE_MINUTES -> val = "11/11/2000, 12:01";
+                case OLDER_DATE_MINUTES -> val = "11/11/2000, 11:59";
                 // dates based on enum format
                 case ALL_DATE_FORMATS -> val = format.name();
             }

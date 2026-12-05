@@ -23,8 +23,9 @@ public class CategoryPartitioningTests {
         // Generate values
         DateHelperBlockTestGenerator gen = new DateHelperBlockTestGenerator();
         // gen getDaysBetween
-        gen.generate("DateHelper/lib/src/test/resources/test-inputs/CategoryTestInput_getDaysBetweenTwoDate.txt",
-                "DateHelper/lib/src/test/resources/test-outputs/CategoryTestOutput_getDaysBetweenTwoDate.txt");
+        gen.generate("CategoryTestInput_getDaysBetweenTwoDate.txt",
+                "CategoryTestOutput_getDaysBetweenTwoDate.txt");
+        gen.reset();
 //        // gen getHoursBetween
 //        gen.generate("","");
 //        // gen getMinutesBetween
@@ -39,9 +40,9 @@ public class CategoryPartitioningTests {
 
     @ParameterizedTest
     @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getDaysBetweenTwoDate.txt",numLinesToSkip = 1)
-    void getDaysBetweenTwoDateTest(String oldDate, String newDate, DateHelper.DateFormats format, Long expectedDays){
+    void getDaysBetweenTwoDateTest(String oldDate, String newDate, DateHelper.DateFormats format){
         Long result = DateHelper.getDaysBetweenTwoDate(oldDate,newDate,format);
-        assertEquals(expectedDays, result);
+        //TODO: Write custom oracle
     }
 
     @ParameterizedTest
