@@ -1,5 +1,6 @@
 package datehelpertest.utils;
 
+import java.io.FileWriter;
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -70,14 +71,16 @@ public class DateHelperBlockTestGenerator {
 
         // Base on the possible test frames, generate test cases.
         for (ArrayList<Block> testCaseList : testFrameSet){
-            //TODO: add test case generation for valid test frame
-            StringBuilder casePrint = new StringBuilder();
-            for (Block b: testCaseList){
-                for (DHProperties properties : b.getProperties()) {
-                    //TODO: add test case generation for valid test frame
-
-                    //TODO: write to csv
+            try {
+                FileWriter csvWriter = new FileWriter(output);
+                StringBuilder casePrint = new StringBuilder();
+                for (Block b: testCaseList){
+                    casePrint.append(b.generateValues()).append(",");
                 }
+
+            } catch (IOException e) {
+                System.out.println("Failed to write to output csv.");
+                e.printStackTrace();
             }
         }
     }
@@ -113,7 +116,6 @@ public class DateHelperBlockTestGenerator {
         // Add to test frame set
         testFrameSet.add(initialFrame);
 
-        int curr = 'A';
         int i = 0;
         int maxListSize = 0;
 
@@ -147,18 +149,79 @@ public class DateHelperBlockTestGenerator {
         }
 
         char curr = 'A';
+        ArrayList<Block> singleList = new ArrayList<>();
         for (List<Block> listI: blockList.values()) {
             for (Map.Entry<Character, List<Block>> entrySetJ: blockList.entrySet()){
                 if (entrySetJ.getKey() <= curr){
                     continue;
                 }
-                for (Block block1: listI) {
-                    for (Block block2 : entrySetJ.getValue()) {
+                for (Block b1: listI) {
+                    for (Block b2 : entrySetJ.getValue()) {
                         ArrayList<Block> testFrame = new ArrayList<>();
-                        testFrame.add(block1);
-                        testFrame.add(block2);
-                        if (!testFrameSet.contains(testFrame)){
+                        testFrame.add(b1);
+                        testFrame.add(b2);
+                        if (!testFrameSet.contains(testFrame)
+                                && !singleList.contains(b1) && !singleList.contains(b2)){
                             testFrameSet.add(testFrame);
+                        }
+                        // Check for single constraint and add it to the list
+                        // Prevents multiple test frames with single constraint
+                        if (b1.isConstraint(DHProperties.SINGLE)){
+                            singleList.add(b1);
+                        }
+                        if (b2.isConstraint(DHProperties.SINGLE)){
+                            singleList.add(b2);
+                        }
+                    }
+                }
+            }
+            curr++;
+        }
+
+    }
+
+    private void combineTW(){
+        // With one characteristic, include each of its choices.
+        if (blockList.size() == 1) {
+            return;
+        }
+
+        char curr = 'A';
+        ArrayList<Block> singleList = new ArrayList<>();
+        for (List<Block> listI: blockList.values()) {
+            for (Map.Entry<Character, List<Block>> entrySetJ: blockList.entrySet()){
+                if (entrySetJ.getKey() <= curr){
+                    continue;
+                }
+                for (Map.Entry<Character, List<Block>> entrySetK: blockList.entrySet()){
+                    if (entrySetK.getKey() <= curr || entrySetK.getKey() == entrySetJ.getKey()){
+                        continue;
+                    }
+                    for (Block b1: listI) {
+                        for (Block b2 : entrySetJ.getValue()) {
+                            for (Block b3 : entrySetK.getValue()) {
+                                ArrayList<Block> testFrame = new ArrayList<>();
+                                testFrame.add(b1);
+                                testFrame.add(b2);
+                                testFrame.add(b3);
+                                if (!testFrameSet.contains(testFrame)
+                                        && !singleList.contains(b1)
+                                        && !singleList.contains(b2)
+                                        && !singleList.contains(b3)){
+                                    testFrameSet.add(testFrame);
+                                }
+                                // Check for single constraint and add it to the list
+                                // Prevents multiple test frames with single constraint
+                                if (b1.isConstraint(DHProperties.SINGLE)){
+                                    singleList.add(b1);
+                                }
+                                if (b2.isConstraint(DHProperties.SINGLE)){
+                                    singleList.add(b2);
+                                }
+                                if (b3.isConstraint(DHProperties.SINGLE)){
+                                    singleList.add(b3);
+                                }
+                            }
                         }
                     }
                 }
@@ -180,29 +243,27 @@ public class DateHelperBlockTestGenerator {
         }
         testFrameSet.add(basePath);
 
+        // Single list
+        ArrayList<Block> singleList = new ArrayList<>();
         // Change a single block from base path and add it to the set.
         for (List<Block> list : blockList.values()) {
             for (Block b1 : list) {
                 for (Block b2 : basePath) {
-                    // Check for single constraint
-                    if (b1.isConstraint(DHProperties.SINGLE)){
-                        ArrayList<Block> testFrame = new ArrayList<>();
-                        testFrame.add(b2);
-                        if (!testFrameSet.contains(testFrame)) {
-                            testFrameSet.add(testFrame);
-                        }
-                    }
-
-                    else if (b1.getId().charAt(0) == b2.getId().charAt(0)) {
+                    if (b1.getId().charAt(0) == b2.getId().charAt(0)) {
                         // Reset base path
                         ArrayList<Block> testFrame = new ArrayList<>(List.copyOf(basePath));
                         // Replace base block with new block
                         testFrame.set(testFrame.indexOf(b2), b1);
-                        if (!testFrameSet.contains(testFrame)) {
+                        if (!testFrameSet.contains(testFrame) && !singleList.contains(b1)) {
                             testFrameSet.add(testFrame);
                         }
-                    }
 
+                        // Check for single constraint and add it to the list
+                        // Prevents multiple test frames with single constraint
+                        if (b1.isConstraint(DHProperties.SINGLE)){
+                            singleList.add(b1);
+                        }
+                    }
                 }
             }
         }

@@ -36,4 +36,8 @@ public class Block {
     public String getId() {
         return id;
     }
+
+    public String generateValues() {
+        return  "";
+    }
 }
