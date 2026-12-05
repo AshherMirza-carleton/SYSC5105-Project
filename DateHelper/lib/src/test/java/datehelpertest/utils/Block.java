@@ -8,7 +8,7 @@ public class Block {
     private String id;
     private ArrayList<DHProperties> properties;
     private ArrayList<DHProperties> constraints;
-    // only used for ALL_DATE_FORMAT
+    // only used for ALL_DATE_FORMAT, null otherwise
     private DateHelper.DateFormats format;
 
     public Block(String id, ArrayList<String> properties, ArrayList<String> constraints, DateHelper.DateFormats format) {

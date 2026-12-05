@@ -16,8 +16,13 @@ public class DateHelperBlockTestGenerator {
     private LinkedHashMap<Character, List<Block>> blockList;
     private ArrayList<ArrayList<Block>> testFrameSet;
     public DateHelperBlockTestGenerator(){
-        blockList = new LinkedHashMap<>();
-        testFrameSet = new ArrayList<>();
+        this.blockList = new LinkedHashMap<>();
+        this.testFrameSet = new ArrayList<>();
+    }
+
+    public void reset(){
+        this.blockList = new LinkedHashMap<>();
+        this.testFrameSet = new ArrayList<>();
     }
 
     public void generate(String input, String output) {
