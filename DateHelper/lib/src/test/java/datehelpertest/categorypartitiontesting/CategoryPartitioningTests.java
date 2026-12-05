@@ -1,20 +1,29 @@
 package datehelpertest.categorypartitiontesting;
 
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mockStatic;
 
 import datehelper.DateHelper;
 import datehelpertest.utils.DateHelperBlockTestGenerator;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
+
+import java.util.Calendar;
+import java.util.GregorianCalendar;
 
 public class CategoryPartitioningTests {
-    // private MockedStatic<DateUtils> dateUtilsMock;
+    private static MockedStatic<Calendar> calendarMockedStatic;
 
     @BeforeAll
-    static void setUp() {
-        // dateUtilsMock = mockStatic(DateUtils.class);
+    static void generateTestCases() {
+        // Generate values
         DateHelperBlockTestGenerator gen = new DateHelperBlockTestGenerator();
         // gen getDaysBetween
         gen.generate("","");
@@ -32,30 +41,40 @@ public class CategoryPartitioningTests {
 
     @ParameterizedTest
     @CsvFileSource(resources = "",numLinesToSkip = 1)
-    void getDaysTest(String oldDate, String newDate, DateHelper.DateFormats format, Long expectedDays){
+    void getDaysBetweenTwoDateTest(String oldDate, String newDate, DateHelper.DateFormats format, Long expectedDays){
         Long result = DateHelper.getDaysBetweenTwoDate(oldDate,newDate,format);
-        assertEquals(result, expectedDays);
+        assertEquals(expectedDays, result);
     }
 
     @ParameterizedTest
     @CsvFileSource(resources = "",numLinesToSkip = 1)
-    void getHoursTest(String oldDate, String newDate, DateHelper.DateFormats format, Long expectedDays){
+    void getHoursBetweenTwoDateTest(String oldDate, String newDate, DateHelper.DateFormats format, Long expectedHours){
         Long result = DateHelper.getHoursBetweenTwoDate(oldDate,newDate,format);
-        assertEquals(result, expectedDays);
+        assertEquals(expectedHours, result);
     }
 
     @ParameterizedTest
     @CsvFileSource(resources = "",numLinesToSkip = 1)
-    void getMinutesTest(String oldDate, String newDate, DateHelper.DateFormats format, Long expectedDays){
+    void getMinutesBetweenTwoDatesTest(String oldDate, String newDate, DateHelper.DateFormats format, Long expectedMinutes){
         Long result = DateHelper.getMinutesBetweenTwoDates(oldDate,newDate,format);
-        assertEquals(result, expectedDays);
+        assertEquals(expectedMinutes, result);
     }
 
     @ParameterizedTest
     @CsvFileSource(resources = "",numLinesToSkip = 1)
     void getDateFromDaysTest(int num, String expectedDate){
-        String result = DateHelper.getDateFromDays(num);
-        assertEquals(result, expectedDate);
+        Calendar start = new GregorianCalendar(
+                2000, Calendar.JANUARY, 1, 12, 0
+        );
+
+        try (MockedStatic<Calendar> mocked = Mockito.mockStatic(
+                Calendar.class, Mockito.CALLS_REAL_METHODS)) {
+            mocked.when(Calendar::getInstance).thenReturn(start);
+
+            String result = DateHelper.getDateFromDays(num);
+
+            assertEquals(expectedDate, result);
+        }
     }
 
     // One param parse date
@@ -63,7 +82,7 @@ public class CategoryPartitioningTests {
     @CsvFileSource(resources = "",numLinesToSkip = 1)
     void parseOneParamTest(String date, long expectedFormat){
         long result = DateHelper.parseAnyDate(date);
-        assertEquals(result,expectedFormat);
+        assertEquals(expectedFormat,result);
     }
 
     // Two param parse date
@@ -71,7 +90,7 @@ public class CategoryPartitioningTests {
     @CsvFileSource(resources = "",numLinesToSkip = 1)
     void parseTwoParamTest(String date, DateHelper.DateFormats format, long expectedFormat){
         long result = DateHelper.parseDate(date,format);
-        assertEquals(result,expectedFormat);
+        assertEquals(expectedFormat,result);
     }
 
     // One param desired format
@@ -79,7 +98,7 @@ public class CategoryPartitioningTests {
     @CsvFileSource(resources = "",numLinesToSkip = 1)
     void getDesiredFormatOneParamTest(DateHelper.DateFormats format, String expectedFormat){
         String result = DateHelper.getDesiredFormat(format);
-        assertEquals(result,expectedFormat);
+        assertEquals(expectedFormat,result);
     }
 
     // Two param desired format
@@ -87,6 +106,6 @@ public class CategoryPartitioningTests {
     @CsvFileSource(resources = "",numLinesToSkip = 1)
     void getDesiredFormatTwoParamTest(DateHelper.DateFormats format, long date, String expectedFormat){
         String result = DateHelper.getDesiredFormat(format,date);
-        assertEquals(result,expectedFormat);
+        assertEquals(expectedFormat,result);
     }
 }

@@ -1,5 +1,7 @@
 package datehelpertest.utils;
 
+import datehelper.DateHelper;
+
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.BufferedReader;
@@ -54,7 +56,18 @@ public class DateHelperBlockTestGenerator {
                 //System.out.println(id);
                 //System.out.println(properties);
                 //System.out.println(constraints);
-                blockList.get(id.charAt(0)).add(new Block(id, properties, constraints));
+                if (properties.contains("ALL_DATE_ENUM")) {
+                    // Loop to add all DateFormat enums to test + also adding new block IDs based on which format.
+                    // This is mainly to avoid needing to re-represent DateFormats in DHProperties.
+                    for (int i = 0; i < DateHelper.DateFormats.values().length; i++) {
+                        DateHelper.DateFormats format = DateHelper.DateFormats.values()[i];
+                        String newBlockId = id.charAt(0) + i + "_" + format.name();
+
+                        blockList.get(id.charAt(0)).add(new Block(newBlockId, properties, constraints, format));
+                    }
+                } else {
+                    blockList.get(id.charAt(0)).add(new Block(id, properties, constraints, null));
+                }
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -67,6 +80,7 @@ public class DateHelperBlockTestGenerator {
             case ACoC -> combineACoC('A', new ArrayList<>());
             case ECC -> combineECC();
             case PW -> combinePW();
+            case TW -> combineTW();
         }
 
         // Base on the possible test frames, generate test cases.

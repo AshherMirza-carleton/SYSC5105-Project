@@ -8,8 +8,10 @@ public class Block {
     private String id;
     private ArrayList<DHProperties> properties;
     private ArrayList<DHProperties> constraints;
+    // only used for ALL_DATE_FORMAT
+    private DateHelper.DateFormats format;
 
-    public Block(String id, ArrayList<String> properties, ArrayList<String> constraints) {
+    public Block(String id, ArrayList<String> properties, ArrayList<String> constraints, DateHelper.DateFormats format) {
         this.id = id;
         this.properties = new ArrayList<>();
         this.constraints = new ArrayList<>();
@@ -19,6 +21,8 @@ public class Block {
         for ( String c: constraints) {
             this.constraints.add(DHProperties.valueOf(c.trim().toUpperCase()));
         }
+        // only used for ALL_DATE_FORMAT
+        this.format = format;
     }
 
     public boolean isConstraint(DHProperties c){
@@ -29,15 +33,38 @@ public class Block {
         return properties;
     }
 
-    public ArrayList<DHProperties> getConstraints() {
-        return constraints;
-    }
-
     public String getId() {
         return id;
     }
 
     public String generateValues() {
-        return  "";
+        String val = "";
+        for (DHProperties p: properties) {
+            switch (p){
+                // Number vals
+                case NEGATIVE -> val = "-100";
+                case POSITIVE -> val = "100";
+                case ZERO -> val = "0";
+                case LEAP_DAY_OFFSET -> val = "59";
+                // Null
+                case NULL -> val = "null";
+                case EMPTY -> val = "";
+                // Generic base dates
+                case VALID_DATE -> val = "11/11/2000";
+                case VALID_DATE_HM -> val = "11/11/2000 12:00";
+                case INVALID_DATE -> val = "bad-fake-date";
+                // dates for between methods
+                case SAME_DATE -> val = "11/11/2000 12:00";
+                case NEWER_DATE -> val = "12/11/2000 12:00";
+                case OLDER_DATE -> val = "10/11/2000 12:00";
+                case NEWER_DATE_HOURS -> val = "11/11/2000 13:00";
+                case OLDER_DATE_HOURS -> val = "11/11/2000 11:00";
+                case NEWER_DATE_MINUTES -> val = "11/11/2000 12:01";
+                case OLDER_DATE_MINUTES -> val = "11/11/2000 11:59";
+                // dates based on enum format
+                case ALL_DATE_FORMATS -> val = format.name();
+            }
+        }
+        return  val;
     }
 }
