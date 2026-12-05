@@ -26,20 +26,30 @@ public class CategoryPartitioningTests {
         gen.generate("CategoryTestInput_getDaysBetweenTwoDate.txt",
                 "CategoryTestOutput_getDaysBetweenTwoDate.txt");
         gen.reset();
-//        // gen getHoursBetween
-//        gen.generate("","");
-//        // gen getMinutesBetween
-//        gen.generate("","");
-//        // gen dateFromDays
-//        gen.generate("","");
-//        // parse date one
-//        gen.generate("","");
-//        // parse date two
-//        gen.generate("","");
+        // gen getHoursBetween
+        gen.generate("CategoryTestInput_getHoursBetweenTwoDate.txt",
+                "CategoryTestOutput_getHoursBetweenTwoDate.txt");
+        gen.reset();
+        // gen getMinutesBetween
+        gen.generate("CategoryTestInput_getMinutesBetweenTwoDate.txt",
+                "CategoryTestOutput_getMinutessBetweenTwoDate.txt");
+        gen.reset();
+        // gen dateFromDays
+        gen.generate("CategoryTestInput_getDateFromDays.txt",
+                "CategoryTestOutput_getDateFromDays.txt");
+        gen.reset();
+        // parse date one
+        gen.generate("CategoryTestInput_parseAnyDate.txt",
+                "CategoryTestOutput_parseAnyDate.txt");
+        gen.reset();
+        // parse date two
+        gen.generate("CategoryTestInput_parseDate.txt",
+                "CategoryTestOutput_parseDate.txt");
+        gen.reset();
     }
 
     @ParameterizedTest
-    @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getDaysBetweenTwoDate.txt",numLinesToSkip = 1)
+    @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getDaysBetweenTwoDate_ValidSet.txt",numLinesToSkip = 1)
     void getDaysBetweenTwoDateTest(String oldDate, String newDate, DateHelper.DateFormats format){
         // null check
         if(oldDate.compareTo("null") == 0){
