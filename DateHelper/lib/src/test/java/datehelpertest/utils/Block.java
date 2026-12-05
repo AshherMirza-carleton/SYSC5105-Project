@@ -23,6 +23,10 @@ public class Block {
         }
         // only used for ALL_DATE_FORMAT
         this.format = format;
+        // remove base if format is not S_DDMMyyHHMMA, which is out set base for all dateformats
+        if(!format.equals(DateHelper.DateFormats.S_DDMMyyHHMMA) && properties.contains(DHProperties.BASE)){
+            properties.remove(DHProperties.BASE);
+        }
     }
 
     public boolean isConstraint(DHProperties c){

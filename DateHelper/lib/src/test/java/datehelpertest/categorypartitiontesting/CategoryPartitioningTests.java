@@ -1,10 +1,7 @@
 package datehelpertest.categorypartitiontesting;
 
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.*;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 import static org.junit.jupiter.api.Assertions.*;
@@ -21,26 +18,27 @@ import java.util.GregorianCalendar;
 public class CategoryPartitioningTests {
     private static MockedStatic<Calendar> calendarMockedStatic;
 
-    @BeforeAll
-    static void generateTestCases() {
+    @Test
+    void generateTestCases() {
         // Generate values
         DateHelperBlockTestGenerator gen = new DateHelperBlockTestGenerator();
         // gen getDaysBetween
-        gen.generate("","");
-        // gen getHoursBetween
-        gen.generate("","");
-        // gen getMinutesBetween
-        gen.generate("","");
-        // gen dateFromDays
-        gen.generate("","");
-        // parse date one
-        gen.generate("","");
-        // parse date two
-        gen.generate("","");
+        gen.generate("DateHelper/lib/src/test/resources/test-inputs/CategoryTestInput_getDaysBetweenTwoDate.txt",
+                "DateHelper/lib/src/test/resources/test-outputs/CategoryTestOutput_getDaysBetweenTwoDate.txt");
+//        // gen getHoursBetween
+//        gen.generate("","");
+//        // gen getMinutesBetween
+//        gen.generate("","");
+//        // gen dateFromDays
+//        gen.generate("","");
+//        // parse date one
+//        gen.generate("","");
+//        // parse date two
+//        gen.generate("","");
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = "",numLinesToSkip = 1)
+    @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getDaysBetweenTwoDate.txt",numLinesToSkip = 1)
     void getDaysBetweenTwoDateTest(String oldDate, String newDate, DateHelper.DateFormats format, Long expectedDays){
         Long result = DateHelper.getDaysBetweenTwoDate(oldDate,newDate,format);
         assertEquals(expectedDays, result);
