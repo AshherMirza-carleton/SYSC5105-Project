@@ -68,7 +68,7 @@ public class DateHelperBlockTestGenerator {
                 //System.out.println(properties);
                 //System.out.println(constraints);
                 if (properties.contains("ALL_DATE_FORMATS")) {
-                    // Loop to add all DateFormat enums to test + also adding new block IDs based on which format.
+                    // Loop to add all DateFormat enums to test
                     // This is mainly to avoid needing to re-represent DateFormats in DHProperties.
                     for (int i = 0; i < DateHelper.DateFormats.values().length; i++) {
                         DateHelper.DateFormats format = DateHelper.DateFormats.values()[i];
@@ -127,37 +127,37 @@ public class DateHelperBlockTestGenerator {
         }
 
         if (!testErrorFrameSet.isEmpty()){
-        // Generate ERROR test set
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputPath.toFile() + "_ErrorSet"))) {
-            // Header for the csv file to list all the inputs, i.e A,B,C
-            StringJoiner header = new StringJoiner(",");
-            for (Character key : blockList.keySet()) {
-                header.add(key.toString());
-            }
-            writer.write(header.toString());
-            writer.newLine();
+            // Generate ERROR test set
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputPath.toFile() + "_ErrorSet"))) {
+                // Header for the csv file to list all the inputs, i.e A,B,C
+                StringJoiner header = new StringJoiner(",");
+                for (Character key : blockList.keySet()) {
+                    header.add(key.toString());
+                }
+                writer.write(header.toString());
+                writer.newLine();
 
-            // Generating and writing values based on blocks.
-            for (ArrayList<Block> testCaseList : testErrorFrameSet) {
-                StringJoiner row = new StringJoiner(",");
+                // Generating and writing values based on blocks.
+                for (ArrayList<Block> testCaseList : testErrorFrameSet) {
+                    StringJoiner row = new StringJoiner(",");
 
-                for (Block block : testCaseList) {
-                    String val = block.generateValues();
+                    for (Block block : testCaseList) {
+                        String val = block.generateValues();
 
-                    if (val.contains(",")) {
-                        val = "\"" + val.replace("\"", "\"\"") + "\"";
+                        if (val.contains(",")) {
+                            val = "\"" + val.replace("\"", "\"\"") + "\"";
+                        }
+
+                        row.add(val);
                     }
 
-                    row.add(val);
+                    writer.write(row.toString());
+                    writer.newLine();
                 }
-
-                writer.write(row.toString());
-                writer.newLine();
+            } catch (IOException e) {
+                System.out.println("Failed to write to output CSV.");
+                e.printStackTrace();
             }
-        } catch (IOException e) {
-            System.out.println("Failed to write to output CSV.");
-            e.printStackTrace();
-        }
         }
     }
 
@@ -183,33 +183,42 @@ public class DateHelperBlockTestGenerator {
     }
 
     private void combineECC(){
-        // Form initial frame with only the first block of each characteristic
+        // Form initial frame with only the first block of each param
         ArrayList<Block> initialFrame = new ArrayList<>();
-        for (List<Block> characteristicList : blockList.values()) {
-            initialFrame.add(characteristicList.getFirst());
+        for (List<Block> paramList : blockList.values()) {
+            initialFrame.add(paramList.getFirst());
         }
-
         // Add to test frame set
         testFrameSet.add(initialFrame);
 
-        int i = 0;
-        int maxListSize = 0;
 
         // find longest list size
-        for (List<Block> characteristicList : blockList.values()){
-            if (maxListSize < characteristicList.size()){
-                maxListSize = characteristicList.size();
+        int maxListSize = 0;
+        for (List<Block> list : blockList.values()){
+            if (maxListSize < list.size()){
+                maxListSize = list.size();
             }
         }
 
+        // loop through, adding new blocks for each param until it's not possible.
+        // if the max number of blocks for a param is less than max list, then it moves to the next param.
         ArrayList<Block> testFrame = new ArrayList<>(initialFrame);
+        ArrayList<Block> singleList = new ArrayList<>();
+        int i = 0;
         for (int j = 0; j < maxListSize; j++) {
-            for (List<Block> characteristicList : blockList.values()) {
-                if (characteristicList.size() >= j) {
-                    testFrame.set(i,characteristicList.get(j));
+            for (List<Block> valuesList : blockList.values()) {
+                if (valuesList.size() >= j) {
+                    testFrame.set(i,valuesList.get(j));
 
-                    if (!testFrameSet.contains(testFrame)){
+                    if (!testFrameSet.contains(testFrame)
+                            && !singleList.contains(valuesList.get(i))) {
                         testFrameSet.add(testFrame);
+                    }
+                    // Check for single constraint and add it to the list
+                    // Prevents multiple test frames with single constraint
+                    // **May not need this check, doublecheck later.
+                    if (valuesList.get(i).isConstraint(DHProperties.SINGLE)){
+                        singleList.add(valuesList.get(i));
                     }
                 }
                 i++;

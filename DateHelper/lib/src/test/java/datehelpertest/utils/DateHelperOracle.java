@@ -1,5 +1,5 @@
 package datehelpertest.utils;
 
-public class DateVerifier {
+public class DateHelperOracle {
 
 }
