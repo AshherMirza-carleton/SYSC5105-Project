@@ -27,9 +27,9 @@ public class DateHelperBlockTestGenerator {
         this.testErrorFrameSet = new ArrayList<>();
     }
 
-    public void generate(String input, String output) {
+    public void generate(String input, String output, combinationTypes combo) {
         // Default combinationType is BCC, combinatorial will provide additional input
-        combinationTypes type = combinationTypes.BCC;
+        combinationTypes type = combo;
 
         // Fix path issues, AI was used here to help resolve path issues.
         Path resources = Path.of("src", "test", "resources").toAbsolutePath();
@@ -41,9 +41,6 @@ public class DateHelperBlockTestGenerator {
             BufferedReader reader = new BufferedReader(new FileReader(inputPath.toFile()));
             // Line structure should be: Block Id, Properties, Constraints
             String line = reader.readLine();
-
-            // Check for combinatorial
-            // TODO: decide csv format for combinatorial
 
             while ((line = reader.readLine()) != null) {
                 String[] temp = line.split(",", -1); // added -1 delimiter to account for empty constraints.
@@ -67,7 +64,7 @@ public class DateHelperBlockTestGenerator {
                 //System.out.println(id);
                 //System.out.println(properties);
                 //System.out.println(constraints);
-                if (properties.contains("ALL_DATE_FORMATS")) {
+                if (properties.contains("ALL_DATE_FORMATS") || properties.contains("ALL_VALID_DATE")) {
                     // Loop to add all DateFormat enums to test
                     // This is mainly to avoid needing to re-represent DateFormats in DHProperties.
                     for (int i = 0; i < DateHelper.DateFormats.values().length; i++) {
@@ -325,6 +322,7 @@ public class DateHelperBlockTestGenerator {
             for (Block block : list) {
                 if (block.getProperties().contains(DHProperties.BASE)) {
                     basePath.add(block);
+                    break; // one base block per
                 }
             }
         }
@@ -339,6 +337,13 @@ public class DateHelperBlockTestGenerator {
                     if (b1.getId().charAt(0) == b2.getId().charAt(0)) {
                         // Reset base path
                         ArrayList<Block> testFrame = new ArrayList<>(List.copyOf(basePath));
+
+                        // Check if format isn't null, which means ALL_DATE_FORMATS and ALL_VALID_DATE pair.
+                        // TODO: fix pairing issues with ALL_DATE_FORMATS and ALL_VALID_DATE
+                        if (b1.getFormat() != null) {
+
+                        }
+
                         // Replace base block with new block
                         testFrame.set(testFrame.indexOf(b2), b1);
                         if (!testFrameSet.contains(testFrame) &&

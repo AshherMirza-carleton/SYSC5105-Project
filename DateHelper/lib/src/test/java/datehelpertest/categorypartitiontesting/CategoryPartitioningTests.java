@@ -25,28 +25,33 @@ public class CategoryPartitioningTests {
         DateHelperBlockTestGenerator gen = new DateHelperBlockTestGenerator();
         // gen getDaysBetween
         gen.generate("CategoryTestInput_getDaysBetweenTwoDate.txt",
-                "CategoryTestOutput_getDaysBetweenTwoDate.txt");
+                "CategoryTestOutput_getDaysBetweenTwoDate.txt",
+                DateHelperBlockTestGenerator.combinationTypes.BCC);
         gen.reset();
         // gen getHoursBetween
         gen.generate("CategoryTestInput_getHoursBetweenTwoDate.txt",
-                "CategoryTestOutput_getHoursBetweenTwoDate.txt");
+                "CategoryTestOutput_getHoursBetweenTwoDate.txt",
+                DateHelperBlockTestGenerator.combinationTypes.BCC);
         gen.reset();
         // gen getMinutesBetween
         gen.generate("CategoryTestInput_getMinutesBetweenTwoDate.txt",
-                "CategoryTestOutput_getMinutesBetweenTwoDate.txt");
+                "CategoryTestOutput_getMinutesBetweenTwoDate.txt",
+                DateHelperBlockTestGenerator.combinationTypes.BCC);
         gen.reset();
 //        // gen dateFromDays
 //        gen.generate("CategoryTestInput_getDateFromDays.txt",
 //                "CategoryTestOutput_getDateFromDays.txt");
 //        gen.reset();
-//        // parse date one
-//        gen.generate("CategoryTestInput_parseAnyDate.txt",
-//                "CategoryTestOutput_parseAnyDate.txt");
-//        gen.reset();
-//        // parse date two
-//        gen.generate("CategoryTestInput_parseDate.txt",
-//                "CategoryTestOutput_parseDate.txt");
-//        gen.reset();
+        // parse date one
+        gen.generate("CategoryTestInput_parseAnyDate.txt",
+                "CategoryTestOutput_parseAnyDate.txt",
+                DateHelperBlockTestGenerator.combinationTypes.BCC);
+        gen.reset();
+        // parse date two
+        gen.generate("CategoryTestInput_parseDate.txt",
+                "CategoryTestOutput_parseDate.txt",
+                DateHelperBlockTestGenerator.combinationTypes.BCC);
+        gen.reset();
     }
 
     // ----------------------------------------- VALID TEST CASES -------------------------------------------------
@@ -78,7 +83,7 @@ public class CategoryPartitioningTests {
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = "",numLinesToSkip = 1)
+    @CsvFileSource(files = "",numLinesToSkip = 1)
     void getDateFromDaysTest(int num, String expectedDate){
         Calendar start = new GregorianCalendar(
                 2000, Calendar.JANUARY, 1, 12, 0
@@ -96,23 +101,25 @@ public class CategoryPartitioningTests {
 
     // One param parse date
     @ParameterizedTest
-    @CsvFileSource(resources = "",numLinesToSkip = 1)
-    void parseOneParamTest(String date, long expectedFormat){
+    @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_parseAnyDate_ValidSet.txt",numLinesToSkip = 1)
+    void parseOneParamTest(String date){
         long result = DateHelper.parseAnyDate(date);
-        assertEquals(expectedFormat,result);
+        long expected = DateHelperOracle.expectedParseAnyDate(date);
+        assertEquals(expected,result);
     }
 
     // Two param parse date
     @ParameterizedTest
-    @CsvFileSource(resources = "",numLinesToSkip = 1)
-    void parseTwoParamTest(String date, DateHelper.DateFormats format, long expectedFormat){
+    @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_parseDate_ValidSet.txt",numLinesToSkip = 1)
+    void parseTwoParamTest(DateHelper.DateFormats format, String date){
         long result = DateHelper.parseDate(date,format);
-        assertEquals(expectedFormat,result);
+        long expected = DateHelperOracle.expectedParseDate(date, format);
+        assertEquals(expected,result);
     }
 
     // One param desired format
     @ParameterizedTest
-    @CsvFileSource(resources = "",numLinesToSkip = 1)
+    @CsvFileSource(files = "",numLinesToSkip = 1)
     void getDesiredFormatOneParamTest(DateHelper.DateFormats format, String expectedFormat){
         String result = DateHelper.getDesiredFormat(format);
         assertEquals(expectedFormat,result);
@@ -120,10 +127,11 @@ public class CategoryPartitioningTests {
 
     // Two param desired format
     @ParameterizedTest
-    @CsvFileSource(resources = "",numLinesToSkip = 1)
-    void getDesiredFormatTwoParamTest(DateHelper.DateFormats format, long date, String expectedFormat){
+    @CsvFileSource(files = "",numLinesToSkip = 1)
+    void getDesiredFormatTwoParamTest(DateHelper.DateFormats format, long date){
         String result = DateHelper.getDesiredFormat(format,date);
-        assertEquals(expectedFormat,result);
+        String expected = "";
+        assertEquals(expected,result);
     }
 
     // ----------------------------------------- ERROR TEST CASES -------------------------------------------------

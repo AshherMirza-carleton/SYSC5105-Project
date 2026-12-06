@@ -37,4 +37,33 @@ public class DateHelperOracle {
     public static Long expectedMinutes(String old, String newDate, DateHelper.DateFormats format) {
         return difference(old, newDate, format, TimeUnit.MINUTES);
     }
+
+
+    public static Long expectedParseAnyDate(String date) {
+        long time = 0;
+        for (DateHelper.DateFormats format : DateHelper.DateFormats.values()) {
+            try {
+                time = new SimpleDateFormat(
+                        format.getDateFormat(), Locale.getDefault()
+                ).parse(date).getTime();
+            } catch (Exception ignored) {
+                // Try the next format.
+            }
+        }
+
+        return time;
+    }
+    public static long expectedParseDate(String value, DateHelper.DateFormats format) {
+        try {
+            return parse(value, format).getTime();
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static String expectedDesiredFormat(DateHelper.DateFormats format, long timestamp) {
+        return new SimpleDateFormat(
+                format.getDateFormat(), Locale.getDefault()
+        ).format(new Date(timestamp));
+    }
 }

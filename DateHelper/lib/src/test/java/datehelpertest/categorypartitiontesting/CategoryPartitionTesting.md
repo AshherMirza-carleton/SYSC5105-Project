@@ -119,14 +119,14 @@ testing the functionality of the class as a date converter and not as an Android
 |            |                    | B2       | all valid enums | [ALL_DATE_FORMATS]<br/>[BASE] |                      |
 
 ### Unit 5: parseDate
-| Parameter  | Characteristic     | Block ID | Description       | Properties                 | Constraints          |
-|------------|--------------------|----------|-------------------|----------------------------|----------------------|
-| dateFormat | Is the enum valid? | A1       | null              | [NULL]                     | [SINGLE]<br/>[ERROR] |
-|            |                    | A2       | all valid enums   | [ALL_DATE_ENUM]<br/>[BASE] |                      |
-| date       | Is the date valid? | B1       | valid date long   | [VALID_DATE]<br/>[BASE]    |                      |
-|            |                    | B2       | invalid date long | [INVALID_DATE]             |                      |
-|            |                    | B3       | empty string      | [EMPTY]                    |                      |
-|            |                    | B4       | null              | [NULL]                     | [SINGLE]<br/>[ERROR] |
+| Parameter  | Characteristic     | Block ID | Description         | Properties                    | Constraints          |
+|------------|--------------------|----------|---------------------|-------------------------------|----------------------|
+| dateFormat | Is the enum valid? | A1       | null                | [NULL]                        | [SINGLE]<br/>[ERROR] |
+|            |                    | A2       | all valid enums     | [ALL_DATE_FORMATS]<br/>[BASE] |                      |
+| date       | Is the date valid? | B1       | all valid date long | [ALL_VALID_DATE]<br/>[BASE]   |                      |
+|            |                    | B2       | invalid date long   | [INVALID_DATE]                |                      |
+|            |                    | B3       | empty string        | [EMPTY]                       | [ERROR]              |
+|            |                    | B4       | null                | [NULL]                        | [SINGLE]<br/>[ERROR] |
 
 
 ### Unit 6: getDesiredFormat

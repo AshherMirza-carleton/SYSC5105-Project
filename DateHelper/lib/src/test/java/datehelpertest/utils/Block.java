@@ -2,7 +2,11 @@ package datehelpertest.utils;
 
 import datehelper.DateHelper;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.GregorianCalendar;
+import java.util.Locale;
 
 public class Block {
     private String id;
@@ -40,6 +44,9 @@ public class Block {
     public String getId() {
         return id;
     }
+    public DateHelper.DateFormats getFormat(){
+        return format;
+    }
 
     public String generateValues() {
         String val = "";
@@ -67,6 +74,12 @@ public class Block {
                 case OLDER_DATE_MINUTES -> val = "11/11/2000, 11:59";
                 // dates based on enum format
                 case ALL_DATE_FORMATS -> val = format.name();
+                case ALL_VALID_DATE -> {
+                    Calendar base = new GregorianCalendar(2000, Calendar.NOVEMBER, 11, 12, 0);
+                    base.set(Calendar.SECOND, 0);
+                    base.set(Calendar.MILLISECOND, 0);
+                    val = new SimpleDateFormat(format.getDateFormat(), Locale.getDefault()).format(base.getTime());
+                }
             }
         }
         return  val;
