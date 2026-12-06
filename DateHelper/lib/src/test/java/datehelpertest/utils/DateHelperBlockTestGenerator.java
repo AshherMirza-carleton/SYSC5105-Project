@@ -61,7 +61,7 @@ public class DateHelperBlockTestGenerator {
                 properties.removeIf(String::isEmpty);
                 // Constraints if applicable
                 if (!temp[2].isEmpty()) {
-                    Collections.addAll(constraints, temp[2].replace(" ","").split("[\\[if\\]]+"));
+                    Collections.addAll(constraints, temp[2].replace(" ", "").split("[\\[\\]]+"));
                     constraints.removeIf(String::isEmpty);
                 }
                 //System.out.println(id);
@@ -95,7 +95,8 @@ public class DateHelperBlockTestGenerator {
         }
 
         // Generate VALID test set
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputPath.toFile() + "_ValidSet"))) {
+        try (BufferedWriter writer = new BufferedWriter(
+                new FileWriter(outputPath.toString().replaceFirst("\\.txt$", "_ValidSet.txt")))) {
             // Header for the csv file to list all the inputs, i.e A,B,C
             StringJoiner header = new StringJoiner(",");
             for (Character key : blockList.keySet()) {
@@ -128,7 +129,8 @@ public class DateHelperBlockTestGenerator {
 
         if (!testErrorFrameSet.isEmpty()){
             // Generate ERROR test set
-            try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputPath.toFile() + "_ErrorSet"))) {
+            try (BufferedWriter writer = new BufferedWriter(
+                    new FileWriter(outputPath.toString().replaceFirst("\\.txt$", "_ErrorSet.txt")))) {
                 // Header for the csv file to list all the inputs, i.e A,B,C
                 StringJoiner header = new StringJoiner(",");
                 for (Character key : blockList.keySet()) {
@@ -346,7 +348,7 @@ public class DateHelperBlockTestGenerator {
                         } else if (!testErrorFrameSet.contains(testFrame) &&
                                 !singleList.contains(b1) &&
                                 b1.isConstraint(DHProperties.ERROR)) {
-                            testFrameSet.add(testFrame);
+                            testErrorFrameSet.add(testFrame);
                         }
 
                         // Check for single constraint and add it to the list

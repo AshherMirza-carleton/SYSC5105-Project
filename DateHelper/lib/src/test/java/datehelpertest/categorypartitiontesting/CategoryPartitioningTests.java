@@ -1,5 +1,6 @@
 package datehelpertest.categorypartitiontesting;
 
+import datehelpertest.utils.DateHelperOracle;
 import org.junit.jupiter.api.*;
 
 import org.junit.jupiter.params.ParameterizedTest;
@@ -18,49 +19,44 @@ import java.util.GregorianCalendar;
 public class CategoryPartitioningTests {
     private static MockedStatic<Calendar> calendarMockedStatic;
 
-    @Test
-    void generateTestCases() {
+    @BeforeAll
+    static void generateTestCases() {
         // Generate values
         DateHelperBlockTestGenerator gen = new DateHelperBlockTestGenerator();
         // gen getDaysBetween
         gen.generate("CategoryTestInput_getDaysBetweenTwoDate.txt",
                 "CategoryTestOutput_getDaysBetweenTwoDate.txt");
         gen.reset();
-        // gen getHoursBetween
-        gen.generate("CategoryTestInput_getHoursBetweenTwoDate.txt",
-                "CategoryTestOutput_getHoursBetweenTwoDate.txt");
-        gen.reset();
-        // gen getMinutesBetween
-        gen.generate("CategoryTestInput_getMinutesBetweenTwoDate.txt",
-                "CategoryTestOutput_getMinutessBetweenTwoDate.txt");
-        gen.reset();
-        // gen dateFromDays
-        gen.generate("CategoryTestInput_getDateFromDays.txt",
-                "CategoryTestOutput_getDateFromDays.txt");
-        gen.reset();
-        // parse date one
-        gen.generate("CategoryTestInput_parseAnyDate.txt",
-                "CategoryTestOutput_parseAnyDate.txt");
-        gen.reset();
-        // parse date two
-        gen.generate("CategoryTestInput_parseDate.txt",
-                "CategoryTestOutput_parseDate.txt");
-        gen.reset();
+//        // gen getHoursBetween
+//        gen.generate("CategoryTestInput_getHoursBetweenTwoDate.txt",
+//                "CategoryTestOutput_getHoursBetweenTwoDate.txt");
+//        gen.reset();
+//        // gen getMinutesBetween
+//        gen.generate("CategoryTestInput_getMinutesBetweenTwoDate.txt",
+//                "CategoryTestOutput_getMinutessBetweenTwoDate.txt");
+//        gen.reset();
+//        // gen dateFromDays
+//        gen.generate("CategoryTestInput_getDateFromDays.txt",
+//                "CategoryTestOutput_getDateFromDays.txt");
+//        gen.reset();
+//        // parse date one
+//        gen.generate("CategoryTestInput_parseAnyDate.txt",
+//                "CategoryTestOutput_parseAnyDate.txt");
+//        gen.reset();
+//        // parse date two
+//        gen.generate("CategoryTestInput_parseDate.txt",
+//                "CategoryTestOutput_parseDate.txt");
+//        gen.reset();
     }
 
+    // ----------------------------------------- VALID TEST CASES -------------------------------------------------
     @ParameterizedTest
     @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getDaysBetweenTwoDate_ValidSet.txt",numLinesToSkip = 1)
     void getDaysBetweenTwoDateTest(String oldDate, String newDate, DateHelper.DateFormats format){
-        // null check
-        if(oldDate.compareTo("null") == 0){
-            oldDate = null;
-        }
-        if(newDate.compareTo("null") == 0){
-            newDate = null;
-        }
+        Long expected = DateHelperOracle.expectedDays(oldDate, newDate, format);
+        Long result = DateHelper.getDaysBetweenTwoDate(oldDate, newDate, format);
 
-        Long result = DateHelper.getDaysBetweenTwoDate(oldDate,newDate,format);
-        //TODO: Write custom oracle
+        assertEquals(expected, result);
     }
 
     @ParameterizedTest
@@ -125,4 +121,7 @@ public class CategoryPartitioningTests {
         String result = DateHelper.getDesiredFormat(format,date);
         assertEquals(expectedFormat,result);
     }
+
+    // ----------------------------------------- ERROR TEST CASES -------------------------------------------------
+
 }
