@@ -27,14 +27,14 @@ public class CategoryPartitioningTests {
         gen.generate("CategoryTestInput_getDaysBetweenTwoDate.txt",
                 "CategoryTestOutput_getDaysBetweenTwoDate.txt");
         gen.reset();
-//        // gen getHoursBetween
-//        gen.generate("CategoryTestInput_getHoursBetweenTwoDate.txt",
-//                "CategoryTestOutput_getHoursBetweenTwoDate.txt");
-//        gen.reset();
-//        // gen getMinutesBetween
-//        gen.generate("CategoryTestInput_getMinutesBetweenTwoDate.txt",
-//                "CategoryTestOutput_getMinutessBetweenTwoDate.txt");
-//        gen.reset();
+        // gen getHoursBetween
+        gen.generate("CategoryTestInput_getHoursBetweenTwoDate.txt",
+                "CategoryTestOutput_getHoursBetweenTwoDate.txt");
+        gen.reset();
+        // gen getMinutesBetween
+        gen.generate("CategoryTestInput_getMinutesBetweenTwoDate.txt",
+                "CategoryTestOutput_getMinutesBetweenTwoDate.txt");
+        gen.reset();
 //        // gen dateFromDays
 //        gen.generate("CategoryTestInput_getDateFromDays.txt",
 //                "CategoryTestOutput_getDateFromDays.txt");
@@ -60,17 +60,21 @@ public class CategoryPartitioningTests {
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = "",numLinesToSkip = 1)
-    void getHoursBetweenTwoDateTest(String oldDate, String newDate, DateHelper.DateFormats format, Long expectedHours){
-        Long result = DateHelper.getHoursBetweenTwoDate(oldDate,newDate,format);
-        assertEquals(expectedHours, result);
+    @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getHoursBetweenTwoDate_ValidSet.txt",numLinesToSkip = 1)
+    void getHoursBetweenTwoDateTest(String oldDate, String newDate, DateHelper.DateFormats format){
+        Long expected = DateHelperOracle.expectedHours(oldDate, newDate, format);
+        Long result = DateHelper.getHoursBetweenTwoDate(oldDate, newDate, format);
+
+        assertEquals(expected, result);
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = "",numLinesToSkip = 1)
-    void getMinutesBetweenTwoDatesTest(String oldDate, String newDate, DateHelper.DateFormats format, Long expectedMinutes){
-        Long result = DateHelper.getMinutesBetweenTwoDates(oldDate,newDate,format);
-        assertEquals(expectedMinutes, result);
+    @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getMinutesBetweenTwoDate_ValidSet.txt",numLinesToSkip = 1)
+    void getMinutesBetweenTwoDatesTest(String oldDate, String newDate, DateHelper.DateFormats format){
+        Long expected = DateHelperOracle.expectedMinutes(oldDate, newDate, format);
+        Long result = DateHelper.getMinutesBetweenTwoDates(oldDate, newDate, format);
+
+        assertEquals(expected, result);
     }
 
     @ParameterizedTest

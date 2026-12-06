@@ -65,14 +65,14 @@ testing the functionality of the class as a date converter and not as an Android
 |------------|-------------------------------|----------|-----------------------|-------------------------------|----------------------|
 | old        | Is the old date a valid date? | A1       | valid date string     | [VALID_DATE]<br/>[BASE]       |                      |
 |            |                               | A2       | invalid date string   | [INVALID_DATE]                |                      |
-|            |                               | A3       | empty string          | [EMPTY]                       |                      |
+|            |                               | A3       | empty string          | [EMPTY]                       | [ERROR]              |
 |            |                               | A4       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
 |            | Does old equal new?           | A5       | same date             | [OLDER_DATE]                  |                      |
 |            |                               | A6       | earlier then new date | [NEWER_DATE]                  |                      |
 |            |                               | A7       | later then new date   | [SAME_DATE]                   |                      |
 | new        | Is the new date a valid date? | B1       | valid date string     | [VALID_DATE]<br/>[BASE]       |                      |
 |            |                               | B2       | invalid date string   | [INVALID_DATE]                |                      |
-|            |                               | B3       | empty string          | [EMPTY]                       |                      |
+|            |                               | B3       | empty string          | [EMPTY]                       | [ERROR]              |
 |            |                               | B4       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
 | dateFormat | Is the enum valid?            | C1       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
 |            |                               | C2       | all valid enums       | [ALL_DATE_FORMATS]<br/>[BASE] |                      |
@@ -83,14 +83,14 @@ testing the functionality of the class as a date converter and not as an Android
 |------------|-------------------------------|----------|-----------------------|-------------------------------|----------------------|
 | old        | Is the old date a valid date? | A1       | valid date string     | [VALID_DATE_HM]<br/>[BASE]    |                      |
 |            |                               | A2       | invalid date string   | [INVALID_DATE]                |                      |
-|            |                               | A3       | empty string          | [EMPTY]                       |                      |
+|            |                               | A3       | empty string          | [EMPTY]                       | [ERROR]              |
 |            |                               | A4       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
 |            | Does old equal new?           | A5       | same date             | [OLDER_DATE_HOURS]            |                      |
 |            |                               | A6       | earlier then new date | [NEWER_DATE_HOURS]            |                      |
 |            |                               | A7       | later then new date   | [SAME_DATE]                   |                      |
 | new        | Is the new date a valid date? | B1       | valid date string     | [VALID_DATE]<br/>[BASE]       |                      |
 |            |                               | B2       | invalid date string   | [INVALID_DATE]                |                      |
-|            |                               | B3       | empty string          | [EMPTY]                       |                      |
+|            |                               | B3       | empty string          | [EMPTY]                       | [ERROR]              |
 |            |                               | B4       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
 | dateFormat | Is the enum valid?            | C1       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
 |            |                               | C2       | all valid enums       | [ALL_DATE_FORMATS]<br/>[BASE] |                      |
@@ -100,14 +100,14 @@ testing the functionality of the class as a date converter and not as an Android
 |------------|-------------------------------|----------|-----------------------|-------------------------------|----------------------|
 | old        | Is the old date a valid date? | A1       | valid date string     | [VALID_DATE_HM]<br/>[BASE]    |                      |
 |            |                               | A2       | invalid date string   | [INVALID_DATE]                |                      |
-|            |                               | A3       | empty string          | [EMPTY]                       |                      |
+|            |                               | A3       | empty string          | [EMPTY]                       | [ERROR]              |
 |            |                               | A4       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
 |            | Does old equal new?           | A5       | same date             | [OLDER_DATE_MINUTES]          |                      |
 |            |                               | A6       | earlier then new date | [NEWER_DATE_MINUTES]          |                      |
 |            |                               | A7       | later then new date   | [SAME_DATE]                   |                      |
 | new        | Is the new date a valid date? | B1       | valid date string     | [VALID_DATE]<br/>[BASE]       |                      |
 |            |                               | B2       | invalid date string   | [INVALID_DATE]                |                      |
-|            |                               | B3       | empty string          | [EMPTY]                       |                      |
+|            |                               | B3       | empty string          | [EMPTY]                       | [ERROR]              |
 |            |                               | B4       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
 | dateFormat | Is the enum valid?            | C1       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
 |            |                               | C2       | all valid enums       | [ALL_DATE_FORMATS]<br/>[BASE] |                      |
