@@ -346,23 +346,8 @@ public class DateHelperBlockTestGenerator {
                         testFrame.set(testFrame.indexOf(b2), b1);
 
                         // Check if DATE_FORMAT_PAIR exists
-                        // Signifies that the test unit takes in two params that need format to the be same.
-                        if (b1.isConstraint(DHProperties.DATE_FORMAT_PAIR) && basePath.size() >= 2){
-                            for (Block bTemp : basePath) {
-                                // Skip over the block that triggered the check.
-                                if (bTemp == b1) {
-                                    continue;
-                                }
-                                // Check if another DATE_FORMAT_PAIR exists and if they have the same format.
-                                // If pair exists and is valid then exit loop, else add the test frame to error set.
-                                if (bTemp.isConstraint(DHProperties.DATE_FORMAT_PAIR) && b1.getFormat() == b2.getFormat()) {
-                                    break;
-                                } else if (bTemp.isConstraint(DHProperties.DATE_FORMAT_PAIR)
-                                        && b1.getFormat() != b2.getFormat()) {
-                                    b1.addConstraint(DHProperties.ERROR);
-                                    break;
-                                }
-                            }
+                        if (!dateFormatPairCheck(b1, b2) && b1.isConstraint(DHProperties.DATE_FORMAT_PAIR)) {
+                            b1.addConstraint(DHProperties.ERROR);
                         }
 
                         if (!testFrameSet.contains(testFrame) &&
@@ -386,4 +371,44 @@ public class DateHelperBlockTestGenerator {
         }
     }
 
+    private boolean dateFormatPairCheck(Block main, Block pairWith){
+        // Fake DATE_FORMAT_PAIR use.
+        if (main == pairWith
+                || !pairWith.isConstraint(DHProperties.DATE_FORMAT_PAIR)
+                || main.getFormat() == null || pairWith.getFormat() == null) {
+            return false;
+        }
+
+        // Check if another DATE_FORMAT_PAIR exists and if they have the same format.
+        // If pair exists and is valid then exit loop, else add the test frame to error set.
+        if (main.getFormat() == pairWith.getFormat()) {
+            return true;
+        }
+
+        // Uppercase helps deal with the DDMMyy enums
+        String mainFormat = main.getFormat().name().toUpperCase();
+        String pairFormat = pairWith.getFormat().name().toUpperCase();
+
+        // Check similiar slash dates
+        if ((mainFormat.startsWith("S_YYMMDD") && pairFormat.startsWith("S_DDMMYY"))
+                || (mainFormat.startsWith("S_YYYYMMDD") && pairFormat.startsWith("S_DDMMYYYY"))){
+            return true;
+        }
+        if ((mainFormat.startsWith("S_DDMMYY") && pairFormat.startsWith("S_YYMMDD"))
+                || (mainFormat.startsWith("S_DDMMYYYY") && pairFormat.startsWith("S_YYYYMMDD"))) {
+            return true;
+        }
+
+        // Check similiar dash dates, YYYY-MM-DD can return a valid date from DD-MM-YYYY
+        if ((mainFormat.startsWith("D_YYMMDD") && pairFormat.startsWith("D_DDMMYY"))
+                || (mainFormat.startsWith("D_YYYYMMDD") && pairFormat.startsWith("D_DDMMYYYY"))){
+            return true;
+        }
+        if ((mainFormat.startsWith("D_DDMMYY") && pairFormat.startsWith("D_YYMMDD"))
+                || (mainFormat.startsWith("D_DDMMYYYY") && pairFormat.startsWith("D_YYYYMMDD"))) {
+            return true;
+        }
+
+        return false;
+    }
 }

@@ -78,7 +78,7 @@ public class Block {
                 // dates based on enum format
                 case ALL_DATE_FORMATS -> val = format.name();
                 case ALL_VALID_DATE -> {
-                    Calendar base = new GregorianCalendar(2026, Calendar.NOVEMBER, 11, 12, 0);
+                    Calendar base = new GregorianCalendar(2026, Calendar.NOVEMBER, 13, 12, 0);
                     base.set(Calendar.SECOND, 0);
                     base.set(Calendar.MILLISECOND, 0);
                     val = new SimpleDateFormat(format.getDateFormat(), Locale.getDefault()).format(base.getTime());
