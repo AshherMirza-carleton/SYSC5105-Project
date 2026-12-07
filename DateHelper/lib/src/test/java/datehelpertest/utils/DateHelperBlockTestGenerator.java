@@ -317,6 +317,10 @@ public class DateHelperBlockTestGenerator {
 
     private void combineBCC(){
         ArrayList<Block> basePath = new ArrayList<>();
+
+        // Check if ALL_VALID_DATE and ALL_DATE_FORMATS pair exists
+
+
         // Form base path
         for (List<Block> list : blockList.values()) {
             for (Block block : list) {
@@ -338,14 +342,29 @@ public class DateHelperBlockTestGenerator {
                         // Reset base path
                         ArrayList<Block> testFrame = new ArrayList<>(List.copyOf(basePath));
 
-                        // Check if format isn't null, which means ALL_DATE_FORMATS and ALL_VALID_DATE pair.
-                        // TODO: fix pairing issues with ALL_DATE_FORMATS and ALL_VALID_DATE
-                        if (b1.getFormat() != null) {
-
-                        }
-
                         // Replace base block with new block
                         testFrame.set(testFrame.indexOf(b2), b1);
+
+                        // Check if DATE_FORMAT_PAIR exists
+                        // Signifies that the test unit takes in two params that need format to the be same.
+                        if (b1.isConstraint(DHProperties.DATE_FORMAT_PAIR) && basePath.size() >= 2){
+                            for (Block bTemp : basePath) {
+                                // Skip over the block that triggered the check.
+                                if (bTemp == b1) {
+                                    continue;
+                                }
+                                // Check if another DATE_FORMAT_PAIR exists and if they have the same format.
+                                // If pair exists and is valid then exit loop, else add the test frame to error set.
+                                if (bTemp.isConstraint(DHProperties.DATE_FORMAT_PAIR) && b1.getFormat() == b2.getFormat()) {
+                                    break;
+                                } else if (bTemp.isConstraint(DHProperties.DATE_FORMAT_PAIR)
+                                        && b1.getFormat() != b2.getFormat()) {
+                                    b1.addConstraint(DHProperties.ERROR);
+                                    break;
+                                }
+                            }
+                        }
+
                         if (!testFrameSet.contains(testFrame) &&
                                 !singleList.contains(b1) &&
                                 !b1.isConstraint(DHProperties.ERROR)) {

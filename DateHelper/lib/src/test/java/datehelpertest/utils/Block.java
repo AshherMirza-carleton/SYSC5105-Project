@@ -36,6 +36,9 @@ public class Block {
     public boolean isConstraint(DHProperties c){
         return constraints.contains(c);
     }
+    public void addConstraint(DHProperties c){
+        this.constraints.add(c);
+    }
 
     public ArrayList<DHProperties> getProperties() {
         return properties;

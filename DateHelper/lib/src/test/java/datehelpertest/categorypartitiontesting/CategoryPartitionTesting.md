@@ -122,8 +122,8 @@ testing the functionality of the class as a date converter and not as an Android
 | Parameter  | Characteristic     | Block ID | Description         | Properties                    | Constraints          |
 |------------|--------------------|----------|---------------------|-------------------------------|----------------------|
 | dateFormat | Is the enum valid? | A1       | null                | [NULL]                        | [SINGLE]<br/>[ERROR] |
-|            |                    | A2       | all valid enums     | [ALL_DATE_FORMATS]<br/>[BASE] |                      |
-| date       | Is the date valid? | B1       | all valid date long | [ALL_VALID_DATE]<br/>[BASE]   |                      |
+|            |                    | A2       | all valid enums     | [ALL_DATE_FORMATS]<br/>[BASE] | [DATE_FORMAT_PAIR]   |
+| date       | Is the date valid? | B1       | all valid date long | [ALL_VALID_DATE]<br/>[BASE]   | [DATE_FORMAT_PAIR]   |
 |            |                    | B2       | invalid date long   | [INVALID_DATE]                |                      |
 |            |                    | B3       | empty string        | [EMPTY]                       | [ERROR]              |
 |            |                    | B4       | null                | [NULL]                        | [SINGLE]<br/>[ERROR] |

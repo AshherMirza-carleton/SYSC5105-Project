@@ -2,7 +2,7 @@ package datehelpertest.utils;
 
 public enum DHProperties {
     // Basic constraints
-    SINGLE,ERROR, NOT_NULL, NOT_EMPTY,
+    SINGLE, ERROR, NOT_NULL, NOT_EMPTY, DATE_FORMAT_PAIR,
     // Basic properties
     BASE, NULL,
     // Long properties
