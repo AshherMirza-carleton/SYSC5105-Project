@@ -13,6 +13,7 @@ import datehelpertest.utils.DateHelperBlockTestGenerator;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 
+import java.text.ParseException;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 
@@ -135,5 +136,37 @@ public class CategoryPartitioningTests {
     }
 
     // ----------------------------------------- ERROR TEST CASES -------------------------------------------------
+
+    //TODO: add between tests here
+
+    // One param parse date
+    @ParameterizedTest
+    @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_parseAnyDate_ErrorSet.txt",numLinesToSkip = 1)
+    void parseOneParamErrorTest(String date){
+        if (date.compareTo("null") == 0) {
+            assertEquals(0L, DateHelper.parseAnyDate(null));
+        } else {
+            String finalDate = date;
+            assertThrows(ParseException.class, () -> DateHelper.parseAnyDate(finalDate));
+            assertEquals(0L, DateHelper.parseAnyDate(date));
+        }
+    }
+
+    // Two param parse date
+    @ParameterizedTest
+    @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_parseDate_ErrorSet.txt",numLinesToSkip = 1)
+    void parseTwoParamErrorTest(String format, String date){
+        if (format.compareTo("null") == 0) {
+            assertThrows(NullPointerException.class, () -> DateHelper.parseDate(date, null));
+        } else {
+            if (date == null) {
+                assertThrows(NullPointerException.class,
+                        () -> DateHelper.parseDate(null, DateHelper.DateFormats.valueOf(format)));
+            } else {
+                // ParseException is caught by parseDate, invalid input is expected to return 0.
+                assertEquals(0L, DateHelper.parseDate(date, DateHelper.DateFormats.valueOf(format)));
+            }
+        }
+    }
 
 }

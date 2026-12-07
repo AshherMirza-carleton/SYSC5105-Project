@@ -64,21 +64,21 @@ public class Block {
                 case NULL -> val = "null";
                 case EMPTY -> val = "";
                 // Generic base dates
-                case VALID_DATE -> val = "11/11/2000";
-                case VALID_DATE_HM -> val = "11/11/2000, 12:00";
+                case VALID_DATE -> val = "11/11/2026";
+                case VALID_DATE_HM -> val = "11/11/2026, 12:00";
                 case INVALID_DATE -> val = "bad-fake-date";
                 // dates for between methods
-                case SAME_DATE -> val = "11/11/2000, 12:00";
-                case NEWER_DATE -> val = "12/11/2000, 12:00";
-                case OLDER_DATE -> val = "10/11/2000, 12:00";
-                case NEWER_DATE_HOURS -> val = "11/11/2000, 13:00";
-                case OLDER_DATE_HOURS -> val = "11/11/2000, 11:00";
-                case NEWER_DATE_MINUTES -> val = "11/11/2000, 12:01";
-                case OLDER_DATE_MINUTES -> val = "11/11/2000, 11:59";
+                case SAME_DATE -> val = "11/11/2026, 12:00";
+                case NEWER_DATE -> val = "12/11/2026, 12:00";
+                case OLDER_DATE -> val = "10/11/2026, 12:00";
+                case NEWER_DATE_HOURS -> val = "11/11/2026, 13:00";
+                case OLDER_DATE_HOURS -> val = "11/11/2026, 11:00";
+                case NEWER_DATE_MINUTES -> val = "11/11/2026, 12:01";
+                case OLDER_DATE_MINUTES -> val = "11/11/2026, 11:59";
                 // dates based on enum format
                 case ALL_DATE_FORMATS -> val = format.name();
                 case ALL_VALID_DATE -> {
-                    Calendar base = new GregorianCalendar(2000, Calendar.NOVEMBER, 11, 12, 0);
+                    Calendar base = new GregorianCalendar(2026, Calendar.NOVEMBER, 11, 12, 0);
                     base.set(Calendar.SECOND, 0);
                     base.set(Calendar.MILLISECOND, 0);
                     val = new SimpleDateFormat(format.getDateFormat(), Locale.getDefault()).format(base.getTime());
