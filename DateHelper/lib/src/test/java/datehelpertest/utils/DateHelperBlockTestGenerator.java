@@ -444,6 +444,8 @@ public class DateHelperBlockTestGenerator {
         String pairFormat = pairWith.getFormat().name().toUpperCase();
 
         // Check similiar date formats since the parsing in DateHelper isn't strict.
+        // AI was used here to help write out the tedious copy-paste of similiar patterns of the enums.
+        // The cases made by the AI were reviewed thoroughly by the group to catch mistakes.
         switch (mainFormat) {
             case "D_YYMMDD", "D_YYYYMMDD" -> {
                 return pairFormat.equals("D_YYMMDD")
@@ -477,7 +479,6 @@ public class DateHelperBlockTestGenerator {
                 return pairFormat.equals("D_DDMMYYHHMMSSA_N")
                         || pairFormat.equals("D_DDMMYYYYHHMMSSA_N");
             }
-
             case "S_YYMMDD", "S_YYYYMMDD" -> {
                 return pairFormat.equals("S_YYMMDD")
                         || pairFormat.equals("S_YYYYMMDD");
