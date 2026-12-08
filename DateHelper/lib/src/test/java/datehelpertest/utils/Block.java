@@ -28,7 +28,7 @@ public class Block {
         // only used for ALL_DATE_FORMAT and ALL_VALID_DATE
         this.format = format;
         // remove base if format is not S_DDMMyyHHMMA, which is out set base for all dateformats
-        if (format != null && format != DateHelper.DateFormats.S_DDMMyyHHMMA && this.properties.contains(DHProperties.BASE)) {
+        if (format != DateHelper.DateFormats.S_DDMMyyHHMMA && this.properties.contains(DHProperties.BASE)) {
             this.properties.remove(DHProperties.BASE);
         }
     }
@@ -65,7 +65,13 @@ public class Block {
                 case EMPTY -> val = "";
                 // Generic base dates
                 case VALID_DATE -> val = "11/11/2026";
-                case VALID_DATE_HM -> val = "11/11/2026, 12:00p.m.";
+                case VALID_DATE_HM -> {
+                    if (isConstraint(DHProperties.AS_LONG)) {
+                        val = Long.toString(1794416400000L);
+                    } else {
+                        val = "11/11/2026, 12:00p.m.";
+                    }
+                }
                 case INVALID_DATE -> val = "bad-fake-date";
                 // dates for between methods
                 case SAME_DATE -> val = "11/11/2026, 12:00";

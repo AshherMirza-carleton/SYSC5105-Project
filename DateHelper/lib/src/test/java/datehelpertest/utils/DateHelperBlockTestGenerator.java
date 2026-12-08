@@ -74,7 +74,7 @@ public class DateHelperBlockTestGenerator {
                         blockList.get(id.charAt(0)).add(new Block(id, properties, constraints, format));
                     }
                 } else {
-                    blockList.get(id.charAt(0)).add(new Block(id, properties, constraints, null));
+                    blockList.get(id.charAt(0)).add(new Block(id, properties, constraints, DateHelper.DateFormats.S_DDMMyyHHMMA));
                 }
             }
         } catch (IOException e) {

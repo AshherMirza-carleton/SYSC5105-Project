@@ -232,4 +232,24 @@ public class CategoryPartitioningTests {
         }
     }
 
+    // One param desired format
+    @ParameterizedTest
+    @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getDesiredFormat1_ErrorSet.txt",numLinesToSkip = 1)
+    void getDesiredFormatOneParamErrorTest(String format){
+        if (format == null || format.compareTo("null") == 0) {
+            assertThrows(NullPointerException.class, () -> DateHelper.getDesiredFormat(null));
+        }
+    }
+
+    // Two param desired format
+    @ParameterizedTest
+    @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getDesiredFormat2_ErrorSet.txt",numLinesToSkip = 1)
+    void getDesiredFormatTwoParamErrorTest(String format, long date){
+        if (format == null || format.compareTo("null") == 0) {
+            assertThrows(NullPointerException.class, () -> DateHelper.getDesiredFormat(null, date));
+        } else {
+            assertThrows(NullPointerException.class, () -> DateHelper.getDesiredFormat(DateHelper.DateFormats.valueOf(format), date));
+        }
+    }
+
 }
