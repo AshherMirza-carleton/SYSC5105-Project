@@ -18,7 +18,6 @@ import java.util.Calendar;
 import java.util.GregorianCalendar;
 
 public class CategoryPartitioningTests {
-    private static MockedStatic<Calendar> calendarMockedStatic;
 
     @BeforeAll
     static void generateTestCases() {
@@ -50,8 +49,8 @@ public class CategoryPartitioningTests {
                 DateHelperBlockTestGenerator.combinationTypes.BCC);
         gen.reset();
         // parse date two
-        gen.generate("CategoryTestInput_getDateFromDays.txt",
-                "CategoryTestOutput_getDateFromDays.txt",
+        gen.generate("CategoryTestInput_parseAnyDate.txt",
+                "CategoryTestOutput_parseAnyDate.txt",
                 DateHelperBlockTestGenerator.combinationTypes.BCC);
         gen.reset();
         // gen getDesiredFormat one param
