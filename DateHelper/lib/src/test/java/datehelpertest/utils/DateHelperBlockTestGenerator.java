@@ -1,6 +1,7 @@
 package datehelpertest.utils;
 
 import datehelper.DateHelper;
+import org.apache.commons.math3.FieldElement;
 
 import java.io.*;
 import java.nio.file.Path;
@@ -268,8 +269,10 @@ public class DateHelperBlockTestGenerator {
                         frame.set(i, b1);
                         frame.set(j, b2);
 
+                        // Constraint checks
                         boolean isErrorFrame = false;
                         boolean isUsedSingle = false;
+                        List<Block> DFPairCheck = new ArrayList<>();
 
                         for (Block block : frame) {
                             if (block.isConstraint(DHProperties.ERROR)) {
@@ -278,8 +281,18 @@ public class DateHelperBlockTestGenerator {
                             if (singleList.contains(block)){
                                 isUsedSingle = true;
                             }
-                            // TODO: Check if i need to add a DATE_FORMAT_PAIR check here
-                            // Not sure if DATE_FORMAT_PAIR constraint is needed to be handled.
+                            if (block.isConstraint(DHProperties.DATE_FORMAT_PAIR)) {
+                                DFPairCheck.add(block);
+                            }
+                        }
+
+                        // DATE_FORMAT_PAIR check
+                        if (!DFPairCheck.isEmpty()
+                                && (DFPairCheck.size() != 2
+                                || !dateFormatPairCheck(
+                                DFPairCheck.get(0),
+                                DFPairCheck.get(1)))) {
+                            isErrorFrame = true;
                         }
 
                         // If single skip, otherwise continue as normal
@@ -352,8 +365,11 @@ public class DateHelperBlockTestGenerator {
                                 frame.set(j, b2);
                                 frame.set(k, b3);
 
+                                // Constraint Checks
+                                List<Block> DFPairCheck = new ArrayList<>();
                                 boolean isErrorFrame = false;
                                 boolean isUsedSingle = false;
+
 
                                 for (Block block : frame) {
                                     if (block.isConstraint(DHProperties.ERROR)) {
@@ -362,6 +378,18 @@ public class DateHelperBlockTestGenerator {
                                     if (singleList.contains(block)) {
                                         isUsedSingle = true;
                                     }
+                                    if (block.isConstraint(DHProperties.DATE_FORMAT_PAIR)) {
+                                        DFPairCheck.add(block);
+                                    }
+                                }
+
+                                // DATE_FORMAT_PAIR check
+                                if (!DFPairCheck.isEmpty()
+                                        && (DFPairCheck.size() != 2
+                                        || !dateFormatPairCheck(
+                                        DFPairCheck.get(0),
+                                        DFPairCheck.get(1)))) {
+                                    isErrorFrame = true;
                                 }
 
                                 if (isUsedSingle) {

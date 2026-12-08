@@ -62,7 +62,9 @@ public class CombinatorialTests {
     @ParameterizedTest
     @CsvFileSource(files = "src/test/resources/test-outputs/CombinatorialTestOutput_parseDate_ValidSet.txt",numLinesToSkip = 1)
     void parseDateTest(DateHelper.DateFormats format , String date){
-        //
+        long result = DateHelper.parseDate(date,format);
+        long expected = DateHelperOracle.expectedParseDate(date, format);
+        assertEquals(expected,result);
     }
 
     // ----------------------------------------- ERROR TEST CASES -------------------------------------------------
@@ -97,6 +99,29 @@ public class CombinatorialTests {
                 assertNull(result);
             } catch (NullPointerException e) {
                 assertThrows(NullPointerException.class, () -> {throw e;});
+            }
+        }
+    }
+
+    // Two param parse date
+    @ParameterizedTest
+    @CsvFileSource(files = "src/test/resources/test-outputs/CombinatorialTestOutput_parseDate_ErrorSet.txt",numLinesToSkip = 1)
+    void parseDateErrorTest(String format, String date){
+        if (format.compareTo("null") == 0) {
+            assertThrows(NullPointerException.class, () -> DateHelper.parseDate(date, null));
+        } else {
+            if (date == null) {
+                assertThrows(NullPointerException.class,
+                        () -> DateHelper.parseDate(null, DateHelper.DateFormats.valueOf(format)));
+            } else {
+                long result = DateHelper.parseDate(date, DateHelper.DateFormats.valueOf(format));
+                // Use the same generation as in Block.
+                Calendar target = Calendar.getInstance();
+                target.clear();
+                target.set(2026, Calendar.NOVEMBER, 13, 12, 0, 0);
+                long targetTime = target.getTimeInMillis();
+
+                assertTrue(result == 0L || result != targetTime);
             }
         }
     }
