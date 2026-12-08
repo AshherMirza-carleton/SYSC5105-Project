@@ -81,7 +81,11 @@ public class Block {
                     Calendar base = new GregorianCalendar(2026, Calendar.NOVEMBER, 13, 12, 0);
                     base.set(Calendar.SECOND, 0);
                     base.set(Calendar.MILLISECOND, 0);
-                    val = new SimpleDateFormat(format.getDateFormat(), Locale.getDefault()).format(base.getTime());
+                    if (isConstraint(DHProperties.AS_LONG)) {
+                        val = Long.toString(base.getTimeInMillis());
+                    } else {
+                        val = new SimpleDateFormat(format.getDateFormat(), Locale.getDefault()).format(base.getTime());
+                    }
                 }
             }
         }

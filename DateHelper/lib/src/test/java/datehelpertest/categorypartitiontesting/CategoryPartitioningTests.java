@@ -60,8 +60,8 @@ public class CategoryPartitioningTests {
                 DateHelperBlockTestGenerator.combinationTypes.BCC);
         gen.reset();
         // gen getDesiredFormat two param
-        gen.generate("CategoryTestInput_getDateFromDays2.txt",
-                "CategoryTestOutput_getDateFromDays2.txt",
+        gen.generate("CategoryTestInput_getDesiredFormat2.txt",
+                "CategoryTestOutput_getDesiredFormat2.txt",
                 DateHelperBlockTestGenerator.combinationTypes.BCC);
         gen.reset();
     }
@@ -138,7 +138,7 @@ public class CategoryPartitioningTests {
 
     // Two param desired format
     @ParameterizedTest
-    @CsvFileSource(files = "",numLinesToSkip = 1)
+    @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getDesiredFormat2_ValidSet.txt",numLinesToSkip = 1)
     void getDesiredFormatTwoParamTest(DateHelper.DateFormats format, long date){
         String result = DateHelper.getDesiredFormat(format,date);
         String expected = DateHelperOracle.expectedDesiredFormat(format,date);
