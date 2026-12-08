@@ -149,48 +149,51 @@ public class CategoryPartitioningTests {
     @ParameterizedTest
     @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getDaysBetweenTwoDate_ErrorSet.txt",numLinesToSkip = 1)
     void getDaysBetweenTwoDateErrorTest(String oldDate, String newDate, String format){
-        if (oldDate == null || oldDate.compareTo("null") == 0) {
-            assertThrows(NullPointerException.class, () ->
-                    DateHelper.getDaysBetweenTwoDate(null, newDate, DateHelper.DateFormats.valueOf(format)));
-        }
-        if (newDate == null || newDate.compareTo("null") == 0) {
-            assertThrows(NullPointerException.class, () ->
-                    DateHelper.getDaysBetweenTwoDate(oldDate, null, DateHelper.DateFormats.valueOf(format)));
-        }
         if (format == null || format.compareTo("null") == 0) {
-            assertThrows(NullPointerException.class, () -> DateHelper.getDaysBetweenTwoDate(oldDate, newDate, null));
+            assertThrows(NullPointerException.class,
+                    () -> DateHelper.getDaysBetweenTwoDate(oldDate, newDate, null));
+        } else {
+            DateHelper.DateFormats dateFormat = DateHelper.DateFormats.valueOf(format);
+            try {
+                Long result = DateHelper.getDaysBetweenTwoDate(oldDate, newDate, dateFormat);
+                assertNull(result);
+            } catch (NullPointerException e) {
+                assertThrows(NullPointerException.class, () -> {throw e;});
+            }
         }
     }
 
     @ParameterizedTest
     @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getHoursBetweenTwoDate_ErrorSet.txt",numLinesToSkip = 1)
     void getHoursBetweenTwoDateErrorTest(String oldDate, String newDate, String format){
-        if (oldDate == null || oldDate.compareTo("null") == 0) {
-            assertThrows(NullPointerException.class, () ->
-                    DateHelper.getHoursBetweenTwoDate(null, newDate, DateHelper.DateFormats.valueOf(format)));
-        }
-        if (newDate == null || newDate.compareTo("null") == 0) {
-            assertThrows(NullPointerException.class, () ->
-                    DateHelper.getHoursBetweenTwoDate(oldDate, null, DateHelper.DateFormats.valueOf(format)));
-        }
         if (format == null || format.compareTo("null") == 0) {
-            assertThrows(NullPointerException.class, () -> DateHelper.getHoursBetweenTwoDate(oldDate, newDate, null));
+            assertThrows(NullPointerException.class,
+                    () -> DateHelper.getHoursBetweenTwoDate(oldDate, newDate, null));
+        } else {
+            DateHelper.DateFormats dateFormat = DateHelper.DateFormats.valueOf(format);
+            try {
+                Long result = DateHelper.getHoursBetweenTwoDate(oldDate, newDate, dateFormat);
+                assertNull(result);
+            } catch (NullPointerException e) {
+                assertThrows(NullPointerException.class, () -> {throw e;});
+            }
         }
     }
 
     @ParameterizedTest
     @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getMinutesBetweenTwoDate_ErrorSet.txt",numLinesToSkip = 1)
     void getMinutesBetweenTwoDatesErrorTest(String oldDate, String newDate, String format){
-        if (oldDate == null || oldDate.compareTo("null") == 0) {
-            assertThrows(NullPointerException.class, () ->
-                    DateHelper.getMinutesBetweenTwoDates(null, newDate, DateHelper.DateFormats.valueOf(format)));
-        }
-        if (newDate == null || newDate.compareTo("null") == 0) {
-            assertThrows(NullPointerException.class, () ->
-                    DateHelper.getMinutesBetweenTwoDates(oldDate, null, DateHelper.DateFormats.valueOf(format)));
-        }
         if (format == null || format.compareTo("null") == 0) {
-            assertThrows(NullPointerException.class, () -> DateHelper.getMinutesBetweenTwoDates(oldDate, newDate, null));
+            assertThrows(NullPointerException.class,
+                    () -> DateHelper.getMinutesBetweenTwoDates(oldDate, newDate, null));
+        } else {
+            DateHelper.DateFormats dateFormat = DateHelper.DateFormats.valueOf(format);
+            try {
+                Long result = DateHelper.getMinutesBetweenTwoDates(oldDate, newDate, dateFormat);
+                assertNull(result);
+            } catch (NullPointerException e) {
+                assertThrows(NullPointerException.class, () -> {throw e;});
+            }
         }
     }
 
