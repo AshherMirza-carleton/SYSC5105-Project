@@ -65,7 +65,7 @@ public class Block {
                 case EMPTY -> val = "";
                 // Generic base dates
                 case VALID_DATE -> val = "11/11/2026";
-                case VALID_DATE_HM -> val = "11/11/2026, 12:00";
+                case VALID_DATE_HM -> val = "11/11/2026, 12:00p.m.";
                 case INVALID_DATE -> val = "bad-fake-date";
                 // dates for between methods
                 case SAME_DATE -> val = "11/11/2026, 12:00";
