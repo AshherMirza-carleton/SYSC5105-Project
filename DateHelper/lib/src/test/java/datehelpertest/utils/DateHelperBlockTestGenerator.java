@@ -5,6 +5,8 @@ import datehelper.DateHelper;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.*;
 
 public class DateHelperBlockTestGenerator {
@@ -318,9 +320,6 @@ public class DateHelperBlockTestGenerator {
     private void combineBCC(){
         ArrayList<Block> basePath = new ArrayList<>();
 
-        // Check if ALL_VALID_DATE and ALL_DATE_FORMATS pair exists
-
-
         // Form base path
         for (List<Block> list : blockList.values()) {
             for (Block block : list) {
@@ -345,11 +344,6 @@ public class DateHelperBlockTestGenerator {
                         // Replace base block with new block
                         testFrame.set(testFrame.indexOf(b2), b1);
 
-                        // Check if DATE_FORMAT_PAIR exists
-                        if (!dateFormatPairCheck(b1, b2) && b1.isConstraint(DHProperties.DATE_FORMAT_PAIR)) {
-                            b1.addConstraint(DHProperties.ERROR);
-                        }
-
                         if (!testFrameSet.contains(testFrame) &&
                                 !singleList.contains(b1) &&
                                 !b1.isConstraint(DHProperties.ERROR)) {
@@ -358,6 +352,20 @@ public class DateHelperBlockTestGenerator {
                                 !singleList.contains(b1) &&
                                 b1.isConstraint(DHProperties.ERROR)) {
                             testErrorFrameSet.add(testFrame);
+                        }
+
+                        // Check if DATE_FORMAT_PAIR exists
+                        // If the pair is not correct then add it to the error set.
+                        if (b1.isConstraint(DHProperties.DATE_FORMAT_PAIR)) {
+                            for (Block other : testFrame) {
+                                if (other != b1 && !dateFormatPairCheck(b1, other)) {
+                                    testFrameSet.remove(testFrame);
+                                    if (!testErrorFrameSet.contains(testFrame)) {
+                                        testErrorFrameSet.add(new ArrayList<>(testFrame));
+                                    }
+                                    break;
+                                }
+                            }
                         }
 
                         // Check for single constraint and add it to the list
@@ -374,6 +382,7 @@ public class DateHelperBlockTestGenerator {
     private boolean dateFormatPairCheck(Block main, Block pairWith){
         // Fake DATE_FORMAT_PAIR use.
         if (main == pairWith
+                || !main.isConstraint(DHProperties.DATE_FORMAT_PAIR)
                 || !pairWith.isConstraint(DHProperties.DATE_FORMAT_PAIR)
                 || main.getFormat() == null || pairWith.getFormat() == null) {
             return false;
@@ -389,26 +398,84 @@ public class DateHelperBlockTestGenerator {
         String mainFormat = main.getFormat().name().toUpperCase();
         String pairFormat = pairWith.getFormat().name().toUpperCase();
 
-        // Check similiar slash dates
-        if ((mainFormat.startsWith("S_YYMMDD") && pairFormat.startsWith("S_DDMMYY"))
-                || (mainFormat.startsWith("S_YYYYMMDD") && pairFormat.startsWith("S_DDMMYYYY"))){
-            return true;
-        }
-        if ((mainFormat.startsWith("S_DDMMYY") && pairFormat.startsWith("S_YYMMDD"))
-                || (mainFormat.startsWith("S_DDMMYYYY") && pairFormat.startsWith("S_YYYYMMDD"))) {
-            return true;
-        }
+        // Check similiar date formats since the parsing in DateHelper isn't strict.
+        switch (mainFormat) {
+            case "D_YYMMDD", "D_YYYYMMDD" -> {
+                return pairFormat.equals("D_YYMMDD")
+                        || pairFormat.equals("D_YYYYMMDD");
+            }
+            case "D_YYMMDD_N", "D_YYYYMMDD_N" -> {
+                return pairFormat.equals("D_YYMMDD_N")
+                        || pairFormat.equals("D_YYYYMMDD_N");
+            }
+            case "D_DDMMYY", "D_DDMMYYYY" -> {
+                return pairFormat.equals("D_DDMMYY")
+                        || pairFormat.equals("D_DDMMYYYY");
+            }
+            case "D_DDMMYY_N", "D_DDMMYYYY_N" -> {
+                return pairFormat.equals("D_DDMMYY_N")
+                        || pairFormat.equals("D_DDMMYYYY_N");
+            }
+            case "D_YYMMDDHHMMA_N", "D_YYYYMMDDHHMMA_N" -> {
+                return pairFormat.equals("D_YYMMDDHHMMA_N")
+                        || pairFormat.equals("D_YYYYMMDDHHMMA_N");
+            }
+            case "D_DDMMYYHHMMA_N", "D_DDMMYYYYHHMMA_N" -> {
+                return pairFormat.equals("D_DDMMYYHHMMA_N")
+                        || pairFormat.equals("D_DDMMYYYYHHMMA_N");
+            }
+            case "D_YYMMDDHHMMSSA_N", "D_YYYYMMDDHHMMSSA_N" -> {
+                return pairFormat.equals("D_YYMMDDHHMMSSA_N")
+                        || pairFormat.equals("D_YYYYMMDDHHMMSSA_N");
+            }
+            case "D_DDMMYYHHMMSSA_N", "D_DDMMYYYYHHMMSSA_N" -> {
+                return pairFormat.equals("D_DDMMYYHHMMSSA_N")
+                        || pairFormat.equals("D_DDMMYYYYHHMMSSA_N");
+            }
 
-        // Check similiar dash dates, YYYY-MM-DD can return a valid date from DD-MM-YYYY
-        if ((mainFormat.startsWith("D_YYMMDD") && pairFormat.startsWith("D_DDMMYY"))
-                || (mainFormat.startsWith("D_YYYYMMDD") && pairFormat.startsWith("D_DDMMYYYY"))){
-            return true;
+            case "S_YYMMDD", "S_YYYYMMDD" -> {
+                return pairFormat.equals("S_YYMMDD")
+                        || pairFormat.equals("S_YYYYMMDD");
+            }
+            case "S_DDMMYY", "S_DDMMYYYY" -> {
+                return pairFormat.equals("S_DDMMYY")
+                        || pairFormat.equals("S_DDMMYYYY");
+            }
+            case "S_YYMMDDHHMMA", "S_YYYYMMDDHHMMA" -> {
+                return pairFormat.equals("S_YYMMDDHHMMA")
+                        || pairFormat.equals("S_YYYYMMDDHHMMA");
+            }
+            case "S_DDMMYYHHMMA", "S_DDMMYYYYHHMMA" -> {
+                return pairFormat.equals("S_DDMMYYHHMMA")
+                        || pairFormat.equals("S_DDMMYYYYHHMMA");
+            }
+            case "S_YYMMDDHHMMA_N", "S_YYYYMMDDHHMMA_N" -> {
+                return pairFormat.equals("S_YYMMDDHHMMA_N")
+                        || pairFormat.equals("S_YYYYMMDDHHMMA_N");
+            }
+            case "S_DDMMYYHHMMA_N", "S_DDMMYYYYHHMMA_N" -> {
+                return pairFormat.equals("S_DDMMYYHHMMA_N")
+                        || pairFormat.equals("S_DDMMYYYYHHMMA_N");
+            }
+            case "S_YYMMDDHHMMSSA", "S_YYYYMMDDHHMMSSA" -> {
+                return pairFormat.equals("S_YYMMDDHHMMSSA")
+                        || pairFormat.equals("S_YYYYMMDDHHMMSSA");
+            }
+            case "S_DDMMYYHHMMSSA", "S_DDMMYYYYHHMMSSA" -> {
+                return pairFormat.equals("S_DDMMYYHHMMSSA")
+                        || pairFormat.equals("S_DDMMYYYYHHMMSSA");
+            }
+            case "S_YYMMDDHHMMSSA_N", "S_YYYYMMDDHHMMSSA_N" -> {
+                return pairFormat.equals("S_YYMMDDHHMMSSA_N")
+                        || pairFormat.equals("S_YYYYMMDDHHMMSSA_N");
+            }
+            case "S_DDMMYYHHMMSSA_N", "S_DDMMYYYYHHMMSSA_N" -> {
+                return pairFormat.equals("S_DDMMYYHHMMSSA_N")
+                        || pairFormat.equals("S_DDMMYYYYHHMMSSA_N");
+            }
+            default -> {
+                return false;
+            }
         }
-        if ((mainFormat.startsWith("D_DDMMYY") && pairFormat.startsWith("D_YYMMDD"))
-                || (mainFormat.startsWith("D_DDMMYYYY") && pairFormat.startsWith("D_YYYYMMDD"))) {
-            return true;
-        }
-
-        return false;
     }
 }

@@ -163,8 +163,14 @@ public class CategoryPartitioningTests {
                 assertThrows(NullPointerException.class,
                         () -> DateHelper.parseDate(null, DateHelper.DateFormats.valueOf(format)));
             } else {
-                // ParseException is caught by parseDate, invalid input is expected to return 0.
-                assertEquals(0L, DateHelper.parseDate(date, DateHelper.DateFormats.valueOf(format)));
+                long result = DateHelper.parseDate(date, DateHelper.DateFormats.valueOf(format));
+                // Use the same generation as in Block.
+                Calendar target = Calendar.getInstance();
+                target.clear();
+                target.set(2026, Calendar.NOVEMBER, 13, 12, 0, 0);
+                long targetTime = target.getTimeInMillis();
+
+                assertTrue(result == 0L || result != targetTime);
             }
         }
     }

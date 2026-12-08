@@ -25,7 +25,7 @@ public class Block {
         for ( String c: constraints) {
             this.constraints.add(DHProperties.valueOf(c.trim().toUpperCase()));
         }
-        // only used for ALL_DATE_FORMAT
+        // only used for ALL_DATE_FORMAT and ALL_VALID_DATE
         this.format = format;
         // remove base if format is not S_DDMMyyHHMMA, which is out set base for all dateformats
         if (format != null && format != DateHelper.DateFormats.S_DDMMyyHHMMA && this.properties.contains(DHProperties.BASE)) {
