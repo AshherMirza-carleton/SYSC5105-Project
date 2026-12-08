@@ -63,14 +63,14 @@ testing the functionality of the class as a date converter and not as an Android
 ### Unit 1: getDaysBetweenTwoDate
 | Parameter  | Characteristic                | Block ID | Description           | Properties                    | Constraints          |
 |------------|-------------------------------|----------|-----------------------|-------------------------------|----------------------|
-| old        | Is the old date a valid date? | A1       | valid date string     | [VALID_DATE]<br/>[BASE]       |                      |
+| old        | Is the old date a valid date? | A1       | valid date string     | [VALID_DATE_HM]<br/>[BASE]    |                      |
 |            |                               | A2       | invalid date string   | [INVALID_DATE]                |                      |
 |            |                               | A3       | empty string          | [EMPTY]                       | [ERROR]              |
 |            |                               | A4       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
 |            | Does old equal new?           | A5       | same date             | [OLDER_DATE]                  |                      |
 |            |                               | A6       | earlier then new date | [NEWER_DATE]                  |                      |
 |            |                               | A7       | later then new date   | [SAME_DATE]                   |                      |
-| new        | Is the new date a valid date? | B1       | valid date string     | [VALID_DATE]<br/>[BASE]       |                      |
+| new        | Is the new date a valid date? | B1       | valid date string     | [VALID_DATE_HM]<br/>[BASE]    |                      |
 |            |                               | B2       | invalid date string   | [INVALID_DATE]                |                      |
 |            |                               | B3       | empty string          | [EMPTY]                       | [ERROR]              |
 |            |                               | B4       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
@@ -88,7 +88,7 @@ testing the functionality of the class as a date converter and not as an Android
 |            | Does old equal new?           | A5       | same date             | [OLDER_DATE_HOURS]            |                      |
 |            |                               | A6       | earlier then new date | [NEWER_DATE_HOURS]            |                      |
 |            |                               | A7       | later then new date   | [SAME_DATE]                   |                      |
-| new        | Is the new date a valid date? | B1       | valid date string     | [VALID_DATE]<br/>[BASE]       |                      |
+| new        | Is the new date a valid date? | B1       | valid date string     | [VALID_DATE_HM]<br/>[BASE]    |                      |
 |            |                               | B2       | invalid date string   | [INVALID_DATE]                |                      |
 |            |                               | B3       | empty string          | [EMPTY]                       | [ERROR]              |
 |            |                               | B4       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
@@ -105,7 +105,7 @@ testing the functionality of the class as a date converter and not as an Android
 |            | Does old equal new?           | A5       | same date             | [OLDER_DATE_MINUTES]          |                      |
 |            |                               | A6       | earlier then new date | [NEWER_DATE_MINUTES]          |                      |
 |            |                               | A7       | later then new date   | [SAME_DATE]                   |                      |
-| new        | Is the new date a valid date? | B1       | valid date string     | [VALID_DATE]<br/>[BASE]       |                      |
+| new        | Is the new date a valid date? | B1       | valid date string     | [VALID_DATE_HM]<br/>[BASE]    |                      |
 |            |                               | B2       | invalid date string   | [INVALID_DATE]                |                      |
 |            |                               | B3       | empty string          | [EMPTY]                       | [ERROR]              |
 |            |                               | B4       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
@@ -142,15 +142,15 @@ testing the functionality of the class as a date converter and not as an Android
 | dateFormat | Is the enum valid? | A1       | null            | [NULL]                        | [SINGLE]<br/>[ERROR] |
 |            |                    | A2       | all valid enums | [ALL_DATE_FORMATS]<br/>[BASE] |                      |
 | date       | Is date valid?     | B1       | date is zero    | [ZERO]                        | [SINGLE]             |
-|            |                    | B2       |                 | [VALID_DATE]                  |                      |
+|            |                    | B2       |                 | [VALID_DATE_HM]<br/>[BASE]    | [AS_LONG]            |
 
 ### Unit 8: getDateFromDays
-| Parameter | Characteristic     | Block ID | Description         | Properties        | Constraints |
-|-----------|--------------------|----------|---------------------|-------------------|-------------|
-| numOfDays | is num positive?   | A1       | postive num         | [POSTIVE]         |             |
-|           |                    | A2       | negative num        | [NEGATIVE]        |             |
-|           |                    | A3       | num equals zero     | [ZERO]            |             |
-|           | is num a leap day? | A4       | num equals feb 29th | [LEAP_DAY_OFFSET] |             |
+| Parameter | Characteristic     | Block ID | Description         | Properties            | Constraints |
+|-----------|--------------------|----------|---------------------|-----------------------|-------------|
+| numOfDays | is num positive?   | A1       | postive num         | [POSITIVE]<br/>[BASE] |             |
+|           |                    | A2       | negative num        | [NEGATIVE]            |             |
+|           |                    | A3       | num equals zero     | [ZERO]                |             |
+|           | is num a leap day? | A4       | num equals feb 29th | [LEAP_DAY_OFFSET]     |             |
 
 
 
