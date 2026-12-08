@@ -4,6 +4,7 @@ import datehelper.DateHelper;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
@@ -43,9 +44,8 @@ public class DateHelperOracle {
         long time = 0;
         for (DateHelper.DateFormats format : DateHelper.DateFormats.values()) {
             try {
-                time = new SimpleDateFormat(
-                        format.getDateFormat(), Locale.getDefault()
-                ).parse(date).getTime();
+                // Asked AI to help fix my SimpleDateFormat here
+                time = new SimpleDateFormat(format.getDateFormat(), Locale.getDefault()).parse(date).getTime();
             } catch (Exception ignored) {
                 // Try the next format.
             }
@@ -62,8 +62,12 @@ public class DateHelperOracle {
     }
 
     public static String expectedDesiredFormat(DateHelper.DateFormats format, long timestamp) {
-        return new SimpleDateFormat(
-                format.getDateFormat(), Locale.getDefault()
-        ).format(new Date(timestamp));
+        return new SimpleDateFormat(format.getDateFormat(), Locale.getDefault()).format(new Date(timestamp));
+    }
+
+    public static String expectedGetDateFromDays(int numOfDays) {
+        Calendar cal = Calendar.getInstance();
+        cal.add(Calendar.DAY_OF_MONTH, numOfDays);
+        return expectedDesiredFormat(DateHelper.DateFormats.D_DDMMyy_N, cal.getTimeInMillis());
     }
 }

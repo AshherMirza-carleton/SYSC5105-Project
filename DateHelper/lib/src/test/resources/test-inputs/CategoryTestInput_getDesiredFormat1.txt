@@ -1,0 +1,3 @@
+Block Id,Properties,Constraints
+A1,[NULL],[SINGLE] [ERROR]
+A2,[ALL_DATE_FORMATS] [BASE],
