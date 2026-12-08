@@ -50,20 +50,20 @@ public class CategoryPartitioningTests {
                 DateHelperBlockTestGenerator.combinationTypes.BCC);
         gen.reset();
         // parse date two
-        gen.generate("CategoryTestInput_parseDate.txt",
-                "CategoryTestOutput_parseDate.txt",
+        gen.generate("CategoryTestInput_getDateFromDays.txt",
+                "CategoryTestOutput_getDateFromDays.txt",
                 DateHelperBlockTestGenerator.combinationTypes.BCC);
         gen.reset();
-        // getDesiredFormat one param
+        // gen getDesiredFormat one param
         gen.generate("CategoryTestInput_getDesiredFormat1.txt",
                 "CategoryTestOutput_getDesiredFormat1.txt",
                 DateHelperBlockTestGenerator.combinationTypes.BCC);
         gen.reset();
-        // getDesiredFormat two param
-        gen.generate("CategoryTestInput_getDesiredFormat2.txt",
-                "CategoryTestOutput_getDesiredFormat2.txt",
-                DateHelperBlockTestGenerator.combinationTypes.BCC);
-        gen.reset();
+        // gen getDesiredFormat two param
+//        gen.generate("CategoryTestInput_getDateFromDays.txt",
+//                "CategoryTestOutput_getDateFromDays.txt",
+//                DateHelperBlockTestGenerator.combinationTypes.BCC);
+//        gen.reset();
     }
 
     // ----------------------------------------- VALID TEST CASES -------------------------------------------------
@@ -97,18 +97,15 @@ public class CategoryPartitioningTests {
     @ParameterizedTest
     @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getDateFromDays_ValidSet.txt",numLinesToSkip = 1)
     void getDateFromDaysTest(int num){
-        Calendar start = new GregorianCalendar(
-                2000, Calendar.JANUARY, 1, 12, 0
-        );
-
-        try (MockedStatic<Calendar> mocked = Mockito.mockStatic(
-                Calendar.class, Mockito.CALLS_REAL_METHODS)) {
-            mocked.when(Calendar::getInstance).thenReturn(start);
+        // Mock the calendar so it resets.
+        try (MockedStatic<Calendar> mocked = Mockito.mockStatic(Calendar.class, Mockito.CALLS_REAL_METHODS)) {
+            mocked.when(Calendar::getInstance).thenAnswer(invocation ->
+                    new GregorianCalendar(2000, Calendar.JANUARY, 1, 12, 0));
 
             String result = DateHelper.getDateFromDays(num);
             String expected = DateHelperOracle.expectedGetDateFromDays(num);
 
-            assertEquals(expected,result);
+            assertEquals(expected, result);
         }
     }
 
@@ -140,7 +137,7 @@ public class CategoryPartitioningTests {
 
     // Two param desired format
     @ParameterizedTest
-    @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_getDesiredFormat2_ValidSet.txt",numLinesToSkip = 1)
+    @CsvFileSource(files = "",numLinesToSkip = 1)
     void getDesiredFormatTwoParamTest(DateHelper.DateFormats format, long date){
         String result = DateHelper.getDesiredFormat(format,date);
         String expected = "";

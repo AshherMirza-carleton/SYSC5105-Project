@@ -44,7 +44,6 @@ public class DateHelperOracle {
         long time = 0;
         for (DateHelper.DateFormats format : DateHelper.DateFormats.values()) {
             try {
-                // Asked AI to help fix my SimpleDateFormat here
                 time = new SimpleDateFormat(format.getDateFormat(), Locale.getDefault()).parse(date).getTime();
             } catch (Exception ignored) {
                 // Try the next format.
@@ -59,6 +58,11 @@ public class DateHelperOracle {
         } catch (ParseException e) {
             throw new RuntimeException(e);
         }
+    }
+    public static String expectedDesiredFormat(DateHelper.DateFormats format) {
+        return new SimpleDateFormat(
+                format.getDateFormat(), Locale.getDefault()
+        ).format(new Date());
     }
 
     public static String expectedDesiredFormat(DateHelper.DateFormats format, long timestamp) {

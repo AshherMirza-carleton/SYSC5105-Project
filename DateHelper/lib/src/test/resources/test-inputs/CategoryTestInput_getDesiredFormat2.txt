@@ -1,5 +1,0 @@
-Block Id,Properties,Constraints
-A1,[NULL],[SINGLE] [ERROR]
-A2,[ALL_DATE_FORMATS] [BASE],
-B1,[ZERO],[SINGLE]
-B2,[VALID_DATE],

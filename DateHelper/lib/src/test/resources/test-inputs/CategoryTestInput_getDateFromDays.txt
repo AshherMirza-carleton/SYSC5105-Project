@@ -1,5 +1,5 @@
 Block Id,Properties,Constraints
-A1,[POSITIVE],
+A1,[POSITIVE][BASE],
 A2,[NEGATIVE],
 A3,[ZERO],
 A4,[LEAP_DAY_OFFSET],
