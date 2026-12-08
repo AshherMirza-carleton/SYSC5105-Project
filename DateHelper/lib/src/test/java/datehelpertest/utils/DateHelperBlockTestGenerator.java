@@ -283,23 +283,25 @@ public class DateHelperBlockTestGenerator {
                         }
 
                         // If single skip, otherwise continue as normal
-                        if (!isUsedSingle) {
-                            if (isErrorFrame) {
-                                if (!testErrorFrameSet.contains(frame)) {
-                                    testErrorFrameSet.add(frame);
-                                }
-                            } else {
-                                if (!testFrameSet.contains(frame)) {
-                                    testFrameSet.add(frame);
-                                }
-                            }
+                        if (isUsedSingle) {
+                            continue;
+                        }
 
-                            // simple loop through to find single constraint.
-                            for (Block block : frame) {
-                                if (block.isConstraint(DHProperties.SINGLE)
-                                        && !singleList.contains(block)) {
-                                    singleList.add(block);
-                                }
+                        if (isErrorFrame) {
+                            if (!testErrorFrameSet.contains(frame)) {
+                                testErrorFrameSet.add(frame);
+                            }
+                        } else {
+                            if (!testFrameSet.contains(frame)) {
+                                testFrameSet.add(frame);
+                            }
+                        }
+
+                        // simple loop through to find single constraint.
+                        for (Block block : frame) {
+                            if (block.isConstraint(DHProperties.SINGLE)
+                                    && !singleList.contains(block)) {
+                                singleList.add(block);
                             }
                         }
                     }
@@ -315,47 +317,79 @@ public class DateHelperBlockTestGenerator {
             return;
         }
 
-        char curr = 'A';
-        ArrayList<Block> singleList = new ArrayList<>();
-        for (List<Block> listI: blockList.values()) {
-            for (Map.Entry<Character, List<Block>> entrySetJ: blockList.entrySet()){
-                if (entrySetJ.getKey() <= curr){
-                    continue;
+        // Create a 'base' frame
+        // This is not reliant on the [BASE] enum
+        ArrayList<Block> baseFrame = new ArrayList<>();
+        for (Character c: blockList.keySet()) {
+            // temp block solely to check if there are other non-error blocks
+            Block tempBlock = null;
+            for (Block b: blockList.get(c)) {
+                if (!b.isConstraint(DHProperties.ERROR)) {
+                    tempBlock = b;
+                    break;
                 }
-                for (Map.Entry<Character, List<Block>> entrySetK: blockList.entrySet()){
-                    if (entrySetK.getKey() <= curr || entrySetK.getKey() == entrySetJ.getKey()){
-                        continue;
-                    }
-                    for (Block b1: listI) {
-                        for (Block b2 : entrySetJ.getValue()) {
-                            for (Block b3 : entrySetK.getValue()) {
-                                ArrayList<Block> testFrame = new ArrayList<>();
-                                testFrame.add(b1);
-                                testFrame.add(b2);
-                                testFrame.add(b3);
-                                if (!testFrameSet.contains(testFrame)
-                                        && !singleList.contains(b1)
-                                        && !singleList.contains(b2)
-                                        && !singleList.contains(b3)){
-                                    testFrameSet.add(testFrame);
+            }
+            // check if only error blocks
+            if (tempBlock == null) {
+                return;
+            }
+            baseFrame.add(tempBlock);
+        }
+
+        // Single list
+        ArrayList<Block> singleList = new ArrayList<>();
+        // Create list reference of the entryset for ease of use.
+        List<Map.Entry<Character, List<Block>>> entryList = new ArrayList<>(blockList.entrySet());
+        // For every pair of categories, try every pair of their choices.
+        for (int i = 0; i < entryList.size(); i++) {
+            for (int j = i + 1; j < entryList.size(); j++) {
+                for (int k = j + 1; k < entryList.size(); k++) {
+                    for (Block b1 : entryList.get(i).getValue()) {
+                        for (Block b2 : entryList.get(j).getValue()) {
+                            for (Block b3: entryList.get(k).getValue()) {
+                                ArrayList<Block> frame = new ArrayList<>(baseFrame);
+                                frame.set(i, b1);
+                                frame.set(j, b2);
+                                frame.set(k, b3);
+
+                                boolean isErrorFrame = false;
+                                boolean isUsedSingle = false;
+
+                                for (Block block : frame) {
+                                    if (block.isConstraint(DHProperties.ERROR)) {
+                                        isErrorFrame = true;
+                                    }
+                                    if (singleList.contains(block)) {
+                                        isUsedSingle = true;
+                                    }
                                 }
-                                // Check for single constraint and add it to the list
-                                // Prevents multiple test frames with single constraint
-                                if (b1.isConstraint(DHProperties.SINGLE)){
-                                    singleList.add(b1);
+
+                                if (isUsedSingle) {
+                                    continue;
                                 }
-                                if (b2.isConstraint(DHProperties.SINGLE)){
-                                    singleList.add(b2);
+
+                                if (isErrorFrame) {
+                                    if (!testErrorFrameSet.contains(frame)) {
+                                        testErrorFrameSet.add(frame);
+                                    }
+                                } else {
+                                    if (!testFrameSet.contains(frame)) {
+                                        testFrameSet.add(frame);
+                                    }
                                 }
-                                if (b3.isConstraint(DHProperties.SINGLE)){
-                                    singleList.add(b3);
+
+                                // simple loop through to find single constraint.
+                                for (Block block : frame) {
+                                    if (block.isConstraint(DHProperties.SINGLE)
+                                            && !singleList.contains(block)) {
+                                        singleList.add(block);
+                                    }
                                 }
                             }
                         }
                     }
                 }
             }
-            curr++;
         }
 
     }
