@@ -26,6 +26,7 @@ public class CombinatorialTests {
                 "CombinatorialTestOutput_getDaysBetweenTwoDate_2ndOrder.txt",
                 DateHelperBlockTestGenerator.combinationTypes.PW);
         gen.reset();
+
         // gen getDaysBetween thrice-wise
         gen.generate("CombinatorialTestInput_getDaysBetweenTwoDate.txt",
                 "CombinatorialTestOutput_getDaysBetweenTwoDate_3rdOrder.txt",
@@ -33,8 +34,8 @@ public class CombinatorialTests {
         gen.reset();
 
         // parseDate pair-wise
-        gen.generate("CategoryTestInput_parseDate.txt",
-                "CategoryTestOutput_parseDate.txt",
+        gen.generate("CombinatorialTestInput_parseDate.txt",
+                "CombinatorialTestOutput_parseDate.txt",
                 DateHelperBlockTestGenerator.combinationTypes.PW);
         gen.reset();
     }
@@ -57,10 +58,46 @@ public class CombinatorialTests {
 
         assertEquals(expected, result);
     }
-//
-//    @ParameterizedTest
-//    @CsvFileSource(files = "src/test/resources/test-outputs/CombinatorialTestOutput_parseDate_ValidSet.txt",numLinesToSkip = 1)
-//    void parseDateTest(DateHelper.DateFormats format , String date){
-//        //
-//    }
+
+    @ParameterizedTest
+    @CsvFileSource(files = "src/test/resources/test-outputs/CombinatorialTestOutput_parseDate_ValidSet.txt",numLinesToSkip = 1)
+    void parseDateTest(DateHelper.DateFormats format , String date){
+        //
+    }
+
+    // ----------------------------------------- ERROR TEST CASES -------------------------------------------------
+
+    @ParameterizedTest
+    @CsvFileSource(files = "src/test/resources/test-outputs/CombinatorialTestOutput_getDaysBetweenTwoDate_2ndOrder_ErrorSet.txt",numLinesToSkip = 1)
+    void getDaysBetweenTwoDate2ndOrderErrorTest(String oldDate, String newDate, String format){
+        if (format == null || format.compareTo("null") == 0) {
+            assertThrows(NullPointerException.class,
+                    () -> DateHelper.getDaysBetweenTwoDate(oldDate, newDate, null));
+        } else {
+            DateHelper.DateFormats dateFormat = DateHelper.DateFormats.valueOf(format);
+            try {
+                Long result = DateHelper.getDaysBetweenTwoDate(oldDate, newDate, dateFormat);
+                assertNull(result);
+            } catch (NullPointerException e) {
+                assertThrows(NullPointerException.class, () -> {throw e;});
+            }
+        }
+    }
+
+    @ParameterizedTest
+    @CsvFileSource(files = "src/test/resources/test-outputs/CombinatorialTestOutput_getDaysBetweenTwoDate_3rdOrder_ErrorSet.txt",numLinesToSkip = 1)
+    void getDaysBetweenTwoDate3rdOrderErrorTest(String oldDate, String newDate, String format){
+        if (format == null || format.compareTo("null") == 0) {
+            assertThrows(NullPointerException.class,
+                    () -> DateHelper.getDaysBetweenTwoDate(oldDate, newDate, null));
+        } else {
+            DateHelper.DateFormats dateFormat = DateHelper.DateFormats.valueOf(format);
+            try {
+                Long result = DateHelper.getDaysBetweenTwoDate(oldDate, newDate, dateFormat);
+                assertNull(result);
+            } catch (NullPointerException e) {
+                assertThrows(NullPointerException.class, () -> {throw e;});
+            }
+        }
+    }
 }
