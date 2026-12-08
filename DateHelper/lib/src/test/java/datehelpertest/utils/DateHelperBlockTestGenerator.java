@@ -285,12 +285,10 @@ public class DateHelperBlockTestGenerator {
                         // If single skip, otherwise continue as normal
                         if (!isUsedSingle) {
                             if (isErrorFrame) {
-                                testFrameSet.remove(frame);
                                 if (!testErrorFrameSet.contains(frame)) {
                                     testErrorFrameSet.add(frame);
                                 }
                             } else {
-                                testErrorFrameSet.remove(frame);
                                 if (!testFrameSet.contains(frame)) {
                                     testFrameSet.add(frame);
                                 }
