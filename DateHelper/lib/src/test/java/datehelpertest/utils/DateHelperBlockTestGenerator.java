@@ -9,7 +9,7 @@ import java.util.*;
 
 public class DateHelperBlockTestGenerator {
 
-    // All Combinations, Each Choice, Base Choice, Pair-Wise, Triple-Wise
+    // Base Choice, Pair-Wise, Triple-Wise
     public enum combinationTypes {BCC, PW, TW}
 
     private LinkedHashMap<Character, List<Block>> blockList;
