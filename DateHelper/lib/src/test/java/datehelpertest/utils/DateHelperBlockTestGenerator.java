@@ -10,7 +10,7 @@ import java.util.*;
 public class DateHelperBlockTestGenerator {
 
     // All Combinations, Each Choice, Base Choice, Pair-Wise, Triple-Wise
-    public enum combinationTypes {ACoC, ECC, BCC, PW, TW}
+    public enum combinationTypes {BCC, PW, TW}
 
     private LinkedHashMap<Character, List<Block>> blockList;
     private ArrayList<ArrayList<Block>> testFrameSet;
@@ -85,8 +85,6 @@ public class DateHelperBlockTestGenerator {
         // Test frames specifically for category partitioning will only follow the 'happy path'
         switch (type) {
             case BCC -> combineBCC();
-            case ACoC -> combineACoC('A', new ArrayList<>());
-            case ECC -> combineECC();
             case PW -> combinePW();
             case TW -> combineTW();
         }
@@ -162,69 +160,6 @@ public class DateHelperBlockTestGenerator {
 
 
     //------------------------------ Test Frame Combination Type ----------------------------------------
-    // TODO: Fix constraint handling for non BCC combinations
-
-    // recursively get all possible combinations
-    private void combineACoC(char key, ArrayList<Block> testFrame){
-        // Base case
-        if (key == blockList.size()) {
-            testFrameSet.add(new ArrayList<>(testFrame));
-            return;
-        }
-
-        // Get block list from characteristic
-        List<Block> list = blockList.get(key);
-        for ( Block block : list) {
-            testFrame.add(block);
-            combineACoC(key++, testFrame);
-            testFrame.removeLast(); // remove last block so we can try a different combo
-        }
-    }
-
-    private void combineECC(){
-        // Form initial frame with only the first block of each param
-        ArrayList<Block> initialFrame = new ArrayList<>();
-        for (List<Block> paramList : blockList.values()) {
-            initialFrame.add(paramList.getFirst());
-        }
-        // Add to test frame set
-        testFrameSet.add(initialFrame);
-
-
-        // find longest list size
-        int maxListSize = 0;
-        for (List<Block> list : blockList.values()){
-            if (maxListSize < list.size()){
-                maxListSize = list.size();
-            }
-        }
-
-        // loop through, adding new blocks for each param until it's not possible.
-        // if the max number of blocks for a param is less than max list, then it moves to the next param.
-        ArrayList<Block> testFrame = new ArrayList<>(initialFrame);
-        ArrayList<Block> singleList = new ArrayList<>();
-        int i = 0;
-        for (int j = 0; j < maxListSize; j++) {
-            for (List<Block> valuesList : blockList.values()) {
-                if (valuesList.size() >= j) {
-                    testFrame.set(i,valuesList.get(j));
-
-                    if (!testFrameSet.contains(testFrame)
-                            && !singleList.contains(valuesList.get(i))) {
-                        testFrameSet.add(testFrame);
-                    }
-                    // Check for single constraint and add it to the list
-                    // Prevents multiple test frames with single constraint
-                    // **May not need this check, doublecheck later.
-                    if (valuesList.get(i).isConstraint(DHProperties.SINGLE)){
-                        singleList.add(valuesList.get(i));
-                    }
-                }
-                i++;
-            }
-            i = 0;
-        }
-    }
 
     private void combinePW(){
         // Ensure blockList is not empty
@@ -287,11 +222,8 @@ public class DateHelperBlockTestGenerator {
                         }
 
                         // DATE_FORMAT_PAIR check
-                        if (!DFPairCheck.isEmpty()
-                                && (DFPairCheck.size() != 2
-                                || !dateFormatPairCheck(
-                                DFPairCheck.get(0),
-                                DFPairCheck.get(1)))) {
+                        if (!DFPairCheck.isEmpty() && (DFPairCheck.size() != 2
+                                || !dateFormatPairCheck(DFPairCheck.get(0), DFPairCheck.get(1)))) {
                             isErrorFrame = true;
                         }
 
@@ -384,11 +316,8 @@ public class DateHelperBlockTestGenerator {
                                 }
 
                                 // DATE_FORMAT_PAIR check
-                                if (!DFPairCheck.isEmpty()
-                                        && (DFPairCheck.size() != 2
-                                        || !dateFormatPairCheck(
-                                        DFPairCheck.get(0),
-                                        DFPairCheck.get(1)))) {
+                                if (!DFPairCheck.isEmpty() && (DFPairCheck.size() != 2
+                                        || !dateFormatPairCheck(DFPairCheck.get(0), DFPairCheck.get(1)))) {
                                     isErrorFrame = true;
                                 }
 
