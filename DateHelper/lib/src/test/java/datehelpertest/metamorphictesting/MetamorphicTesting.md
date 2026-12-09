@@ -10,7 +10,7 @@ older dates and newer dates but the format is swapped to the opposite like so:
 > newDate = 13/11/20(DDMMYY), 
 > format = YYMMDD
 
-The resulting difference should always be negative.
+The resulting difference should always be negative if and only if DD < YY.
 
 ### MR2: Passing the same value for oldDate and newDate in the getBetweenDays method produces 0
 If oldDate == newDate, and format is the correct format for both dates, then the resulting difference should always be 0.
