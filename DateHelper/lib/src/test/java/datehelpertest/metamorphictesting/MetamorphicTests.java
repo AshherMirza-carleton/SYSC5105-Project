@@ -27,7 +27,7 @@ public class MetamorphicTests {
         // Shift date new date input forward more to test if assertion still holds.
         LocalDate old = LocalDate.parse(oldDate, DateTimeFormatter.ofPattern(format.getDateFormat()));
         LocalDate newer = LocalDate.parse(newDate, DateTimeFormatter.ofPattern(format.getDateFormat()));
-        for (int i = 1; i < 7; i++){
+        for (int i = 1; i < 10; i++){
             int shift = i * 3; // Shift by an arbitary number of days
             String shiftedOld = old.plusDays(shift).format(DateTimeFormatter.ofPattern(format.getDateFormat()));
             String shiftedNew = newer.plusDays(shift).format(DateTimeFormatter.ofPattern(format.getDateFormat()));
@@ -47,7 +47,7 @@ public class MetamorphicTests {
         // Reset old/newer
         old = LocalDate.parse(oldDate, DateTimeFormatter.ofPattern(format.getDateFormat()));
         newer = LocalDate.parse(newDate, DateTimeFormatter.ofPattern(format.getDateFormat()));
-        for (int i = 1; i < 7; i++){
+        for (int i = 1; i < 10; i++){
             int shift = i * 3; // Shift by an arbitary number of days
             String shiftedOld = old.plusDays(shift).format(DateTimeFormatter.ofPattern(format.getDateFormat()));
             String shiftedNew = newer.plusDays(shift).format(DateTimeFormatter.ofPattern(format.getDateFormat()));
@@ -67,7 +67,7 @@ public class MetamorphicTests {
         // Reset old/newer
         old = LocalDate.parse(oldDate, DateTimeFormatter.ofPattern(format.getDateFormat()));
         newer = LocalDate.parse(newDate, DateTimeFormatter.ofPattern(format.getDateFormat()));
-        for (int i = 1; i < 7; i++){
+        for (int i = 1; i < 10; i++){
             int shift = i * 3; // Shift by an arbitary number of days
             String shiftedOld = old.plusDays(shift).format(DateTimeFormatter.ofPattern(format.getDateFormat()));
             String shiftedNew = newer.plusDays(shift).format(DateTimeFormatter.ofPattern(format.getDateFormat()));
@@ -90,7 +90,7 @@ public class MetamorphicTests {
         // Generate and assert with additional inputs
         // Shift date new date input forward more to test if assertion still holds.
         LocalDate old = LocalDate.parse(date, DateTimeFormatter.ofPattern(format.getDateFormat()));
-        for (int i = 1; i < 7; i++){
+        for (int i = 1; i < 10; i++){
             int shift = i * 3; // Shift by an arbitary number of days
             String shiftedDate = old.plusDays(shift).format(DateTimeFormatter.ofPattern(format.getDateFormat()));
 
@@ -104,7 +104,7 @@ public class MetamorphicTests {
         // Generate and assert with additional inputs
         // Shift date new date input forward more to test if assertion still holds.
         old = LocalDate.parse(date, DateTimeFormatter.ofPattern(format.getDateFormat()));
-        for (int i = 1; i < 7; i++){
+        for (int i = 1; i < 10; i++){
             int shift = i * 3; // Shift by an arbitary number of days
             String shiftedDate = old.plusDays(shift).format(DateTimeFormatter.ofPattern(format.getDateFormat()));
 
@@ -118,7 +118,7 @@ public class MetamorphicTests {
         // Generate and assert with additional inputs
         // Shift date new date input forward more to test if assertion still holds.
         old = LocalDate.parse(date, DateTimeFormatter.ofPattern(format.getDateFormat()));
-        for (int i = 1; i < 7; i++){
+        for (int i = 1; i < 10; i++){
             int shift = i * 3; // Shift by an arbitary number of days
             String shiftedDate = old.plusDays(shift).format(DateTimeFormatter.ofPattern(format.getDateFormat()));
 
