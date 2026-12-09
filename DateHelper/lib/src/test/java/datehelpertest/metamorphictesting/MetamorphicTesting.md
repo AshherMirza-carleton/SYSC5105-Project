@@ -15,9 +15,12 @@ The resulting difference should always be negative if and only if DD < YY.
 ### MR2: Passing the same value for oldDate and newDate in the getBetweenDays method produces 0
 If oldDate == newDate, and format is the correct format for both dates, then the resulting difference should always be 0.
 
-### MR3: String outputs from getters (i.e getDateOnly) can be converted to the same long input.
-This MR specifically calls out that String outputs from getters like getDateOnly should be able to return the same value
-as the input long when converted, if the input matches the output format. For example, 
-getDateOnly returns a String in dd/MM/yyyy, if the long 
+### MR3: The output of getDateAndTime should equal the output of getDate + ', ' + getTimeOnly
+This MR specifically calls out that String outputs from getters, like getDateOnly, should return strings will only keep 
+the format it is relevant to the getter. For example:
+- For getDateAndTime should return the full long from the output String.
+- For getDate, the output String should return only the calendar date.
+- For getTimeOnly, the output String when converted should return only the timestamp without the date.
+Therefore, as long as the input long is the same, the output of getDateAndTime should equal getDate + ', ' + getTimeOnly.
 
 

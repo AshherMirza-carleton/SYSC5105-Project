@@ -8,6 +8,9 @@ import org.junit.jupiter.params.provider.CsvSource;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 public class MetamorphicTests {
 
     @ParameterizedTest
@@ -124,5 +127,29 @@ public class MetamorphicTests {
 
     }
 
-    void MR3Test(){}
+    @ParameterizedTest
+    @CsvSource({
+            "1605114000000",
+            "1700000000000"
+    })
+    void MR3Test(long timestamp) {
+        // Assert with regular seed input
+        String date = DateHelper.getDateOnly(timestamp);
+        String time = DateHelper.getTimeOnly(timestamp);
+        String dateAndTime = DateHelper.getDateAndTime(timestamp);
+
+        assertEquals(date + ", " + time, dateAndTime);
+
+        // additional inputs
+        for (int i = 1; i < 10; i++){
+            long shift = i * 14000000; // Shift by an arbitary number of days
+            long shiftedTimestamp = timestamp + shift;
+
+            date = DateHelper.getDateOnly(shiftedTimestamp);
+            time = DateHelper.getTimeOnly(shiftedTimestamp);
+            dateAndTime = DateHelper.getDateAndTime(shiftedTimestamp);
+
+            assertEquals(date + ", " + time, dateAndTime);
+        }
+    }
 }
