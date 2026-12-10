@@ -41,6 +41,8 @@ android {
         unitTests.all {
             it.useJUnitPlatform()
         }
+
+        unitTests.isReturnDefaultValues = true
     }
 }
 
@@ -66,7 +68,12 @@ dependencies {
 pitest {
     junit5PluginVersion.set("1.2.3")
     targetClasses.set(setOf("datehelper.*"))
-    targetTests.set(setOf("datehelpertest.*"))
+    targetTests.set(
+        setOf(
+            "datehelpertest.combinatorialtesting.*",
+            "datehelpertest.metamorphictesting.*"
+        )
+    )
     excludedTestClasses.set(setOf("datehelpertest.utils.*"))
 }
 
