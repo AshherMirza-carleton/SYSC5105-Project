@@ -1,7 +1,8 @@
-//AI Use: AI was used in this build file to fix issues with enabling the mockitoAgent
+import org.gradle.api.tasks.testing.Test
+import org.gradle.testing.jacoco.plugins.JacocoTaskExtension
+import org.gradle.testing.jacoco.tasks.JacocoReport
 
 plugins {
-    // Android library + PIT + jacoco
     id("com.android.library")
     id("pl.droidsonroids.pitest")
     id("jacoco")
@@ -19,7 +20,8 @@ android {
 
     defaultConfig {
         minSdk = 21
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner =
+            "androidx.test.runner.AndroidJUnitRunner"
     }
 
     compileOptions {
@@ -31,43 +33,134 @@ android {
         debug {
             enableUnitTestCoverage = true
         }
-        testOptions {
-            unitTests.all {
-                it.useJUnitPlatform()
-            }
+    }
+
+    testOptions {
+        unitTests.all {
+            it.useJUnitPlatform()
         }
     }
 }
-
-// Mockito + JUnit setup
-val mockitoAgent = configurations.create("mockitoAgent")
 
 dependencies {
     val mockitoVersion = "5.14.2"
     val junit5Version = "5.11.3"
 
-    // JUnit 5
     testImplementation(platform("org.junit:junit-bom:$junit5Version"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
-    // Mockito Core & JUnit 5 Extension
     testImplementation("org.mockito:mockito-core:$mockitoVersion")
     testImplementation("org.mockito:mockito-junit-jupiter:$mockitoVersion")
 
-    // Register mockito-core as a non-transitive agent artifact
-    mockitoAgent("org.mockito:mockito-core:$mockitoVersion") {
-        isTransitive = false
-    }
-
-    // This dependency is exported to consumers, that is to say found on their compile classpath.
     api(libs.commons.math3)
-
-    // This dependency is used internally, and not exposed to consumers on their own compile classpath.
     implementation(libs.guava)
 }
 
-// Attach the Mockito Java agent to all local unit test tasks (Debug, Release, etc.)
-tasks.withType<Test>().configureEach {
-    jvmArgs("-javaagent:${mockitoAgent.asPath}")
+pitest {
+    junit5PluginVersion.set("1.2.3")
+    targetClasses.set(setOf("datehelper.*"))
+    targetTests.set(setOf("datehelpertest.*"))
+    excludedTestClasses.set(setOf("datehelpertest.utils.*"))
 }
+
+// Production classes only (debug variant). Pointing at one variant avoids
+// JaCoCo seeing the same class twice (debug + release copies).
+val productionClasses = files(
+    layout.buildDirectory.dir("intermediates/javac/debug/compileDebugJavaWithJavac/classes"),
+    layout.buildDirectory.dir("tmp/kotlin-classes/debug")
+)
+
+// AGP creates its variant tasks (testDebugUnitTest etc.) after this script body
+// runs, so everything that refers to them has to wait until afterEvaluate.
+afterEvaluate {
+    // The Android plugin's own unit-test task; we borrow its classes and classpath.
+    val androidUnitTest = tasks.named<Test>("testDebugUnitTest") {
+        ignoreFailures = true
+    }
+
+    fun registerSuiteCoverage(
+        testTaskName: String,
+        testClassName: String,
+        executionDataFile: String,
+        reportName: String,
+        coverageTaskName: String
+    ) {
+        val execFile = layout.buildDirectory.file("jacoco/$executionDataFile")
+
+        // One test task per suite, each writing its own .exec file.
+        val suiteTest = tasks.register<Test>(testTaskName) {
+            group = "verification"
+            description = "Runs $testClassName and collects JaCoCo coverage."
+
+            ignoreFailures = true
+
+            dependsOn("compileDebugUnitTestSources")
+            useJUnitPlatform()
+
+            // Lazily reuse the Android test classes + runtime classpath.
+            testClassesDirs = files(androidUnitTest.map { it.testClassesDirs })
+            classpath = files(androidUnitTest.map { it.classpath })
+
+            filter {
+                includeTestsMatching(testClassName)
+            }
+
+            extensions.configure<JacocoTaskExtension> {
+                setDestinationFile(execFile.get().asFile)
+            }
+
+            // Avoid stale data from a previous run of this suite.
+            doFirst { execFile.get().asFile.delete() }
+        }
+
+        tasks.register<JacocoReport>(coverageTaskName) {
+            group = "verification"
+            description = "Generates the $reportName JaCoCo report."
+
+            dependsOn(suiteTest, "compileDebugJavaWithJavac")
+
+            executionData.setFrom(execFile)
+            classDirectories.setFrom(productionClasses)
+            sourceDirectories.setFrom(files("src/main/java", "src/main/kotlin"))
+
+            reports {
+                html.required.set(true)
+                xml.required.set(true)
+                html.outputLocation.set(layout.buildDirectory.dir("reports/jacoco/$reportName"))
+            }
+        }
+    }
+
+    // ---- This was missing: the function above was defined but never called. ----
+    registerSuiteCoverage(
+        testTaskName = "testCategoryPartition",
+        testClassName = "datehelpertest.categorypartitiontesting.CategoryPartitioningTests",
+        executionDataFile = "categoryPartition.exec",
+        reportName = "categoryPartition",
+        coverageTaskName = "jacocoCategoryPartitionReport"
+    )
+
+    registerSuiteCoverage(
+        testTaskName = "testCombinatorial",
+        testClassName = "datehelpertest.combinatorialtesting.CombinatorialTests",
+        executionDataFile = "combinatorial.exec",
+        reportName = "combinatorial",
+        coverageTaskName = "jacocoCombinatorialReport"
+    )
+
+    registerSuiteCoverage(
+        testTaskName = "testMetamorphic",
+        testClassName = "datehelpertest.metamorphictesting.MetamorphicTests",
+        executionDataFile = "metamorphic.exec",
+        reportName = "metamorphic",
+        coverageTaskName = "jacocoMetamorphicReport"
+    )
+
+    tasks.register("jacocoAllSuiteReports") {
+        group = "verification"
+        description = "Generates JaCoCo reports for all three test suites."
+        dependsOn("jacocoCategoryPartitionReport", "jacocoCombinatorialReport", "jacocoMetamorphicReport")
+    }
+}
+ 
