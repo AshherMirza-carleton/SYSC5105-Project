@@ -3,6 +3,11 @@
 
 ## Android plugin dependency requirement
 
+The DateHelper part of this project requires an android SDK to compile. This cna be achieved very easily by enabling the
+**Android** plugin in the **Settings**->**Plugins** window like so:
+
+![PluginWindow](readmeImages/PluginWindow.png)
+
 >java SetupSDK.java
 
 ## Case Study 1 - Quadratic Equation Solver
@@ -68,10 +73,26 @@ Each testing technique has its own mark down (.md) file which can be found in th
 - Documentation for Metamorphic Testing - [Metamorphic Testing](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/metamorphictesting/MetamorphicTesting.md)
 
 ## Case Study 2 - Date Converter
+The task is to apply automated test case generation techniques - combinational testing, category partition testing and 
+metamorphic testing to an Android DateHelper class.
+
+Link to the reference program - [Quadratic Equation Solver](https://github.com/k0shk0sh/The-Flash/blob/master/app/src/main/java/com/fastaccess/tfl/helper/DateHelper.java)
+
+The automated DateHelper test project is structured like so:
+
+```
+stuff here
+```
+
+- **Category Partition Testing** :
+  - 
+- **Combinational Testing** :
+- **Metamorphic Testing** :
 
 >./gradlew :lib:jacocoAllSuiteReports
 
-
+>./gradlew :lib:pitestDebug --no-configuration-cache
+The task for this case study is the same as the first, creating automated
 
 ## Authors
 * **Mirza Ashher Ul Islam** - (Carleton Id - 101373326)
