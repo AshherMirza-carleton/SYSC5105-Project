@@ -52,5 +52,7 @@ long parseDate(String date, DateFormats dateFormats);
 ## Step 3: The combinatorial methods
 - combinePW():
   - combinePW() is the 2nd order pairwise test frame generator within [DateHelperBlockTestGenerator.java](../utils/DateHelperBlockTestGenerator.java).
+  - The unit in test must have at least 2 parameters for combinePW() to work.
 - combineTW():
-  - combineTW() is the 3rd order variant of combinePW().
+  - combineTW() is the 3rd order variant of combinePW(). Also can be found in the same generator class.
+  - The unit in test must have at least 3 parameters for combineTW() to work.
