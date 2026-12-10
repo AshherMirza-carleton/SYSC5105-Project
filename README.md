@@ -1,8 +1,14 @@
 # SYSC5105 - Software Validation Project
 # Automated Test Case Generation
 
-## Android plugin dependency requirement
+## Dependencies
+- java (openjdk 21.0.13.1 2026-11-17)
+- python3 (3.11.6)
+- Android SDK follow the folowing instructions to install the required SDK packages.
 
+### Android plugin dependency requirement
+
+#### Dependency installation on MacOS
 The DateHelper part of this project requires an android SDK to compile. This cna be achieved very easily by enabling the
 **Android** plugin in the **Settings**->**Plugins** window like so:
 
@@ -10,6 +16,30 @@ The DateHelper part of this project requires an android SDK to compile. This cna
 
 >java SetupSDK.java
 
+#### Dependency installation on Ubuntu
+- Download the Android commandline tool by executing the following command in the terminal:
+```
+curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | sudo tee /etc/apt/keyrings/google.asc >/dev/null
+sudo sh -c 'echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google.asc] http://dl.google.com/android/cli/latest/debian/ stable main" > /etc/apt/sources.list.d/android-cli.list'
+sudo apt-get update
+sudo apt-get install android-cli
+```
+
+- Execute the following command to install the required SDK packages:
+```
+android sdk install platform-tools platforms/android-36 build-tools/36.0.0
+echo 'export ANDROID_HOME=$HOME/Android/Sdk' >> ~/.bashrc
+echo 'export PATH=$PATH:$ANDROID_HOME/platform-tools' >> ~/.bashrc
+source ~/.bashrc
+
+# Verify the installation
+ls -la ~/Android/Sdk
+echo $ANDROID_HOME
+
+# Execute the setup java file 
+java SetupSDK.java
+
+```
 ## Case Study 1 - Quadratic Equation Solver
 The task is to apply automated test case generation techniques - combinational testing, category partition testing and metamorphic testing to a given program that solves quadratic equations.
 
