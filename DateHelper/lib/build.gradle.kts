@@ -1,3 +1,5 @@
+// AI was used to generate the build file as there were many errors trying to get JaCoCo and PIT to work.
+
 import org.gradle.api.tasks.testing.Test
 import org.gradle.testing.jacoco.plugins.JacocoTaskExtension
 import org.gradle.testing.jacoco.tasks.JacocoReport
@@ -48,6 +50,10 @@ dependencies {
 
     testImplementation(platform("org.junit:junit-bom:$junit5Version"))
     testImplementation("org.junit.jupiter:junit-jupiter")
+
+    // Required for PIT to discover and execute JUnit 5 tests.
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
+
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     testImplementation("org.mockito:mockito-core:$mockitoVersion")

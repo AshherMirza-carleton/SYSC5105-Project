@@ -1,6 +1,10 @@
 # SYSC5105 - Software Validation Project
 # Automated Test Case Generation
 
+## Android plugin dependency requirement
+
+>java SetupSDK.java
+
 ## Case Study 1 - Quadratic Equation Solver
 The task is to apply automated test case generation techniques - combinational testing, category partition testing and metamorphic testing to a given program that solves quadratic equations.
 
@@ -54,6 +58,9 @@ QuadraticEquationSolver
     * The code for the metamorphic testing is provided in [QuadraticMetamorphicTest.java](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/metamorphictesting/QuadraticMetamorphicTest.java)
 
 ## Case Study 2 - Date Converter
+
+>./gradlew :lib:jacocoAllSuiteReports
+
 
 
 ## Authors
