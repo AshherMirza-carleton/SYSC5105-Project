@@ -2,6 +2,10 @@
 
 ## Step 1: Identify the units under test
 
+For the DateHelper we have decided to stick to testing these units down below. Note, we choose to omit testing UI elements 
+(i.e, the dialog functions) as it is outside the scope of this course. We are only testing the functionality of the class 
+as a date converter and not as an Android UI element.
+
 ### Unit 1: getDaysBetweenTwoDate Function
 ```java
 Long getDaysBetweenTwoDate(String old, String newDate, DateFormats dateFormats);
@@ -41,9 +45,6 @@ tring getDesiredFormat(DateFormats formats, long date);
 ```java
 String getDateFromDays(int numOfDays);
 ```
-
-*Note: We are omitting testing UI elements (i.e, the dialog functions) as it is outside the scope of this course. We are only 
-testing the functionality of the class as a date converter and not as an Android UI element.*
 
 ## Step 2: Identify parameters for each unit.
 ### Tabulated list of parameters for each unit.
