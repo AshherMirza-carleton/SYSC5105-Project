@@ -56,8 +56,11 @@ fun registerTestSuite(suiteName: String, packagePattern: String) {
         }
 
         testLogging {
-            showStandardStreams = true
-            events("passed", "skipped", "failed")
+            showStandardStreams = false
+            events = emptySet()
+            showExceptions = false
+            showCauses = false
+            showStackTraces = false
         }
     }
 
@@ -90,7 +93,7 @@ registerTestSuite("combinatorialTest", "quadraticsolvertest.combinatorialtesting
 registerTestSuite("metamorphicTest", "quadraticsolvertest.metamorphictesting.*")
 
 pitest {
-    
+    verbose.set(false)
     junit5PluginVersion.set("1.2.3")
     targetClasses.set(setOf("quadraticsolver.*")) // Classes to mutate
     targetTests.set(setOf("quadraticsolvertest.metamorphictesting.*")) // Tests to run

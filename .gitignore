@@ -24,3 +24,4 @@ hs_err_pid*
 replay_pid*
 
 .vscode/
+!QuadraticEquationSolver/gradle/wrapper/gradle-wrapper.jar

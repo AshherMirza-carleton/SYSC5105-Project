@@ -44,7 +44,7 @@ QuadraticEquationSolver
 ```
 ### Test case generation:
 - **Combinatorial Test Case Generator** The combinatorial test case generation is inline with the test code. The pairwise and three-way test cases are generated and suppliend to the test code for execution. 
-- **Category Partition Test Case Generator** The category partition test case generation is done using a python script. The generated test frame and test cases are located in the resources folder. 
+- **Category Partition Test Case Generator** The category partition test case generation is done using a python script. The generated test frame and test cases are located in the resources folder. It is not required to run the geenrator every time, only when the test cases need to be regenerated. 
 To execute the generated use the following command in the terminal:
 ```
 cd ~/SYSC5105-Project
