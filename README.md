@@ -3,6 +3,11 @@
 
 ## Android plugin dependency requirement
 
+The DateHelper part of this project requires an android SDK to compile. This cna be achieved very easily by enabling the
+**Android** plugin in the **Settings**->**Plugins** window like so:
+
+![PluginWindow](readmeImages/PluginWindow.png)
+
 >java SetupSDK.java
 
 ## Case Study 1 - Quadratic Equation Solver
@@ -61,6 +66,7 @@ QuadraticEquationSolver
 
 >./gradlew :lib:jacocoAllSuiteReports
 
+>./gradlew :lib:pitestDebug --no-configuration-cache
 
 
 ## Authors
