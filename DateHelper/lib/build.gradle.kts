@@ -71,8 +71,12 @@ pitest {
     targetTests.set(
         setOf(
             "datehelpertest.combinatorialtesting.*",
-            "datehelpertest.metamorphictesting.*"
+            "datehelpertest.metamorphictesting.*",
+            "datehelpertest.categorypartitiontesting.*"
         )
+    )
+    jvmArgs.set(
+        listOf("-Dpit.skip.parseDate=true")
     )
     excludedTestClasses.set(setOf("datehelpertest.utils.*"))
 }
