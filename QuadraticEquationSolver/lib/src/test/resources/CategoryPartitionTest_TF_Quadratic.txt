@@ -4,12 +4,12 @@ TF_ID-0 [STANDARD]
     Test Case ID:  TC_ID-0
 
 TF_ID-1 [ERROR]
-    Frame: ['a=negative', 'b=positive', 'c=positive']
+    Frame: ['a=zero', 'b=positive', 'c=positive']
     Case: (a = 0.0, b = 5.0, c = 3.0) 
     Test Case ID:  TC_ID-1
 
 TF_ID-2 [STANDARD]
-    Frame: ['a=zero', 'b=positive', 'c=positive']
+    Frame: ['a=negative', 'b=positive', 'c=positive']
     Case: (a = -2.0, b = 5.0, c = 3.0) 
     Test Case ID:  TC_ID-2
 
