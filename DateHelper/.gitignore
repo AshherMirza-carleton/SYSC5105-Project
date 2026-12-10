@@ -1,11 +1,43 @@
-# Ignore Gradle project-specific cache directory
-.gradle
+# Gradle
+.gradle/
+**/build/
 
-# Ignore Gradle build output directory
-build
+# Android Studio / IntelliJ
+.idea/
+*.iml
+out/
 
-# Ignore Kotlin plugin data
-.kotlin
+# Android local configuration
+local.properties
+.externalNativeBuild/
+.cxx/
 
-# Ignore local.properties
-/local.properties
+# Kotlin
+.kotlin/
+
+# Java
+*.class
+
+# JaCoCo
+*.exec
+
+# PIT mutation testing
+pit-reports/
+**/pit-reports/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Signing files and secrets
+*.jks
+*.keystore

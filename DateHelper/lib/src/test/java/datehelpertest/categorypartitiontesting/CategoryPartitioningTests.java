@@ -6,7 +6,6 @@ import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.mockStatic;
 
 import datehelper.DateHelper;
 import datehelpertest.utils.DateHelperBlockTestGenerator;
@@ -16,6 +15,9 @@ import org.mockito.Mockito;
 import java.text.ParseException;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
+
+// Used AI to help streamline PIT testing as PIT doesnt run for failed tests.
+import org.junit.jupiter.api.condition.DisabledIfSystemProperty;
 
 public class CategoryPartitioningTests {
 
@@ -118,6 +120,10 @@ public class CategoryPartitioningTests {
     }
 
     // Two param parse date
+    @DisabledIfSystemProperty(
+            named = "pit.skip.parseDate",
+            matches = "true"
+    )
     @ParameterizedTest
     @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_parseDate_ValidSet.txt",numLinesToSkip = 1)
     void parseTwoParamTest(DateHelper.DateFormats format, String date){
@@ -211,6 +217,10 @@ public class CategoryPartitioningTests {
     }
 
     // Two param parse date
+    @DisabledIfSystemProperty(
+            named = "pit.skip.parseDate",
+            matches = "true"
+    )
     @ParameterizedTest
     @CsvFileSource(files = "src/test/resources/test-outputs/CategoryTestOutput_parseDate_ErrorSet.txt",numLinesToSkip = 1)
     void parseTwoParamErrorTest(String format, String date){
