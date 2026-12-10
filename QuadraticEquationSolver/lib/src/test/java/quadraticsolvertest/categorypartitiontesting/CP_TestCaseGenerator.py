@@ -52,8 +52,8 @@ class Parameter:
 data = [
     Parameter("a",[
         Block("A1", 2.0, description = "a=positive", properties=property.A_NON_ZERO, is_error=False, is_single=False, is_base_choice=True),
-        Block("A2", 0.0, description = "a=negative", properties=property.A_ZERO, is_error=True),
-        Block("A3", -2.0, description = "a=zero", properties=property.A_NON_ZERO),
+        Block("A2", 0.0, description = "a=zero", properties=property.A_ZERO, is_error=True),
+        Block("A3", -2.0, description = "a=negative", properties=property.A_NON_ZERO),
         Block("A4", 1.0e-16,description = "a=near_zero_on_point", properties=property.A_NON_ZERO, is_error=True),
         Block("A5", 1.0e-15, description = "a=near_zero_off_point", properties=property.A_NON_ZERO, is_single=True),
         Block("A6", float('NaN'), description = "a=not_a_number", properties=property.A_NON_ZERO, is_error=True)

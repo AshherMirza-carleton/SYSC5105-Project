@@ -1,0 +1,9 @@
+VI_TF-DecimalPositive,"1.2345",1.2345
+VI_TF-DecimalNegative,"-1.2345",-1.2345
+VI_TF-Zero,"0.0",0.0
+VI_TF-PositiveInteger,"12345",12345.0
+VI_TF-PositiveExp,"1.0E10",1.0E10
+VI_TF-NegativeExp,"-1.0E10",-1.0E10
+VI_TF-LargeExpValue,"1.7976931348623157E308",1.7976931348623157E308
+VI_TF-SmallExpValue,"4.9E-324",4.9E-324
+VI_TF-NegativeInteger,"-12345",-12345.0

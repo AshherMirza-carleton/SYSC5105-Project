@@ -14,48 +14,58 @@ Directory structure of the project is as follows:
 
 ```
 QuadraticEquationSolver
-── src
-    ├── main
-    │   └── java
-    │       └── quadraticsolver
-    │           └── Quadratic.java
-    └── test
-        ├── java
-        │   └── quadraticsolvertest
-        │       ├── categorypartitiontesting
-        │       │   ├── CategoryPatitionTesting.md
-        │       │   ├── QuadraticCategoryPartitionTest.java
-        │       │   └── ValidateInputCategoryPartitionTest.java
-        │       ├── combinatorialtesting
-        │       │   ├── CombinationalTesting.md
-        │       │   └── QuadraticCombinatorialTest.java
-        │       ├── metamorphictesting
-        │       │   ├── MetamorphicTesting.md
-        │       │   └── QuadraticMetamorphicTest.java
-        │       └── utils
-        │           └── RootHelper.java
-        └── resources
-            ├── CategoryPartitionTest_ERROR_Quadratic.csv
-            ├── CategoryPartitionTest_VALID_Quadratic.csv
-            └── CategoryPartitionTest_VALID_ValidateInput.csv
+│   └── src
+│       ├── main
+│       │   └── java
+│       │       └── quadraticsolver
+│       │           ├── Quadratic.java
+│       │           └── Quadratic.java:Zone.Identifier
+│       └── test
+│           ├── java
+│           │   └── quadraticsolvertest
+│           │       ├── categorypartitiontesting
+│           │       │   ├── CP_TestCaseGenerator.py
+│           │       │   ├── CategoryPatitionTesting.md
+│           │       │   ├── QuadraticCategoryPartitionTest.java
+│           │       │   └── ValidateInputCategoryPartitionTest.java
+│           │       ├── combinatorialtesting
+│           │       │   ├── CombinatorialTesting.md
+│           │       │   └── QuadraticCombinatorialTest.java
+│           │       ├── metamorphictesting
+│           │       │   ├── MetamorphicTesting.md
+│           │       │   └── QuadraticMetamorphicTest.java
+│           │       └── utils
+│           │           └── RootHelper.java
+│           └── resources
+│               ├── CategoryPartitionTest_ERROR_TC_Quadratic.csv
+│               ├── CategoryPartitionTest_TF_Quadratic.txt
+│               ├── CategoryPartitionTest_VALID_TC_Quadratic.csv
+│               └── CategoryPartitionTest_VALID_ValidateInput.csv
 ```
-- **Combinational Testing** : 
+### Test case generation:
+- **Combinatorial Test Case Generator** The combinatorial test case generation is inline with the test code. The pairwise and three-way test cases are generated and suppliend to the test code for execution. 
+- **Category Partition Test Case Generator** The category partition test case generation is done using a python script. The generated test frame and test cases are located in the resources folder. 
+To execute the generated use the following command in the terminal:
+```
+cd ~/SYSC5105-Project
+python3 ./QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/categorypartitiontesting/CP_TestCaseGenerator.py
+```
 
-    * The details of the combinational testing is provided in [CombinatorialTesting.md](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/combinatorialtesting/CombinatorialTesting.md)
-    * The code for the combinational testing is provided in [QuadraticCombinatorialTest.java](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/combinatorialtesting/QuadraticCombinatorialTest.java)
+### Test case execution and report generation:
+Execute the folloing comamnd in the terminal to run the tests and generate the reports:
 
-- **Category Partition Testing** : 
+```
+cd ~/SYSC5105-Project/QuadraticEquationSolver/
+./gradlew categoryPartitionTest combinatorialTest metamorphicTest pitest
+```
+Once the execution is completed the reports can be found in the following locations:
+`~/SYSC5105-Project/QuadraticEquationSolver/lib/build/reports`
 
-    * The details of the category partition testing is provided in [CategoryPatitionTesting.md](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/categorypartitiontesting/CategoryPatitionTesting.md)
-    * The code for the category partition testing is provided in [QuadraticCategoryPartitionTest.java](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/categorypartitiontesting/QuadraticCategoryPartitionTest.java) and [ValidateInputCategoryPartitionTest.java](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/categorypartitiontesting/ValidateInputCategoryPartitionTest.java)
-    * The code for generating the test data for the category partition testing is provided in [CP_TestCaseGenerator.py](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/categorypartitiontesting/CP_TestCaseGenerator.py)
-    * The test generated test frame is present in [CategoryPartitionTest_TF_Quadratic.txt](QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_TF_Quadratic.txt)
-    * The test data for the category partition testing is provided in [CategoryPartitionTest_ERROR_Quadratic.csv](QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_ERROR_TC_Quadratic.csv), [CategoryPartitionTest_VALID_Quadratic.csv](QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_VALID_TC_Quadratic.csv) and [CategoryPartitionTest_VALID_ValidateInput.csv](QuadraticEquationSolver/lib/src/test/resources/CategoryPartitionTest_VALID_ValidateInput.csv)
-
-- **Metamorphic Testing** : 
-
-    * The details of the metamorphic testing is provided in [MetamorphicTesting.md](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/metamorphictesting/MetamorphicTesting.md)
-    * The code for the metamorphic testing is provided in [QuadraticMetamorphicTest.java](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/metamorphictesting/QuadraticMetamorphicTest.java)
+### Documentation
+Each testing technique has its own mark down (.md) file which can be found in the respective folders.
+- Documentation for Combinatorial Testing - [Combinatorial Testing](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/combinatorialtesting/CombinatorialTesting.md)
+- Documentation for Category Partition Testing - [Category Partition Testing](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/categorypartitiontesting/CategoryPatitionTesting.md)
+- Documentation for Metamorphic Testing - [Metamorphic Testing](QuadraticEquationSolver/lib/src/test/java/quadraticsolvertest/metamorphictesting/MetamorphicTesting.md)
 
 ## Case Study 2 - Date Converter
 
