@@ -3,10 +3,12 @@
 
 ## Android plugin dependency requirement
 
-The DateHelper part of this project requires an android SDK to compile. This cna be achieved very easily by enabling the
-**Android** plugin in the **Settings**->**Plugins** window like so:
+The DateHelper part of this project requires an android SDK to compile. The dependencies can be downloaded and setup 
+using the following commands.
 
-![PluginWindow](readmeImages/PluginWindow.png)
+>chmod +x setup-android-sdk.sh
+
+>./setup-android-sdk.sh
 
 >java SetupSDK.java
 
@@ -82,7 +84,6 @@ stuff here
 >./gradlew :lib:jacocoAllSuiteReports
 
 >./gradlew :lib:pitestDebug --no-configuration-cache
-The task for this case study is the same as the first, creating automated
 
 ## Authors
 * **Mirza Ashher Ul Islam** - (Carleton Id - 101373326)

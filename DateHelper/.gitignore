@@ -41,3 +41,5 @@ pit-reports/
 # Signing files and secrets
 *.jks
 *.keystore
+
+/local.properties
