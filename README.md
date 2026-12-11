@@ -12,6 +12,10 @@ using the following commands.
 
 >java SetupSDK.java
 
+>chmod +x run-all-tests-and-pit.sh
+
+>bash run-all-tests-and-pit.sh
+
 ## Case Study 1 - Quadratic Equation Solver
 The task is to apply automated test case generation techniques - combinational testing, category partition testing and metamorphic testing to a given program that solves quadratic equations.
 
