@@ -92,14 +92,9 @@ rm -rf "$DATE/lib/build/test-results/testDebugUnitTest" "$QUADRATIC/lib/build/te
 
 run_step "DateHelper unit tests" "$DATE" ":lib:testDebugUnitTest" "gradlew"
 check_test_xml "DateHelper" "$DATE/lib/build/test-results/testDebugUnitTest"
-# run_step "QuadraticSolver unit tests" "$QUADRATIC" ":lib:test" "gradlew"
-# check_test_xml "QuadraticSolver" "$QUADRATIC/lib/build/test-results/test"
-
 run_step "DateHelper JaCoCo" "$DATE" ":lib:jacocoAllSuiteReports" "gradlew"
-# run_step "QuadraticSolver JaCoCo" "$QUADRATIC" ":lib:jacocoTestReport" "gradlew"
-
 run_step "DateHelper PIT" "$DATE" ":lib:pitestDebug" "gradlew"
-# run_step "QuadraticSolver PIT" "$QUADRATIC" ":lib:pitest" "gradlew"
+
 
 cd $QUADRATIC
 ./gradlew categoryPartitionTest combinatorialTest metamorphicTest pitest
