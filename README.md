@@ -7,10 +7,7 @@ reports, execute the following:
 ```
 bash run-all-tests-and-pit.sh
 ```
-
-```
-.\run-all-tests-and-pit.ps1
-```
+NOTE: The project has been tested on MacOS and Ubuntu. Windows is not supported at this time.
 
 ## Dependencies
 - java (openjdk 21.0.13.1 2026-11-17)
