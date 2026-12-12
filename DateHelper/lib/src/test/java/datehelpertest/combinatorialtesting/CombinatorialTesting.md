@@ -15,10 +15,24 @@ methods found in category partitioning as the tests and inputs are the same.
 ```java
 Long getDaysBetweenTwoDate(String old, String newDate, DateFormats dateFormats);
 ```
+### Unit 2: getHoursBetweenTwoDate Function
+```java
+Long getHoursBetweenTwoDate(String old, String newDate, DateFormats dateFormats);
+```
 
-### Unit 2: parseDate Function
+### Unit 3: getMinutesBetweenTwoDates Function
+```java
+Long getMinutesBetweenTwoDates(String old, String newDate, DateFormats dateFormats);
+```
+
+### Unit 4: parseDate Function
 ```java
 long parseDate(String date, DateFormats dateFormats);
+```
+
+### Unit 5: getDesiredFormat Function
+```java
+String getDesiredFormat(DateFormats formats, long date);
 ```
 
 ## Step 2: Identify the blocks 
@@ -39,7 +53,42 @@ long parseDate(String date, DateFormats dateFormats);
 | dateFormat | Is the enum valid?            | C1       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
 |            |                               | C2       | all valid enums       | [ALL_DATE_FORMATS]<br/>[BASE] |                      |
 
-### Unit 2: parseDate
+### Unit 2: getHoursBetweenTwoDate
+| Parameter  | Characteristic                | Block ID | Description           | Properties                    | Constraints          |
+|------------|-------------------------------|----------|-----------------------|-------------------------------|----------------------|
+| old        | Is the old date a valid date? | A1       | valid date string     | [VALID_DATE_HM]<br/>[BASE]    |                      |
+|            |                               | A2       | invalid date string   | [INVALID_DATE]                |                      |
+|            |                               | A3       | empty string          | [EMPTY]                       | [ERROR]              |
+|            |                               | A4       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
+|            | Does old equal new?           | A5       | same date             | [OLDER_DATE]                  |                      |
+|            |                               | A6       | earlier then new date | [NEWER_DATE]                  |                      |
+|            |                               | A7       | later then new date   | [SAME_DATE]                   |                      |
+| new        | Is the new date a valid date? | B1       | valid date string     | [VALID_DATE_HM]<br/>[BASE]    |                      |
+|            |                               | B2       | invalid date string   | [INVALID_DATE]                |                      |
+|            |                               | B3       | empty string          | [EMPTY]                       | [ERROR]              |
+|            |                               | B4       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
+| dateFormat | Is the enum valid?            | C1       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
+|            |                               | C2       | all valid enums       | [ALL_DATE_FORMATS]<br/>[BASE] |                      |
+
+### Unit 3: getMinutesBetweenTwoDate
+| Parameter  | Characteristic                | Block ID | Description           | Properties                    | Constraints          |
+|------------|-------------------------------|----------|-----------------------|-------------------------------|----------------------|
+| old        | Is the old date a valid date? | A1       | valid date string     | [VALID_DATE_HM]<br/>[BASE]    |                      |
+|            |                               | A2       | invalid date string   | [INVALID_DATE]                |                      |
+|            |                               | A3       | empty string          | [EMPTY]                       | [ERROR]              |
+|            |                               | A4       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
+|            | Does old equal new?           | A5       | same date             | [OLDER_DATE]                  |                      |
+|            |                               | A6       | earlier then new date | [NEWER_DATE]                  |                      |
+|            |                               | A7       | later then new date   | [SAME_DATE]                   |                      |
+| new        | Is the new date a valid date? | B1       | valid date string     | [VALID_DATE_HM]<br/>[BASE]    |                      |
+|            |                               | B2       | invalid date string   | [INVALID_DATE]                |                      |
+|            |                               | B3       | empty string          | [EMPTY]                       | [ERROR]              |
+|            |                               | B4       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
+| dateFormat | Is the enum valid?            | C1       | null                  | [NULL]                        | [SINGLE]<br/>[ERROR] |
+|            |                               | C2       | all valid enums       | [ALL_DATE_FORMATS]<br/>[BASE] |                      |
+
+
+### Unit 4: parseDate
 | Parameter  | Characteristic     | Block ID | Description         | Properties                    | Constraints          |
 |------------|--------------------|----------|---------------------|-------------------------------|----------------------|
 | dateFormat | Is the enum valid? | A1       | null                | [NULL]                        | [SINGLE]<br/>[ERROR] |
@@ -49,8 +98,19 @@ long parseDate(String date, DateFormats dateFormats);
 |            |                    | B3       | empty string        | [EMPTY]                       | [ERROR]              |
 |            |                    | B4       | null                | [NULL]                        | [SINGLE]<br/>[ERROR] |
 
+### Unit 5: getDesiredFormat
+| Parameter  | Characteristic     | Block ID | Description     | Properties                    | Constraints          |
+|------------|--------------------|----------|-----------------|-------------------------------|----------------------|
+| dateFormat | Is the enum valid? | A1       | null            | [NULL]                        | [SINGLE]<br/>[ERROR] |
+|            |                    | A2       | all valid enums | [ALL_DATE_FORMATS]<br/>[BASE] |                      |
+| date       | Is date valid?     | B1       | date is zero    | [ZERO]                        | [SINGLE]             |
+|            |                    | B2       |                 | [VALID_DATE_HM]<br/>[BASE]    | [AS_LONG]            |
+
+
 ## Step 3: The combinatorial methods
 - combinePW():
   - combinePW() is the 2nd order pairwise test frame generator within [DateHelperBlockTestGenerator.java](../utils/DateHelperBlockTestGenerator.java).
+  - used for all test units.
 - combineTW():
   - combineTW() is the 3rd order variant of combinePW().
+  - used for test units with 3 or more params.
